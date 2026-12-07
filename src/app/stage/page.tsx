@@ -29,7 +29,6 @@ export default function Stage() {
     const fresh = data.teams
       .filter((t) => t.brief && t.spunAt && (!prev || prev.get(t.id) !== t.spunAt))
       .sort((a, b) => +new Date(b.spunAt!) - +new Date(a.spunAt!));
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- reacts to new poll data
     if (fresh[0]) setSpot((s) => ({ team: fresh[0], id: (s?.id ?? 0) + 1 }));
     seen.current = next;
   }, [data]);
