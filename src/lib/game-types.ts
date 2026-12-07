@@ -20,7 +20,7 @@ export type TeamView = {
   brief: Brief | null;
   curveball: { name: string; desc: string } | null;
   submission: { repoUrl: string; demoUrl: string; note: string; submittedAt: string | null; updatedAt: string | null } | null;
-  state: { drawOpen: boolean; drawClosed: boolean };
+  state: { drawOpen: boolean; drawClosed: boolean; buildStartedAt: string | null; buildHours: number };
   deadline: string;
   now: string;
   viewingAsAdmin: boolean;
