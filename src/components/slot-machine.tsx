@@ -38,13 +38,18 @@ export function SlotMachine({ reels, values, spinId, onPull, onSpinEnd, leverDis
 
   return (
     <div className={`relative flex shrink-0 items-center ${className}`}>
-      <motion.div
-        key={flash}
-        initial={flash ? { boxShadow: "0 0 0 0 rgba(196,100,59,0.0)" } : false}
-        animate={flash ? { boxShadow: ["0 0 0 0 rgba(196,100,59,0.55)", "0 0 0 22px rgba(196,100,59,0)"] } : undefined}
-        transition={{ duration: 1.1, ease: [0.65, 0, 0.35, 1] }}
-        className={`relative rounded-[2rem] border-b-[10px] border-forest-2 bg-forest shadow-[0_30px_60px_-25px_rgba(30,38,33,0.55)] ${compact ? "p-2.5" : "p-3 md:p-4"}`}
-      >
+      <div className={`relative rounded-[2rem] border-b-[10px] border-forest-2 bg-forest shadow-[0_30px_60px_-25px_rgba(30,38,33,0.55)] ${compact ? "p-2.5" : "p-3 md:p-4"}`}>
+        {/* Landing glow: its own element, so the reels never remount (a remount restarts the spin). */}
+        {flash > 0 && (
+          <motion.div
+            key={flash}
+            aria-hidden
+            className="pointer-events-none absolute -inset-[10px] rounded-[2.4rem]"
+            initial={{ boxShadow: "0 0 0 0 rgba(196,100,59,0.55)" }}
+            animate={{ boxShadow: "0 0 0 22px rgba(196,100,59,0)" }}
+            transition={{ duration: 1.1, ease: [0.65, 0, 0.35, 1] }}
+          />
+        )}
         <SnowCap className={`absolute -top-5 -left-3 ${compact ? "w-28" : "w-40 md:w-52"} drop-shadow-sm`} />
         <div className={`grid gap-2.5 md:gap-3 ${frozen ? "opacity-80 saturate-50" : ""}`} style={{ gridTemplateColumns: `repeat(${reels.length}, auto)` }}>
           {reels.map((r, i) => (
@@ -53,7 +58,7 @@ export function SlotMachine({ reels, values, spinId, onPull, onSpinEnd, leverDis
         </div>
         {/* glass highlight */}
         <div className="pointer-events-none absolute inset-x-6 top-5 h-6 rounded-full bg-white/10 blur-md" />
-      </motion.div>
+      </div>
       {!hideLever && <Lever onPull={onPull} disabled={leverDisabled} compact={compact} />}
     </div>
   );
