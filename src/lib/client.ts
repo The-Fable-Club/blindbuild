@@ -20,45 +20,64 @@ export async function api<T = { ok: true }>(path: string, body?: unknown): Promi
   return data as T;
 }
 
-/** GET a URL now and every `ms` after. Redirects to /login on 401/403. */
-export function usePoll<T>(url: string, ms = 4000, onAuthFail = "/login") {
+/**
+ * GET a URL now and every `ms` after (null = no timer). Skips while the tab is
+ * hidden, refetches when it comes back into focus, never overlaps requests,
+ * and redirects to /login on 401/403.
+ */
+export function usePoll<T>(url: string, ms: number | null = 5000, onAuthFail = "/login") {
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState<string | null>(null);
   const alive = useRef(true);
+  const inFlight = useRef<Promise<T | null> | null>(null);
 
-  const refresh = useCallback(async () => {
-    try {
-      const d = await api<T>(url);
-      if (alive.current) {
-        setData(d);
-        setError(null);
-      }
-      return d;
-    } catch (e) {
-      if (e instanceof ApiError && (e.status === 401 || e.status === 403)) {
-        window.location.href = onAuthFail;
+  const refresh = useCallback(() => {
+    if (inFlight.current) return inFlight.current;
+    const run = (async () => {
+      try {
+        const d = await api<T>(url);
+        if (alive.current) {
+          setData(d);
+          setError(null);
+        }
+        return d;
+      } catch (e) {
+        if (e instanceof ApiError && (e.status === 401 || e.status === 403)) {
+          window.location.href = onAuthFail;
+          return null;
+        }
+        if (alive.current) setError((e as Error).message);
         return null;
+      } finally {
+        inFlight.current = null;
       }
-      if (alive.current) setError((e as Error).message);
-      return null;
-    }
+    })();
+    inFlight.current = run;
+    return run;
   }, [url, onAuthFail]);
 
+  // First load + refetch on focus.
   useEffect(() => {
     alive.current = true;
-    // Polling subscription: refresh() only sets state after the fetch resolves.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     refresh();
-    const id = setInterval(() => {
-      if (!document.hidden) refresh();
-    }, ms);
+    const onVis = () => !document.hidden && refresh();
+    document.addEventListener("visibilitychange", onVis);
+    window.addEventListener("focus", onVis);
     return () => {
       alive.current = false;
-      clearInterval(id);
+      document.removeEventListener("visibilitychange", onVis);
+      window.removeEventListener("focus", onVis);
     };
+  }, [refresh]);
+
+  // Timer; the interval can change (or stop) as the page's needs change.
+  useEffect(() => {
+    if (ms == null) return;
+    const id = setInterval(() => !document.hidden && refresh(), ms);
+    return () => clearInterval(id);
   }, [refresh, ms]);
 
-  return { data, error, refresh, setData };
+  return { data, error, refresh };
 }
 
 export function useNow(ms = 1000) {
