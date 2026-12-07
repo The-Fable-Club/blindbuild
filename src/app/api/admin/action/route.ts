@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { handle, requireAdmin } from "@/lib/api";
-import { addTeam, extendDeadline, releaseCurveballs, resetPassword, resetTeam, setClock, setDeadline, setDraw, spin, updateCombo } from "@/lib/game";
+import { addTeam, extendDeadline, releaseCurveballs, resetPassword, resetTeam, setDeadline, setDraw, spin, updateCombo } from "@/lib/game";
 
 const ComboFields = z.object({
   dataset: z.string().trim().min(1),
@@ -20,7 +20,6 @@ const Action = z.discriminatedUnion("action", [
   z.object({ action: z.literal("spinFor"), teamId: z.string() }),
   z.object({ action: z.literal("reset"), teamId: z.string() }),
   z.object({ action: z.literal("extend"), teamId: z.string(), minutes: z.number().int().min(1).max(180) }),
-  z.object({ action: z.literal("clock"), mode: z.enum(["start", "reset"]) }),
   z.object({ action: z.literal("deadline"), when: z.iso.datetime({ offset: true }) }),
   z.object({ action: z.literal("addTeam"), id: z.string().trim().min(1).max(20), name: z.string().trim().min(1).max(60), members: z.array(z.string().trim().min(1)).max(3), isTest: z.boolean().optional() }),
   z.object({ action: z.literal("resetPassword"), teamId: z.string() }),
@@ -42,8 +41,6 @@ export async function POST(req: Request) {
         return resetTeam(a.teamId);
       case "extend":
         return extendDeadline(a.teamId, a.minutes);
-      case "clock":
-        return setClock(a.mode);
       case "deadline":
         return setDeadline(a.when);
       case "addTeam":

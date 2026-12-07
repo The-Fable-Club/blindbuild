@@ -18,6 +18,9 @@ import { eventTime, JUDGING, TIMELINE } from "@/lib/event";
 import type { TeamView } from "@/lib/game-types";
 
 const ease = [0.65, 0, 0.35, 1] as const;
+const SLOW_POLL = 5 * 60_000;
+const CURVEBALL_WATCH_FROM = eventTime("13:00").getTime();
+const BUILD_START = eventTime("09:15").getTime();
 
 export default function BriefPage() {
   return (
@@ -30,12 +33,14 @@ export default function BriefPage() {
 function BriefView() {
   const router = useRouter();
   const toast = useToast();
-  const [pollMs, setPollMs] = useState<number | null>(5000);
+  const [pollMs, setPollMs] = useState<number | null>(SLOW_POLL);
   const { data, refresh } = usePoll<TeamView>("/api/me", pollMs);
-  // Fast only while waiting for an organiser action (clock start, curveball
-  // release); otherwise a slow check for deadline extensions.
-  const waiting = !!data && (!data.state.buildStartedAt || !data.team.curveballReleased);
-  const wantMs = !data ? 5000 : waiting ? 5000 : 30000;
+  const minute = useNow(60_000);
+  // The clock runs in the browser, so the server is only asked every few
+  // minutes (deadline changes). Exception: from 1 PM until the curveball is
+  // out, check every 20s so the lever lights up soon after release.
+  const awaitingCurveball = !!data && !data.team.curveballReleased && minute >= CURVEBALL_WATCH_FROM;
+  const wantMs = awaitingCurveball ? 20_000 : SLOW_POLL;
   if (wantMs !== pollMs) setPollMs(wantMs);
   const [burst, setBurst] = useState(0);
 
@@ -67,7 +72,7 @@ function BriefView() {
             <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tight md:text-6xl">{team.name}</h1>
             {team.members.length > 0 && <p className="mt-2 text-muted">{team.members.join(" · ")}</p>}
           </motion.div>
-          <Countdown deadline={data.deadline} serverNow={data.now} startedAt={data.state.buildStartedAt} hours={data.state.buildHours} />
+          <Countdown deadline={data.deadline} serverNow={data.now} />
         </div>
 
         <div className="mt-8">
@@ -97,16 +102,15 @@ function BriefView() {
 
 /* ------------------------------------------------------------ countdown */
 
-function Countdown({ deadline, serverNow, startedAt, hours }: { deadline: string; serverNow: string; startedAt: string | null; hours: number }) {
-  // Trust the server's clock, not the laptop's.
+function Countdown({ deadline, serverNow }: { deadline: string; serverNow: string }) {
+  // Runs entirely in the browser. The skew corrects a laptop clock that is off.
   const [skew] = useState(() => new Date(serverNow).getTime() - Date.now());
   const now = useNow(250) + skew;
-  const total = hours * 3.6e6;
   const end = new Date(deadline).getTime();
-  const started = !!startedAt;
-  const left = started ? Math.max(0, end - now) : total;
-  const done = started && left <= 0;
-  const progress = started ? Math.min(1, (now - new Date(startedAt).getTime()) / Math.max(1, end - new Date(startedAt).getTime())) : 0;
+  const started = now >= BUILD_START;
+  const left = Math.max(0, end - Math.max(now, BUILD_START));
+  const done = left <= 0;
+  const progress = started ? Math.min(1, (now - BUILD_START) / Math.max(1, end - BUILD_START)) : 0;
   const h = Math.floor(left / 3.6e6);
   const m = Math.floor((left % 3.6e6) / 6e4);
   const sec = Math.floor((left % 6e4) / 1000);
