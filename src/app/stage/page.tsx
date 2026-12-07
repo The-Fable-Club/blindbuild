@@ -25,10 +25,12 @@ export default function Stage() {
     if (!data) return;
     const prev = seen.current;
     const next = new Map(data.teams.map((t) => [t.id, t.spunAt]));
-    if (prev) {
-      const fresh = data.teams.filter((t) => t.brief && t.spunAt && prev.get(t.id) !== t.spunAt).sort((a, b) => +new Date(b.spunAt!) - +new Date(a.spunAt!));
-      if (fresh[0]) setSpot((s) => ({ team: fresh[0], id: (s?.id ?? 0) + 1 }));
-    }
+    // First load: show the latest spin so far. After that: any spin that is new since the last poll.
+    const fresh = data.teams
+      .filter((t) => t.brief && t.spunAt && (!prev || prev.get(t.id) !== t.spunAt))
+      .sort((a, b) => +new Date(b.spunAt!) - +new Date(a.spunAt!));
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reacts to new poll data
+    if (fresh[0]) setSpot((s) => ({ team: fresh[0], id: (s?.id ?? 0) + 1 }));
     seen.current = next;
   }, [data]);
 
