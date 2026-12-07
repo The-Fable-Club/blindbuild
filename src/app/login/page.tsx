@@ -24,8 +24,11 @@ export default function Login() {
     setBusy(true);
     setError(null);
     try {
-      const r = await api<{ next: string }>("/api/login", { kind, id, password });
-      window.location.href = r.next;
+      const r = await api<{ role: string; next: string }>("/api/login", { kind, id, password });
+      // Teams go back where they were heading (/spin or /brief); admins to the dashboard.
+      const want = new URLSearchParams(window.location.search).get("next");
+      const safe = want && /^\/(spin|brief)$/.test(want) ? want : null;
+      window.location.href = r.role === "team" && safe ? safe : r.next;
     } catch (err) {
       setError((err as Error).message);
       setBusy(false);
