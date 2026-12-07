@@ -8,13 +8,12 @@ Teams log in, pull a lever and get a random brief (**dataset + target user + mis
 
 | Path | Who | What |
 |---|---|---|
-| `/` | everyone | Landing page with a demo slot machine |
+| `/` | everyone | Landing page: static slot machine, buttons to spin / brief, then a scroll-driven explainer (GSAP ScrollTrigger + Lenis) ending in the login button |
 | `/login` | everyone | Team login (Team ID + password from the check-in card) or admin login |
 | `/spin` | team | Short rules, then the slot machine. 2 tries; a respin throws the first brief away and is final |
-| `/brief` | team | Brief cards, curveball envelope + lever, submission form, timeline, judging |
+| `/brief` | team | Brief cards, live 6-hour build clock, curveball envelope + lever, submission form, timeline, judging |
 | `/admin` | admin | Open/pause/close the draw, release curveballs (all or selected), team list with actions, submissions + CSV, brief editor, add walk-in teams |
 | `/stage` | admin | Projector view: each spin lands live on the big screen |
-| `/playground` | everyone | Experiment with GSAP ScrollTrigger + Lenis scroll effects (not part of the event flow) |
 
 Admins clicking **View as team** see the team pages as the `TEST` team. Its spins never take a brief away from real teams, and it can be reset.
 
@@ -25,6 +24,14 @@ Admins clicking **View as team** see the team pages as the `TEST` team. Its spin
 - On a respin, the first brief goes back into the pool for other teams, but never back to the same team.
 - **Close draw** locks every team on whatever it currently holds.
 - The curveball is already part of each brief. The text only leaves the server once the admin releases it and the team pulls its lever.
+
+## Polling (database load)
+
+Pages poll one cheap endpoint (`/api/me` is a single query). A team polls every 3–5 s only while waiting for an organiser action (draw opening, clock start, curveball release), otherwise every 20–30 s, and not at all once locked on `/spin`. Hidden tabs don't poll; focus triggers one refetch. Admin polls every 5 s, stage every 3 s. Search and filters on `/admin` are client-side.
+
+## Demo mode
+
+With no `DATABASE_URL`, the app runs on PGlite (`./.data` locally, `/tmp` on Vercel, where it can reset at any time) and shows a "Demo mode" note with the test logins. Setting `DATABASE_URL` and redeploying switches to the real database and hides the note.
 
 ## Local development
 
@@ -64,7 +71,7 @@ All data goes through the Next.js server with the database connection string. Th
 
 - 8:00: teams log in at check-in and accept the rules (the lever stays locked).
 - 8:50: **Open spinning** on `/admin`. Put `/stage` on the projector.
-- About 9:15: **Close draw** (locks unused respins).
+- About 9:15: **Close draw** (locks unused respins), then **Start 6-hour clock** (deadline = start + 6 h).
 - 1:30 PM: **Release to all** (or by selected rows).
 - 3:15 PM: submissions close automatically (change the deadline on `/admin`; **+10 min** per team for emergencies).
 - Fallback: **Spin for team** on a team row if someone can't log in.
