@@ -2,44 +2,25 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
-import { useEffect, useState } from "react";
-import { ArrowRight, CalendarDays, Clock, MapPin } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowRight, CalendarDays, Clock, FileText, MapPin } from "lucide-react";
 import { Snow } from "@/components/snow";
-import { Scenery } from "@/components/scenery";
 import { Header } from "@/components/header";
 import { SlotMachine } from "@/components/slot-machine";
 import { BRIEF_REELS } from "@/components/reels";
-import { decoyStrip } from "@/lib/decoys";
+import { ScrollStory } from "@/components/scroll-story";
+import { SmoothScroll } from "@/components/smooth-scroll";
 import { EVENT } from "@/lib/event";
 
 const ease = [0.65, 0, 0.35, 1] as const;
 const rise = (d = 0) => ({ initial: { opacity: 0, y: 28 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, delay: d, ease } });
 
 export default function Home() {
-  const [spinId, setSpinId] = useState(0);
-  const [values, setValues] = useState<string[] | null>(null);
-  const [busy, setBusy] = useState(false);
-
-  const demoSpin = () => {
-    if (busy) return;
-    setBusy(true);
-    setValues([decoyStrip("dataset", 1)[0], decoyStrip("user", 1)[0], decoyStrip("mission", 1)[0]]);
-    setSpinId((s) => s + 1);
-  };
-
-  // Attract mode: the machine spins itself every few seconds.
-  useEffect(() => {
-    const first = setTimeout(demoSpin, 1600);
-    const id = setInterval(() => !document.hidden && demoSpin(), 7000);
-    return () => {
-      clearTimeout(first);
-      clearInterval(id);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  const router = useRouter();
 
   return (
-    <main className="relative min-h-dvh overflow-hidden">
+    <main className="relative min-h-dvh overflow-x-clip">
+      <SmoothScroll />
       <Snow />
       <Header
         right={
@@ -71,10 +52,19 @@ export default function Home() {
               Spin a random <b className="text-ink">dataset</b>, <b className="text-ink">user</b> and <b className="text-ink">mission</b>. Build an
               AI-powered product for it, then adapt to a <span className="rounded-full bg-peach px-2.5 py-0.5 text-ink">curveball</span>.
             </motion.p>
+            <motion.div {...rise(0.65)} className="mt-8 flex flex-wrap gap-3">
+              <Link href="/spin" className="group inline-flex items-center gap-2 rounded-full bg-clay px-7 py-3.5 font-semibold text-white shadow-[0_14px_30px_-12px_rgba(196,100,59,0.8)] transition-colors duration-500 hover:bg-clay-2">
+                Spin for your brief <ArrowRight className="size-4 transition-transform duration-500 group-hover:translate-x-1" />
+              </Link>
+              <Link href="/brief" className="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-paper px-7 py-3.5 font-semibold transition-colors duration-500 hover:border-clay hover:text-clay">
+                <FileText className="size-4" /> My brief
+              </Link>
+            </motion.div>
           </div>
 
           <motion.div initial={{ opacity: 0, scale: 0.92, rotate: -2 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1.1, delay: 0.35, ease }} className="flex justify-center lg:justify-end">
-            <SlotMachine reels={BRIEF_REELS} values={values} spinId={spinId} onPull={demoSpin} onSpinEnd={() => setBusy(false)} leverDisabled={busy} />
+            {/* Static on purpose: pulling the lever takes you to your real spin (login first). */}
+            <SlotMachine reels={BRIEF_REELS} values={null} spinId={0} onPull={() => router.push("/spin")} />
           </motion.div>
         </div>
 
@@ -95,40 +85,7 @@ export default function Home() {
         </motion.div>
       </section>
 
-      <section className="relative z-10 mx-auto mt-20 max-w-6xl px-5 md:px-8">
-        <h2 className="font-display text-3xl font-bold md:text-4xl">How the day works</h2>
-        <div className="mt-8 grid gap-4 md:grid-cols-4">
-          {[
-            ["01", "Log in", "Use the Team ID and password on the card you get at check-in."],
-            ["02", "Spin", "Pull the lever for your dataset, user and mission. One respin allowed, and it is final."],
-            ["03", "Build", "Six hours to ship an AI-powered product for your brief."],
-            ["04", "Curveball", "After lunch, a second lever unlocks with a twist your product must absorb."],
-          ].map(([n, t, d], i) => (
-            <motion.div
-              key={n}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.8, delay: i * 0.1, ease }}
-              className={`rounded-[1.25rem] p-6 ${i === 3 ? "bg-forest text-cream" : "card"}`}
-            >
-              <div className="text-xs font-bold tracking-label text-clay">STEP {n}</div>
-              <div className="mt-2 font-display text-xl font-bold">{t}</div>
-              <p className={`mt-2 text-sm ${i === 3 ? "text-cream/75" : "text-muted"}`}>{d}</p>
-            </motion.div>
-          ))}
-        </div>
-        <div className="mt-10 flex flex-wrap items-center gap-4">
-          <Link href="/login" className="group inline-flex items-center gap-2 rounded-full bg-clay px-7 py-3.5 font-semibold text-white transition-colors duration-500 hover:bg-clay-2">
-            I have my Team ID <ArrowRight className="size-4 transition-transform duration-500 group-hover:translate-x-1" />
-          </Link>
-          <Link href="/playground" className="text-sm text-muted underline decoration-line underline-offset-4 hover:text-clay">
-            Scroll playground (experiment)
-          </Link>
-        </div>
-      </section>
-
-      <Scenery className="mt-16" />
+      <ScrollStory />
     </main>
   );
 }
