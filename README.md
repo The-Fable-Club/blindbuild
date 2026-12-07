@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Blind Build spin portal
 
-## Getting Started
+The spin portal for **Blind Build**, The Fable Club's 6-hour AI build competition (16 December 2026, VIT Chennai). Planned home: `blindbuild.thefableclub.com`.
 
-First, run the development server:
+Teams log in, pull a lever and get a random brief (**dataset + target user + mission**). After lunch, organisers release a **curveball**, and each team pulls a second lever to reveal it. Teams submit on the site. Admins see everything on `/admin`.
+
+## Pages
+
+| Path | Who | What |
+|---|---|---|
+| `/` | everyone | Landing page with a demo slot machine |
+| `/login` | everyone | Team login (Team ID + password from the check-in card) or admin login |
+| `/spin` | team | Short rules, then the slot machine. 2 tries; a respin throws the first brief away and is final |
+| `/brief` | team | Brief cards, curveball envelope + lever, submission form, timeline, judging |
+| `/admin` | admin | Open/pause/close the draw, release curveballs (all or selected), team list with actions, submissions + CSV, brief editor, add walk-in teams |
+| `/stage` | admin | Projector view: each spin lands live on the big screen |
+| `/playground` | everyone | Experiment with GSAP ScrollTrigger + Lenis scroll effects (not part of the event flow) |
+
+Admins clicking **View as team** see the team pages as the `TEST` team. Its spins never take a brief away from real teams, and it can be reset.
+
+## How the draw works
+
+- `db/combos.json` holds 40 pre-made briefs (dataset, user, mission, curveball). Each user appears only once. Edit `scripts/make-combos.mjs` and rerun it, or edit briefs on `/admin` on the day.
+- A spin hands the team a random brief that no other team holds. Spins run one at a time behind a Postgres advisory lock, and a unique index backs this up, so two teams can't get the same brief.
+- On a respin, the first brief goes back into the pool for other teams, but never back to the same team.
+- **Close draw** locks every team on whatever it currently holds.
+- The curveball is already part of each brief. The text only leaves the server once the admin releases it and the team pulls its lever.
+
+## Local development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Without `DATABASE_URL`, the app runs on **PGlite** (real Postgres in wasm, stored in `./.data`) and seeds itself:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- admin: `admin` / `admin`
+- teams `BB-01`, `BB-02`, `BB-03`, password `snow`
+- `TEST` team (used by "View as team")
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+To start fresh, stop the server and delete `.data/`.
 
-## Learn More
+## Production (events database, `blindbuild` schema)
 
-To learn more about Next.js, take a look at the following resources:
+1. In `.env.local` (and on Vercel) set:
+   - `DATABASE_URL`: the Postgres connection string of the **events** Supabase project. Use the Session pooler or Transaction pooler URI, with special characters in the password percent-encoded.
+   - `SESSION_SECRET`: generate with `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`
+2. Run:
+   ```bash
+   node scripts/setup.mjs migrate          # creates schema blindbuild (RLS on, no public access)
+   node scripts/setup.mjs combos           # loads the 40 briefs
+   node scripts/setup.mjs admin <name>     # one per organiser; prints the password
+   node scripts/setup.mjs test-team
+   node scripts/setup.mjs teams teams.csv  # lines: id,name,member1;member2;member3
+   ```
+   `teams` writes `credentials/cards-*.html` (print it and cut along the dashes) and a CSV. This folder is gitignored, and the passwords are shown only once. To replace a password, use **New password** on the admin page.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The app also applies pending migrations on its first request, so `migrate` is mostly for the first setup.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+All data goes through the Next.js server with the database connection string. The browser never talks to Supabase, and the schema is not exposed to the public API keys.
 
-## Deploy on Vercel
+## Day-of checklist
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- 8:00: teams log in at check-in and accept the rules (the lever stays locked).
+- 8:50: **Open spinning** on `/admin`. Put `/stage` on the projector.
+- About 9:15: **Close draw** (locks unused respins).
+- 1:30 PM: **Release to all** (or by selected rows).
+- 3:15 PM: submissions close automatically (change the deadline on `/admin`; **+10 min** per team for emergencies).
+- Fallback: **Spin for team** on a team row if someone can't log in.
