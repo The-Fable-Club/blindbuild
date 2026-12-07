@@ -1,0 +1,75 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
+/**
+ * Falling snow on a canvas, three depth layers. Near flakes are bigger, faster
+ * and drift more with the pointer, which gives the page a little parallax.
+ */
+export function Snow({ density = 1, className = "", dark = false }: { density?: number; className?: string; dark?: boolean }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = ref.current!;
+    const ctx = canvas.getContext("2d")!;
+    let w = 0, h = 0, raf = 0, t = 0;
+    let wind = 0, windTarget = 0;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    type F = { x: number; y: number; r: number; z: number; s: number; p: number };
+    let flakes: F[] = [];
+
+    const resize = () => {
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(((w * h) / 9000) * density);
+      flakes = Array.from({ length: n }, () => {
+        const z = Math.random();
+        return { x: Math.random() * w, y: Math.random() * h, z, r: 0.8 + z * 2.6, s: 0.25 + z * 0.9, p: Math.random() * Math.PI * 2 };
+      });
+    };
+    const onMove = (e: PointerEvent) => {
+      windTarget = (e.clientX / window.innerWidth - 0.5) * 1.6;
+    };
+    const tick = () => {
+      t += 0.01;
+      wind += (windTarget - wind) * 0.02;
+      ctx.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        f.y += f.s;
+        f.x += Math.sin(t * 2 + f.p) * 0.3 * (0.4 + f.z) + wind * f.z;
+        if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
+        if (f.x > w + 5) f.x = -5;
+        if (f.x < -5) f.x = w + 5;
+        ctx.beginPath();
+        // White on cream needs a faint warm edge to read.
+        ctx.fillStyle = `rgba(255,255,255,${0.6 + f.z * 0.4})`;
+        ctx.shadowColor = dark ? "transparent" : "rgba(150,120,95,0.35)";
+        ctx.shadowBlur = 2 + f.z * 2;
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    resize();
+    tick();
+    const ro = new ResizeObserver(resize);
+    ro.observe(canvas);
+    window.addEventListener("pointermove", onMove);
+    const onVis = () => {
+      cancelAnimationFrame(raf);
+      if (!document.hidden) tick();
+    };
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      window.removeEventListener("pointermove", onMove);
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, [density, dark]);
+
+  return <canvas ref={ref} aria-hidden className={`pointer-events-none fixed inset-0 z-0 h-full w-full ${className}`} />;
+}
