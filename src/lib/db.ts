@@ -62,7 +62,9 @@ async function makePostgres(url: string): Promise<Db> {
 
 async function makePglite(): Promise<Db> {
   const { PGlite } = await import("@electric-sql/pglite");
-  const dir = path.join(process.cwd(), ".data", "pglite");
+  // On Vercel (demo mode, no DATABASE_URL) only /tmp is writable, and it is
+  // per instance: data can reset at any time. Fine for a preview, not for the event.
+  const dir = process.env.VERCEL ? "/tmp/bb-pglite" : path.join(process.cwd(), ".data", "pglite");
   fs.mkdirSync(dir, { recursive: true });
   const pg = new PGlite(dir);
   await pg.waitReady;

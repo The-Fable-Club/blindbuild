@@ -13,7 +13,19 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${poppins.variable} ${inter.variable} antialiased`}>
-      <body className="min-h-dvh">{children}</body>
+      <body className="min-h-dvh">
+        {children}
+        {!process.env.DATABASE_URL && <DemoRibbon />}
+      </body>
     </html>
+  );
+}
+
+/** Shown while no real database is connected (local dev and the preview deploy). */
+function DemoRibbon() {
+  return (
+    <div className="fixed right-3 bottom-3 z-[60] max-w-[16rem] rounded-2xl bg-ink/90 px-4 py-2.5 text-[11px] leading-snug text-cream shadow-xl backdrop-blur">
+      <b className="text-peach">Demo mode</b>: no real database yet, data may reset. Admin <b>admin / admin</b>, teams <b>BB-01..03 / snow</b>.
+    </div>
   );
 }

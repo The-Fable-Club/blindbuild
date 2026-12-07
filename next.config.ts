@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // PGlite (local dev database) ships its own wasm/data files.
   serverExternalPackages: ["@electric-sql/pglite"],
+  // Migrations are read from disk at runtime.
+  outputFileTracingIncludes: { "/api/**": ["./db/**/*"] },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
