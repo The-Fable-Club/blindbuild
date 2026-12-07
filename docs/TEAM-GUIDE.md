@@ -25,7 +25,7 @@ The site runs the Blind Build draw on 16 December. Teams spin for their brief on
    They can **keep** the brief or use their **one respin**. Respinning throws the first brief away for good, and the second one is final.
 5. **Brief page.** This is the team's home for the day:
    - their dataset, user and mission, with the dataset download link
-   - a **build clock** that counts down the 6 hours once an organiser starts it
+   - a **build clock** that counts down from 9:15 AM to the 3:15 PM deadline on its own
    - the **curveball** envelope, sealed until we release it; then a second lever appears and they pull it to reveal their curveball
    - the **submission form**: GitHub link, live link or screen recording, and a note under 100 words. They can edit it until the deadline, and it locks at 3:15 PM
    - the day's timeline and the judging criteria
@@ -37,7 +37,7 @@ The site runs the Blind Build draw on 16 December. Teams spin for their brief on
 | Before the draw | Check every team appears in the list. Add walk-in teams under **Add team**; the password is shown once, so write it on their card |
 | 8:50 | **Open spinning**. Put **Stage view** on the projector, where each spin lands live on the big screen |
 | About 9:15 | **Close draw**. Anyone who hasn't used their respin is locked on their first brief |
-| 9:15 | **Start 6-hour clock**. Every team's timer starts, and the deadline becomes start + 6 hours |
+| 9:15 | Nothing to press: every team's clock starts on its own. If the day runs late, change the deadline on `/admin` |
 | 1:30 PM | **Release to all** sends out the curveballs. To release to only some teams, tick their rows and use **Release to selected** |
 | 3:15 PM | Submissions close by themselves. **Submissions** tab → **Export CSV** for the judges |
 
@@ -58,4 +58,4 @@ The site runs the Blind Build draw on 16 December. Teams spin for their brief on
 - **No two teams get the same brief.** Each brief is a pre-made set of dataset, user, mission and curveball, handed out at random. Each target user appears only once.
 - **Curveballs are already set inside each brief**, so a clash like "colour blind" for a visually impaired user can't happen. Keep the paper bowl as a backup only.
 - If the site goes down, run the doc's fallback: organisers spin on the team's behalf from the admin page, or use paper.
-- The site checks for updates every few seconds only while a team is waiting on us (draw opening, clock start, curveball release). The rest of the time it checks rarely.
+- The site checks for updates every few seconds only while a team waits for the draw to open, and every 20 s from 1 PM until their curveball is out. Otherwise it checks every 5 minutes.

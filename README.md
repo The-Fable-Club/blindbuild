@@ -11,7 +11,7 @@ Teams log in, pull a lever and get a random brief (**dataset + target user + mis
 | `/` | everyone | Landing page: static slot machine, buttons to spin / brief, then a scroll-driven explainer (GSAP ScrollTrigger + Lenis) ending in the login button |
 | `/login` | everyone | Team login (Team ID + password from the check-in card) or admin login |
 | `/spin` | team | Short rules, then the slot machine. 2 tries; a respin throws the first brief away and is final |
-| `/brief` | team | Brief cards, live 6-hour build clock, curveball envelope + lever, submission form, timeline, judging |
+| `/brief` | team | Brief cards, build clock (runs in the browser, 9:15 AM to the deadline), curveball envelope + lever, submission form, timeline, judging |
 | `/admin` | admin | Open/pause/close the draw, release curveballs (all or selected), team list with actions, submissions + CSV, brief editor, add walk-in teams |
 | `/stage` | admin | Projector view: each spin lands live on the big screen |
 
@@ -27,7 +27,7 @@ Admins clicking **View as team** see the team pages as the `TEST` team. Its spin
 
 ## Polling (database load)
 
-Pages poll one cheap endpoint (`/api/me` is a single query). A team polls every 3–5 s only while waiting for an organiser action (draw opening, clock start, curveball release), otherwise every 20–30 s, and not at all once locked on `/spin`. Hidden tabs don't poll; focus triggers one refetch. Admin polls every 5 s, stage every 3 s. Search and filters on `/admin` are client-side.
+Pages poll one cheap endpoint (`/api/me` is a single query). The build clock runs in the browser, so `/brief` checks the server only every 5 min, or every 20 s from 1 PM until that team's curveball is released. `/spin` polls every 3 s only while waiting for the draw to open, and not at all once locked. Hidden tabs don't poll; focus triggers one refetch. Admin polls every 5 s, stage every 3 s. Search and filters on `/admin` are client-side.
 
 ## Demo mode
 
@@ -71,7 +71,7 @@ All data goes through the Next.js server with the database connection string. Th
 
 - 8:00: teams log in at check-in and accept the rules (the lever stays locked).
 - 8:50: **Open spinning** on `/admin`. Put `/stage` on the projector.
-- About 9:15: **Close draw** (locks unused respins), then **Start 6-hour clock** (deadline = start + 6 h).
+- About 9:15: **Close draw** (locks unused respins). The build clock needs no start: it counts to the deadline (3:15 PM, changeable on `/admin`).
 - 1:30 PM: **Release to all** (or by selected rows).
 - 3:15 PM: submissions close automatically (change the deadline on `/admin`; **+10 min** per team for emergencies).
 - Fallback: **Spin for team** on a team row if someone can't log in.

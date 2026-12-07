@@ -42,7 +42,7 @@ type TeamRow = {
 type Overview = {
   username: string;
   now: string;
-  state: { drawOpen: boolean; drawClosed: boolean; submitDeadline: string; buildStartedAt: string | null };
+  state: { drawOpen: boolean; drawClosed: boolean; submitDeadline: string };
   teams: TeamRow[];
   combos: Combo[];
 };
@@ -173,12 +173,7 @@ function Admin() {
 
           <DeadlineCard
             deadline={data.state.submitDeadline}
-            startedAt={data.state.buildStartedAt}
             onSet={(when) => act({ action: "deadline", when }, "Deadline updated")}
-            onClock={(mode) =>
-              confirm(mode === "start" ? "Start the 6-hour build clock now? The deadline becomes now + 6 hours." : "Reset the clock? The deadline goes back to 3:15 PM on event day.") &&
-              act({ action: "clock", mode }, mode === "start" ? "Build clock started" : "Clock reset")
-            }
           />
         </div>
 
@@ -227,13 +222,13 @@ function CtlButton({ children, icon, onClick, strong, light, disabled }: { child
   );
 }
 
-function DeadlineCard({ deadline, startedAt, onSet, onClock }: { deadline: string; startedAt: string | null; onSet: (iso: string) => void; onClock: (mode: "start" | "reset") => void }) {
+function DeadlineCard({ deadline, onSet }: { deadline: string; onSet: (iso: string) => void }) {
   const [edit, setEdit] = useState(false);
   const local = toIstInput(deadline);
   const [val, setVal] = useState(local);
   return (
     <div className="card p-5">
-      <div className="text-[10px] font-bold tracking-label text-clay">BUILD CLOCK · DEADLINE (IST)</div>
+      <div className="text-[10px] font-bold tracking-label text-clay">SUBMISSION DEADLINE (IST)</div>
       {edit ? (
         <div className="mt-3 flex gap-2">
           <input type="datetime-local" value={val} onChange={(e) => setVal(e.target.value)} className="field py-2 text-sm" />
@@ -255,18 +250,7 @@ function DeadlineCard({ deadline, startedAt, onSet, onClock }: { deadline: strin
           </button>
         </div>
       )}
-      <div className="mt-3 flex items-center justify-between gap-2 border-t border-line pt-3">
-        <span className="text-xs text-muted">{startedAt ? `Build clock started ${fmtIst(startedAt)}` : "Build clock not started"}</span>
-        {startedAt ? (
-          <button onClick={() => onClock("reset")} className="rounded-full border border-line px-3 py-1.5 text-xs font-semibold hover:border-clay hover:text-clay">
-            Reset clock
-          </button>
-        ) : (
-          <button onClick={() => onClock("start")} className="inline-flex items-center gap-1.5 rounded-full bg-clay px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-clay-2">
-            <Play className="size-3.5" /> Start 6-hour clock
-          </button>
-        )}
-      </div>
+      <p className="mt-3 border-t border-line pt-3 text-xs text-muted">Build runs 9:15 AM to this time. Team clocks count down to it on their own, no start needed.</p>
     </div>
   );
 }
