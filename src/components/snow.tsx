@@ -18,6 +18,19 @@ export function Snow({ density = 1, className = "", dark = false }: { density?: 
     type F = { x: number; y: number; r: number; z: number; s: number; p: number };
     let flakes: F[] = [];
 
+    // One pre-drawn flake (with its soft edge), stamped with drawImage. Canvas
+    // shadowBlur per flake per frame is very slow and made scrolling choppy.
+    const R = 8;
+    const sprite = document.createElement("canvas");
+    sprite.width = sprite.height = R * 4;
+    const sc = sprite.getContext("2d")!;
+    sc.fillStyle = "#fff";
+    sc.shadowColor = dark ? "transparent" : "rgba(150,120,95,0.45)";
+    sc.shadowBlur = R * 0.9;
+    sc.beginPath();
+    sc.arc(R * 2, R * 2, R, 0, Math.PI * 2);
+    sc.fill();
+
     const resize = () => {
       w = canvas.clientWidth;
       h = canvas.clientHeight;
@@ -43,14 +56,12 @@ export function Snow({ density = 1, className = "", dark = false }: { density?: 
         if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
         if (f.x > w + 5) f.x = -5;
         if (f.x < -5) f.x = w + 5;
-        ctx.beginPath();
-        // White on cream needs a faint warm edge to read.
-        ctx.fillStyle = `rgba(255,255,255,${0.6 + f.z * 0.4})`;
-        ctx.shadowColor = dark ? "transparent" : "rgba(150,120,95,0.35)";
-        ctx.shadowBlur = 2 + f.z * 2;
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fill();
+        // White on cream needs the sprite's faint warm edge to read.
+        const d = f.r * 4;
+        ctx.globalAlpha = 0.6 + f.z * 0.4;
+        ctx.drawImage(sprite, f.x - d / 2, f.y - d / 2, d, d);
       }
+      ctx.globalAlpha = 1;
       raf = requestAnimationFrame(tick);
     };
     resize();
