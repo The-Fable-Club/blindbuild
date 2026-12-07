@@ -30,7 +30,8 @@ export default function SpinPage() {
 function Spin() {
   const router = useRouter();
   const toast = useToast();
-  const { data, refresh } = usePoll<TeamView>("/api/me", 3000);
+  const [pollMs, setPollMs] = useState<number | null>(4000);
+  const { data, refresh } = usePoll<TeamView>("/api/me", pollMs);
   const [spinId, setSpinId] = useState(0);
   const [values, setValues] = useState<string[] | null>(null);
   const [spinning, setSpinning] = useState(false);
@@ -38,9 +39,16 @@ function Spin() {
   const [burst, setBurst] = useState(0);
   const [machineKey, setMachineKey] = useState(0);
   const replayed = useRef(false);
+  const quietLanding = useRef(false); // replay after a reload: no fireworks
 
   const team = data?.team;
   const brief = data?.brief ?? null;
+
+  // Poll only while waiting on the organisers (draw opening). Everything else
+  // this page changes itself, and a tab switch refetches anyway.
+  const waitingForDraw = !!data && data.team.rulesAccepted && !data.brief && !data.team.isTest && (!data.state.drawOpen || data.state.drawClosed);
+  const wantMs = !data ? 4000 : waitingForDraw ? 3000 : data.team.locked ? null : 20000;
+  if (wantMs !== pollMs) setPollMs(wantMs);
 
   // A locked team that reloads this page goes straight to its brief.
   useEffect(() => {
@@ -52,6 +60,7 @@ function Spin() {
     if (replayed.current || !data) return;
     replayed.current = true;
     if (data.brief && !data.team.locked) {
+      quietLanding.current = true;
       // One-off replay when the first poll lands; not a render loop.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setValues(toValues(data.brief));
@@ -77,7 +86,8 @@ function Spin() {
   const onSpinEnd = async () => {
     await refresh();
     setSpinning(false);
-    setBurst((b) => b + 1);
+    if (quietLanding.current) quietLanding.current = false;
+    else setBurst((b) => b + 1);
   };
 
   const keep = async () => {
