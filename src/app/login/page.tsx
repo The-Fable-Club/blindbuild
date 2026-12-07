@@ -2,7 +2,8 @@
 
 import { motion, useAnimate } from "motion/react";
 import { useState } from "react";
-import { ArrowRight, KeyRound, Loader2 } from "lucide-react";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, KeyRound, Loader2 } from "lucide-react";
 import { Snow } from "@/components/snow";
 import { Scenery } from "@/components/scenery";
 import { Header } from "@/components/header";
@@ -42,62 +43,67 @@ export default function Login() {
       <Header />
       <div className="relative z-10 flex flex-1 items-center justify-center px-5 py-10">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease }} className="relative w-full max-w-md">
-          <SnowCap className="absolute -top-6 -left-4 z-10 w-44" />
-          <form ref={scope} onSubmit={submit} className="relative rounded-[2rem] border-b-[10px] border-forest-2 bg-forest p-7 text-cream shadow-2xl md:p-9">
-            <div className="flex items-center gap-3 pt-3">
-              <KeyRound className="size-6 text-peach" />
-              <h1 className="font-display text-2xl font-bold">{kind === "team" ? "Team login" : "Organiser login"}</h1>
-            </div>
-            <p className="mt-2 text-sm text-cream/70">
-              {kind === "team" ? "Your Team ID and password are on the card from check-in." : "Admins get the organiser dashboard."}
-            </p>
+          <Link href="/" className="group mb-8 inline-flex items-center gap-2 rounded-full border border-line bg-cream/80 px-4 py-2 text-sm font-semibold text-ink transition-colors duration-500 hover:border-clay hover:text-clay">
+            <ArrowLeft className="size-4 transition-transform duration-500 group-hover:-translate-x-1" /> Back
+          </Link>
+          <div className="relative">
+            <SnowCap className="absolute -top-6 -left-4 z-10 w-44" />
+            <form ref={scope} onSubmit={submit} className="relative rounded-[2rem] border-b-[10px] border-forest-2 bg-forest p-7 text-cream shadow-2xl md:p-9">
+              <div className="flex items-center gap-3 pt-3">
+                <KeyRound className="size-6 text-peach" />
+                <h1 className="font-display text-2xl font-bold">{kind === "team" ? "Team login" : "Organiser login"}</h1>
+              </div>
+              <p className="mt-2 text-sm text-cream/70">
+                {kind === "team" ? "Your Team ID and password are on the card from check-in." : "Admins get the organiser dashboard."}
+              </p>
 
-            <div className="relative mt-6 grid grid-cols-2 rounded-full bg-forest-2 p-1 text-sm font-semibold">
-              <motion.div
-                className="absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-cream"
-                animate={{ x: kind === "team" ? 0 : "100%" }}
-                transition={{ duration: 0.6, ease }}
-              />
-              {(["team", "admin"] as const).map((k) => (
-                <button
-                  key={k}
-                  type="button"
-                  onClick={() => setKind(k)}
-                  className={`relative z-10 rounded-full py-2 transition-colors duration-500 ${kind === k ? "text-ink" : "text-cream/70"}`}
-                >
-                  {k === "team" ? "Team" : "Admin"}
-                </button>
-              ))}
-            </div>
+              <div className="relative mt-6 grid grid-cols-2 rounded-full bg-forest-2 p-1 text-sm font-semibold">
+                <motion.div
+                  className="absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-cream"
+                  animate={{ x: kind === "team" ? 0 : "100%" }}
+                  transition={{ duration: 0.6, ease }}
+                />
+                {(["team", "admin"] as const).map((k) => (
+                  <button
+                    key={k}
+                    type="button"
+                    onClick={() => setKind(k)}
+                    className={`relative z-10 rounded-full py-2 transition-colors duration-500 ${kind === k ? "text-ink" : "text-cream/70"}`}
+                  >
+                    {k === "team" ? "Team" : "Admin"}
+                  </button>
+                ))}
+              </div>
 
-            <label className="mt-6 block">
-              <span className="text-[10px] font-semibold tracking-label text-peach">{kind === "team" ? "TEAM ID" : "USERNAME"}</span>
-              <input
-                value={id}
-                onChange={(e) => setId(e.target.value)}
-                autoComplete="username"
-                autoCapitalize={kind === "team" ? "characters" : "none"}
-                placeholder={kind === "team" ? "BB-07" : "admin"}
-                className="field mt-1.5 text-ink uppercase placeholder:normal-case"
-                style={kind === "admin" ? { textTransform: "none" } : undefined}
-                required
-              />
-            </label>
-            <label className="mt-4 block">
-              <span className="text-[10px] font-semibold tracking-label text-peach">PASSWORD</span>
-              <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" className="field mt-1.5 text-ink" required />
-            </label>
+              <label className="mt-6 block">
+                <span className="text-[10px] font-semibold tracking-label text-peach">{kind === "team" ? "TEAM ID" : "USERNAME"}</span>
+                <input
+                  value={id}
+                  onChange={(e) => setId(e.target.value)}
+                  autoComplete="username"
+                  autoCapitalize={kind === "team" ? "characters" : "none"}
+                  placeholder={kind === "team" ? "BB-07" : "admin"}
+                  className="field mt-1.5 text-ink uppercase placeholder:normal-case"
+                  style={kind === "admin" ? { textTransform: "none" } : undefined}
+                  required
+                />
+              </label>
+              <label className="mt-4 block">
+                <span className="text-[10px] font-semibold tracking-label text-peach">PASSWORD</span>
+                <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" className="field mt-1.5 text-ink" required />
+              </label>
 
-            {error && (
-              <motion.p initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className="mt-4 rounded-xl bg-clay/20 px-4 py-2.5 text-sm text-peach">
-                {error}
-              </motion.p>
-            )}
+              {error && (
+                <motion.p initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className="mt-4 rounded-xl bg-clay/20 px-4 py-2.5 text-sm text-peach">
+                  {error}
+                </motion.p>
+              )}
 
-            <button disabled={busy} className="group mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-clay py-3.5 font-semibold text-white transition-colors duration-500 hover:bg-clay-2 disabled:opacity-70">
-              {busy ? <Loader2 className="size-5 animate-spin" /> : <>Let me in <ArrowRight className="size-4 transition-transform duration-500 group-hover:translate-x-1" /></>}
-            </button>
-          </form>
+              <button disabled={busy} className="group mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-clay py-3.5 font-semibold text-white transition-colors duration-500 hover:bg-clay-2 disabled:opacity-70">
+                {busy ? <Loader2 className="size-5 animate-spin" /> : <>Let me in <ArrowRight className="size-4 transition-transform duration-500 group-hover:translate-x-1" /></>}
+              </button>
+            </form>
+          </div>
         </motion.div>
       </div>
       <Scenery />
