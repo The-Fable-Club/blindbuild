@@ -30,7 +30,13 @@ export default function BriefPage() {
 function BriefView() {
   const router = useRouter();
   const toast = useToast();
-  const { data, refresh } = usePoll<TeamView>("/api/me", 4000);
+  const [pollMs, setPollMs] = useState<number | null>(5000);
+  const { data, refresh } = usePoll<TeamView>("/api/me", pollMs);
+  // Fast only while waiting for an organiser action (clock start, curveball
+  // release); otherwise a slow check for deadline extensions.
+  const waiting = !!data && (!data.state.buildStartedAt || !data.team.curveballReleased);
+  const wantMs = !data ? 5000 : waiting ? 5000 : 30000;
+  if (wantMs !== pollMs) setPollMs(wantMs);
   const [burst, setBurst] = useState(0);
 
   useEffect(() => {
@@ -61,7 +67,7 @@ function BriefView() {
             <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tight md:text-6xl">{team.name}</h1>
             {team.members.length > 0 && <p className="mt-2 text-muted">{team.members.join(" · ")}</p>}
           </motion.div>
-          <Countdown deadline={data.deadline} serverNow={data.now} />
+          <Countdown deadline={data.deadline} serverNow={data.now} startedAt={data.state.buildStartedAt} hours={data.state.buildHours} />
         </div>
 
         <div className="mt-8">
@@ -91,25 +97,35 @@ function BriefView() {
 
 /* ------------------------------------------------------------ countdown */
 
-function Countdown({ deadline, serverNow }: { deadline: string; serverNow: string }) {
+function Countdown({ deadline, serverNow, startedAt, hours }: { deadline: string; serverNow: string; startedAt: string | null; hours: number }) {
+  // Trust the server's clock, not the laptop's.
   const [skew] = useState(() => new Date(serverNow).getTime() - Date.now());
-  const now = useNow(1000) + skew;
-  const left = new Date(deadline).getTime() - now;
-  const start = eventTime("09:15").getTime();
-  const notStarted = now < start;
-  const ms = notStarted ? new Date(deadline).getTime() - start : Math.max(0, left);
-  const h = Math.floor(ms / 3.6e6);
-  const m = Math.floor((ms % 3.6e6) / 6e4);
-  const s = Math.floor((ms % 6e4) / 1000);
+  const now = useNow(250) + skew;
+  const total = hours * 3.6e6;
+  const end = new Date(deadline).getTime();
+  const started = !!startedAt;
+  const left = started ? Math.max(0, end - now) : total;
+  const done = started && left <= 0;
+  const progress = started ? Math.min(1, (now - new Date(startedAt).getTime()) / Math.max(1, end - new Date(startedAt).getTime())) : 0;
+  const h = Math.floor(left / 3.6e6);
+  const m = Math.floor((left % 3.6e6) / 6e4);
+  const sec = Math.floor((left % 6e4) / 1000);
   const pad = (n: number) => String(n).padStart(2, "0");
+  const tone = done ? "bg-ink text-cream" : started && left < 30 * 6e4 ? "bg-clay text-white" : "bg-forest text-cream";
   return (
-    <div className={`rounded-[1.25rem] px-6 py-4 ${left <= 0 ? "bg-ink text-cream" : left < 30 * 6e4 ? "bg-clay text-white" : "bg-forest text-cream"}`}>
-      <div className="text-[10px] font-bold tracking-label opacity-80">{left <= 0 ? "SUBMISSIONS CLOSED" : notStarted ? "BUILD TIME" : "TIME LEFT TO SUBMIT"}</div>
+    <motion.div layout className={`min-w-[15rem] overflow-hidden rounded-[1.25rem] px-6 pt-4 pb-3 transition-colors duration-700 ${tone}`}>
+      <div className="flex items-center gap-2 text-[10px] font-bold tracking-label opacity-85">
+        {!started && <span className="size-1.5 animate-pulse-soft rounded-full bg-peach" />}
+        {done ? "TIME'S UP · SUBMISSIONS CLOSED" : started ? "BUILD CLOCK · TIME LEFT" : "BUILD CLOCK · STARTS AT 9:15"}
+      </div>
       <div className="mt-1 font-display text-4xl font-bold tabular-nums">
         {pad(h)}:{pad(m)}
-        <span className="text-2xl opacity-70">:{pad(s)}</span>
+        <span className="text-2xl opacity-70">:{pad(sec)}</span>
       </div>
-    </div>
+      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/15">
+        <div className="h-full rounded-full bg-peach transition-[width] duration-300 ease-linear" style={{ width: `${progress * 100}%` }} />
+      </div>
+    </motion.div>
   );
 }
 

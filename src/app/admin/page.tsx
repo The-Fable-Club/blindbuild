@@ -7,7 +7,7 @@ import { ChevronDown, Download, Eye, KeyRound, LogOut, MonitorPlay, Pause, Play,
 import { Wordmark } from "@/components/brand";
 import { Loading } from "@/components/loading";
 import { ToastProvider, useToast } from "@/components/toast";
-import { api, logout, useNow, usePoll } from "@/lib/client";
+import { api, logout, usePoll } from "@/lib/client";
 
 const ease = [0.65, 0, 0.35, 1] as const;
 
@@ -34,7 +34,6 @@ type TeamRow = {
   locked: boolean;
   curveballReleased: boolean;
   curveballRevealed: boolean;
-  lastSeenAt: string | null;
   spunAt: string | null;
   submitExtension: string | null;
   combo: Combo | null;
@@ -43,7 +42,7 @@ type TeamRow = {
 type Overview = {
   username: string;
   now: string;
-  state: { drawOpen: boolean; drawClosed: boolean; submitDeadline: string };
+  state: { drawOpen: boolean; drawClosed: boolean; submitDeadline: string; buildStartedAt: string | null };
   teams: TeamRow[];
   combos: Combo[];
 };
@@ -58,10 +57,9 @@ export default function AdminPage() {
 
 function Admin() {
   const toast = useToast();
-  const { data, refresh } = usePoll<Overview>("/api/admin/overview", 3000);
+  const { data, refresh } = usePoll<Overview>("/api/admin/overview", 5000);
   const [tab, setTab] = useState<"teams" | "submissions" | "combos" | "add">("teams");
   const [selected, setSelected] = useState<Set<string>>(new Set());
-  const nowMs = useNow(5000);
 
   const act = async (body: Record<string, unknown>, ok?: string) => {
     try {
@@ -77,9 +75,9 @@ function Admin() {
 
   if (!data) return <Loading />;
   const real = data.teams.filter((t) => !t.isTest);
-  const online = real.filter((t) => t.lastSeenAt && nowMs - new Date(t.lastSeenAt).getTime() < 20_000).length;
   const stats = [
-    { k: "Online now", v: `${online}/${real.length}` },
+    { k: "Teams", v: real.length },
+    { k: "Rules OK", v: real.filter((t) => t.rulesAccepted).length },
     { k: "Spun", v: real.filter((t) => t.combo).length },
     { k: "Locked", v: real.filter((t) => t.locked).length },
     { k: "Curveball out", v: real.filter((t) => t.curveballReleased).length },
@@ -113,7 +111,7 @@ function Admin() {
       </header>
 
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
           {stats.map((s, i) => (
             <motion.div key={s.k} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04, duration: 0.6, ease }} className="card px-4 py-3">
               <div className="text-[10px] font-bold tracking-[0.16em] text-muted uppercase">{s.k}</div>
@@ -173,7 +171,15 @@ function Admin() {
             </div>
           </div>
 
-          <DeadlineCard deadline={data.state.submitDeadline} onSet={(when) => act({ action: "deadline", when }, "Deadline updated")} />
+          <DeadlineCard
+            deadline={data.state.submitDeadline}
+            startedAt={data.state.buildStartedAt}
+            onSet={(when) => act({ action: "deadline", when }, "Deadline updated")}
+            onClock={(mode) =>
+              confirm(mode === "start" ? "Start the 6-hour build clock now? The deadline becomes now + 6 hours." : "Reset the clock? The deadline goes back to 3:15 PM on event day.") &&
+              act({ action: "clock", mode }, mode === "start" ? "Build clock started" : "Clock reset")
+            }
+          />
         </div>
 
         {/* tabs */}
@@ -221,13 +227,13 @@ function CtlButton({ children, icon, onClick, strong, light, disabled }: { child
   );
 }
 
-function DeadlineCard({ deadline, onSet }: { deadline: string; onSet: (iso: string) => void }) {
+function DeadlineCard({ deadline, startedAt, onSet, onClock }: { deadline: string; startedAt: string | null; onSet: (iso: string) => void; onClock: (mode: "start" | "reset") => void }) {
   const [edit, setEdit] = useState(false);
   const local = toIstInput(deadline);
   const [val, setVal] = useState(local);
   return (
     <div className="card p-5">
-      <div className="text-[10px] font-bold tracking-label text-clay">SUBMISSION DEADLINE (IST)</div>
+      <div className="text-[10px] font-bold tracking-label text-clay">BUILD CLOCK · DEADLINE (IST)</div>
       {edit ? (
         <div className="mt-3 flex gap-2">
           <input type="datetime-local" value={val} onChange={(e) => setVal(e.target.value)} className="field py-2 text-sm" />
@@ -249,6 +255,18 @@ function DeadlineCard({ deadline, onSet }: { deadline: string; onSet: (iso: stri
           </button>
         </div>
       )}
+      <div className="mt-3 flex items-center justify-between gap-2 border-t border-line pt-3">
+        <span className="text-xs text-muted">{startedAt ? `Build clock started ${fmtIst(startedAt)}` : "Build clock not started"}</span>
+        {startedAt ? (
+          <button onClick={() => onClock("reset")} className="rounded-full border border-line px-3 py-1.5 text-xs font-semibold hover:border-clay hover:text-clay">
+            Reset clock
+          </button>
+        ) : (
+          <button onClick={() => onClock("start")} className="inline-flex items-center gap-1.5 rounded-full bg-clay px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-clay-2">
+            <Play className="size-3.5" /> Start 6-hour clock
+          </button>
+        )}
+      </div>
     </div>
   );
 }
@@ -257,11 +275,9 @@ function DeadlineCard({ deadline, onSet }: { deadline: string; onSet: (iso: stri
 
 function Status({ t }: { t: TeamRow }) {
   const chip = (text: string, cls: string) => <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${cls}`}>{text}</span>;
-  const nowMs = useNow(5000);
-  const online = t.lastSeenAt && nowMs - new Date(t.lastSeenAt).getTime() < 20_000;
   return (
     <div className="flex flex-wrap gap-1">
-      {chip(online ? "online" : t.lastSeenAt ? "away" : "not logged in", online ? "bg-forest text-cream" : "bg-line text-muted")}
+      {!t.combo && chip(t.rulesAccepted ? "ready to spin" : "rules not accepted", "bg-line text-muted")}
       {t.combo && chip(t.locked ? "locked" : `try ${t.tries}/2`, t.locked ? "bg-ink text-cream" : "bg-peach text-clay-2")}
       {t.curveballRevealed ? chip("curveball seen", "bg-clay text-white") : t.curveballReleased ? chip("curveball out", "bg-peach text-clay-2") : null}
       {t.submission && chip("submitted", "bg-pine text-white")}
@@ -355,7 +371,7 @@ function TeamDetail({ t, act }: { t: TeamRow; act: (b: Record<string, unknown>, 
           </div>
         )}
         <div className="text-xs text-muted">
-          Last seen {fmtIst(t.lastSeenAt)} · spun {fmtIst(t.spunAt)}
+          Spun {fmtIst(t.spunAt)}
           {t.submitExtension && <> · deadline extended to {fmtIst(t.submitExtension)}</>}
         </div>
         {pw && (

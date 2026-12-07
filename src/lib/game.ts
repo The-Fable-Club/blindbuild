@@ -22,7 +22,6 @@ type TeamRow = {
   curveball_released: boolean;
   curveball_revealed: boolean;
   submit_extension: string | Date | null;
-  last_seen_at: string | Date | null;
   spun_at: string | Date | null;
 };
 type ComboRow = {
@@ -37,13 +36,15 @@ type ComboRow = {
   curveball: string;
   curveball_desc: string;
 };
-type StateRow = { draw_open: boolean; draw_closed: boolean; submit_deadline: string | Date };
+type StateRow = { draw_open: boolean; draw_closed: boolean; submit_deadline: string | Date; build_started_at: string | Date | null };
+export const BUILD_HOURS = 6;
+const DEFAULT_DEADLINE = "2026-12-16 15:15:00+05:30";
 type SubmissionRow = { team_id: string; repo_url: string; demo_url: string; note: string; submitted_at: string | Date; updated_at: string | Date };
 
 const iso = (d: string | Date | null) => (d == null ? null : new Date(d).toISOString());
 
 async function getState(q: Q) {
-  const [s] = await q.query<StateRow>(`select draw_open, draw_closed, submit_deadline from blindbuild.state where id = 1`);
+  const [s] = await q.query<StateRow>(`select draw_open, draw_closed, submit_deadline, build_started_at from blindbuild.state where id = 1`);
   return s;
 }
 
@@ -83,14 +84,23 @@ export async function getTestTeamId() {
 
 export async function getTeamView(teamId: string) {
   const db = await getDb();
-  const [t] = await db.query<TeamRow>(
-    `update blindbuild.teams set last_seen_at = now() where id = $1 returning *`,
+  // One round trip: team + brief + state + submission. This is what every team polls.
+  const [r] = await db.query<TeamRow & StateRow & Partial<ComboRow> & { s_repo: string | null; s_demo: string | null; s_note: string | null; s_at: string | Date | null; s_up: string | Date | null }>(
+    `select t.*, st.draw_open, st.draw_closed, st.submit_deadline, st.build_started_at,
+            c.dataset, c.dataset_desc, c.dataset_url, c.target_user, c.user_desc, c.mission, c.mission_desc, c.curveball, c.curveball_desc,
+            s.repo_url as s_repo, s.demo_url as s_demo, s.note as s_note, s.submitted_at as s_at, s.updated_at as s_up
+       from blindbuild.teams t
+       cross join blindbuild.state st
+       left join blindbuild.combos c on c.id = t.combo_id
+       left join blindbuild.submissions s on s.team_id = t.id
+      where t.id = $1`,
     [teamId],
   );
-  if (!t) throw new GameError("Team not found", 404);
-  const state = await getState(db);
-  const [c] = t.combo_id ? await db.query<ComboRow>(`select * from blindbuild.combos where id = $1`, [t.combo_id]) : [];
-  const [sub] = await db.query<SubmissionRow>(`select * from blindbuild.submissions where team_id = $1`, [teamId]);
+  if (!r) throw new GameError("Team not found", 404);
+  const t = r;
+  const state = r;
+  const c = r.combo_id ? (r as unknown as ComboRow) : null;
+  const sub = r.s_repo ? { repo_url: r.s_repo, demo_url: r.s_demo!, note: r.s_note!, submitted_at: r.s_at!, updated_at: r.s_up! } : null;
   const deadline = iso(t.submit_extension ?? state.submit_deadline)!;
   return {
     team: {
@@ -108,7 +118,7 @@ export async function getTeamView(teamId: string) {
     // The curveball text only leaves the server once the team pulls its lever.
     curveball: c && t.curveball_revealed ? { name: c.curveball, desc: c.curveball_desc } : null,
     submission: sub ? { repoUrl: sub.repo_url, demoUrl: sub.demo_url, note: sub.note, submittedAt: iso(sub.submitted_at), updatedAt: iso(sub.updated_at) } : null,
-    state: { drawOpen: state.draw_open, drawClosed: state.draw_closed },
+    state: { drawOpen: state.draw_open, drawClosed: state.draw_closed, buildStartedAt: iso(state.build_started_at), buildHours: BUILD_HOURS },
     deadline,
     now: new Date().toISOString(),
   };
@@ -206,7 +216,7 @@ export async function adminOverview() {
   const subBy = new Map(subs.map((s) => [s.team_id, s]));
   const holder = new Map(teams.filter((t) => t.combo_id && !t.is_test).map((t) => [t.combo_id!, t.id]));
   return {
-    state: { drawOpen: state.draw_open, drawClosed: state.draw_closed, submitDeadline: iso(state.submit_deadline) },
+    state: { drawOpen: state.draw_open, drawClosed: state.draw_closed, submitDeadline: iso(state.submit_deadline), buildStartedAt: iso(state.build_started_at) },
     now: new Date().toISOString(),
     teams: teams.map((t) => {
       const c = t.combo_id ? byId.get(t.combo_id) : undefined;
@@ -221,7 +231,6 @@ export async function adminOverview() {
         locked: t.locked,
         curveballReleased: t.curveball_released,
         curveballRevealed: t.curveball_revealed,
-        lastSeenAt: iso(t.last_seen_at),
         spunAt: iso(t.spun_at),
         submitExtension: iso(t.submit_extension),
         combo: c ?? null,
@@ -273,6 +282,18 @@ export async function extendDeadline(teamId: string, minutes: number) {
        from blindbuild.state s where t.id = $1`,
     [teamId, String(minutes)],
   );
+}
+
+export async function setClock(mode: "start" | "reset") {
+  const db = await getDb();
+  if (mode === "start")
+    await db.query(
+      `update blindbuild.state set build_started_at = now(), submit_deadline = now() + ($1 || ' hours')::interval, updated_at = now()`,
+      [String(BUILD_HOURS)],
+    );
+  else await db.query(`update blindbuild.state set build_started_at = null, submit_deadline = $1, updated_at = now()`, [DEFAULT_DEADLINE]);
+  // Per-team extensions were relative to the old deadline; drop them.
+  await db.query(`update blindbuild.teams set submit_extension = null where submit_extension is not null`);
 }
 
 export async function setDeadline(when: string) {
