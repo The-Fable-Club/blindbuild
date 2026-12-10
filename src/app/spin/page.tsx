@@ -5,7 +5,10 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Lock, RotateCcw, TriangleAlert } from "lucide-react";
 import { Snow } from "@/components/snow";
-import { Scenery } from "@/components/scenery";
+import { Moon, Stars, Village } from "@/components/night";
+import { SleighLayer, type SleighHandle } from "@/components/sleigh";
+import { SoundToggle } from "@/components/sound-toggle";
+import { sleighBells } from "@/lib/sfx";
 import { AdminBanner, Header } from "@/components/header";
 import { SlotMachine } from "@/components/slot-machine";
 import { BRIEF_REELS } from "@/components/reels";
@@ -38,6 +41,11 @@ function Spin() {
   const [confirmRespin, setConfirmRespin] = useState(false);
   const [burst, setBurst] = useState(0);
   const [machineKey, setMachineKey] = useState(0);
+  const [focus, setFocus] = useState(false);
+  const [landAt, setLandAt] = useState<number[] | undefined>();
+  const sleigh = useRef<SleighHandle>(null);
+  const moon = useRef<HTMLDivElement>(null);
+  const machine = useRef<HTMLDivElement>(null);
   const replayed = useRef(false);
   const quietLanding = useRef(false); // replay after a reload: no fireworks
 
@@ -68,15 +76,34 @@ function Spin() {
     }
   }, [data]);
 
+  // The show: dim the page, fly the sleigh round the moon, drop a present on
+  // each reel. Returns when each present lands (ms from now), or null to skip.
+  const startSequence = () => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return null;
+    const reels = [...(machine.current?.querySelectorAll("[data-reel]") ?? [])].map((el) => el.getBoundingClientRect());
+    if (!moon.current || !sleigh.current || reels.length !== 3) return null;
+    setFocus(true);
+    const lands = sleigh.current.fly(moon.current.getBoundingClientRect(), reels);
+    sleighBells(Math.max(...lands) - 150, lands);
+    return lands;
+  };
+
   const doSpin = async () => {
     if (spinning) return;
     setConfirmRespin(false);
     setSpinning(true);
+    const started = performance.now();
+    const lands = startSequence();
     try {
       const r = await api<{ brief: Brief; tries: number; locked: boolean }>("/api/team/spin", {});
+      const late = performance.now() - started;
+      // Each reel lands when its present hits.
+      setLandAt(lands ? lands.map((ms) => Math.max(0.8, (ms - late) / 1000)) : undefined);
       setValues(toValues(r.brief));
       setSpinId((s) => s + 1);
     } catch (e) {
+      sleigh.current?.cancel();
+      setFocus(false);
       toast((e as Error).message, "error");
       setSpinning(false);
       refresh();
@@ -84,6 +111,7 @@ function Spin() {
   };
 
   const onSpinEnd = async () => {
+    setTimeout(() => setFocus(false), 700);
     await refresh();
     setSpinning(false);
     if (quietLanding.current) quietLanding.current = false;
@@ -127,15 +155,21 @@ function Spin() {
   else if (team.locked) caption = "Locked in.";
 
   return (
-    <main className="relative min-h-dvh overflow-hidden">
-      <Snow density={0.8} />
+    <main className="relative min-h-dvh overflow-hidden bg-forest text-cream">
+      <Snow dark density={0.8} />
+      <Stars count={60} />
+      <Moon ref={moon} className={`absolute top-24 right-[6%] size-16 md:top-28 md:right-[9%] md:size-24 ${focus ? "z-50" : "z-0"}`} />
       <Burst fire={burst} />
+      <SleighLayer ref={sleigh} />
+      <AnimatePresence>
+        {focus && <motion.div key="dim" aria-hidden initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }} className="pointer-events-none fixed inset-0 z-40 bg-[#0c110e]/65" />}
+      </AnimatePresence>
       {data.viewingAsAdmin && <AdminBanner onReset={resetTest} />}
-      <Header team={team} />
+      <Header dark team={team} right={<SoundToggle className="border-cream/20 bg-cream/5 text-cream/70 hover:text-peach" />} />
 
-      <section className="relative z-10 mx-auto max-w-6xl px-5 pb-10 md:px-8">
+      <section className={`relative mx-auto max-w-6xl px-5 pb-10 md:px-8 ${focus ? "" : "z-10"}`}>
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }} className="text-center">
-          <div className="text-xs font-semibold tracking-label text-clay">THE DRAW</div>
+          <div className="text-xs font-semibold tracking-label text-peach">THE DRAW</div>
           <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tight md:text-6xl">
             {team.locked ? "Your brief is set" : "Spin for your brief"}
           </h1>
@@ -153,7 +187,16 @@ function Spin() {
         ) : (
           <>
             <div className="mt-12 flex justify-center">
+              <motion.div ref={machine} animate={{ scale: focus ? 1.04 : 1 }} transition={{ type: "spring", stiffness: 180, damping: 16 }} className={`relative ${focus ? "z-50" : ""}`}>
+                <motion.div
+                  aria-hidden
+                  animate={{ opacity: focus ? 1 : 0 }}
+                  transition={{ duration: 0.6 }}
+                  className="pointer-events-none absolute -inset-24 rounded-full bg-[radial-gradient(closest-side,rgba(226,180,107,0.35),rgba(226,180,107,0))]"
+                />
               <SlotMachine
+                night
+                landAt={landAt}
                 key={machineKey}
                 reels={BRIEF_REELS}
                 values={values}
@@ -163,6 +206,7 @@ function Spin() {
                 leverDisabled={spinning || !canSpin}
                 frozen={waiting}
               />
+              </motion.div>
             </div>
 
             <AnimatePresence mode="wait">
@@ -172,7 +216,7 @@ function Spin() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.5, ease }}
-                className="mt-8 flex items-center justify-center gap-2 text-center text-ink/75"
+                className="mt-8 flex items-center justify-center gap-2 text-center text-cream/75"
               >
                 {waiting && <span className="size-2 animate-pulse-soft rounded-full bg-clay" />}
                 {caption}
@@ -185,10 +229,10 @@ function Spin() {
                 <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                   {deciding ? (
                     <>
-                      <button onClick={keep} className="group inline-flex items-center gap-2 rounded-full bg-forest px-7 py-3.5 font-semibold text-cream transition-colors duration-500 hover:bg-clay">
+                      <button onClick={keep} className="group inline-flex items-center gap-2 rounded-full bg-cream px-7 py-3.5 font-semibold text-ink transition-colors duration-500 hover:bg-clay hover:text-white">
                         <Lock className="size-4" /> Keep this brief
                       </button>
-                      <button onClick={() => setConfirmRespin(true)} className="inline-flex items-center gap-2 rounded-full border border-ink/20 bg-paper px-7 py-3.5 font-semibold transition-colors duration-500 hover:border-clay hover:text-clay">
+                      <button onClick={() => setConfirmRespin(true)} className="inline-flex items-center gap-2 rounded-full border border-cream/25 bg-cream/5 px-7 py-3.5 font-semibold transition-colors duration-500 hover:border-peach hover:text-peach">
                         <RotateCcw className="size-4" /> Respin (final)
                       </button>
                     </>
@@ -215,7 +259,7 @@ function Spin() {
               exit={{ opacity: 0, y: 20, scale: 0.97 }}
               transition={{ duration: 0.55, ease }}
               onClick={(e) => e.stopPropagation()}
-              className="card max-w-md p-7"
+              className="card max-w-md p-7 text-ink"
             >
               <TriangleAlert className="size-8 text-clay" />
               <h2 className="mt-3 font-display text-2xl font-bold">Use your respin?</h2>
@@ -233,7 +277,7 @@ function Spin() {
         )}
       </AnimatePresence>
 
-      <Scenery />
+      <Village className="relative mt-6 h-24 md:h-32" />
     </main>
   );
 }

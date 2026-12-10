@@ -20,10 +20,14 @@ type Props = {
   /** Mark the whole machine as frozen (e.g. waiting for organisers). */
   frozen?: boolean;
   hideLever?: boolean;
+  /** Lighter body for dark pages. */
+  night?: boolean;
+  /** Per-reel spin length in seconds (e.g. to land when a present hits). */
+  landAt?: number[];
   className?: string;
 };
 
-export function SlotMachine({ reels, values, spinId, onPull, onSpinEnd, leverDisabled, compact, frozen, hideLever, className = "" }: Props) {
+export function SlotMachine({ reels, values, spinId, onPull, onSpinEnd, leverDisabled, compact, frozen, hideLever, night, landAt, className = "" }: Props) {
   const done = useRef(0);
   const [flash, setFlash] = useState(0);
 
@@ -38,7 +42,7 @@ export function SlotMachine({ reels, values, spinId, onPull, onSpinEnd, leverDis
 
   return (
     <div className={`relative flex shrink-0 items-center ${className}`}>
-      <div className={`relative rounded-[2rem] border-b-[10px] border-forest-2 bg-forest shadow-[0_30px_60px_-25px_rgba(30,38,33,0.55)] ${compact ? "p-2.5" : "p-3 md:p-4"}`}>
+      <div className={`relative rounded-[2rem] border-b-[10px] shadow-[0_30px_60px_-25px_rgba(30,38,33,0.55)] ${night ? "border-[#46554a] bg-pine" : "border-forest-2 bg-forest"} ${compact ? "p-2.5" : "p-3 md:p-4"}`}>
         {/* Landing glow: its own element, so the reels never remount (a remount restarts the spin). */}
         {flash > 0 && (
           <motion.div
@@ -53,18 +57,18 @@ export function SlotMachine({ reels, values, spinId, onPull, onSpinEnd, leverDis
         <SnowCap className={`absolute -top-5 -left-3 ${compact ? "w-28" : "w-40 md:w-52"} drop-shadow-sm`} />
         <div className={`grid gap-2.5 md:gap-3 ${frozen ? "opacity-80 saturate-50" : ""}`} style={{ gridTemplateColumns: `repeat(${reels.length}, auto)` }}>
           {reels.map((r, i) => (
-            <Reel key={r.kind} spec={r} index={i} value={values?.[i] ?? null} spinId={spinId} onDone={reelDone} compact={compact} />
+            <Reel key={r.kind} spec={r} index={i} value={values?.[i] ?? null} spinId={spinId} onDone={reelDone} compact={compact} duration={landAt?.[i]} />
           ))}
         </div>
         {/* glass highlight */}
         <div className="pointer-events-none absolute inset-x-6 top-5 h-6 rounded-full bg-white/10 blur-md" />
       </div>
-      {!hideLever && <Lever onPull={onPull} disabled={leverDisabled} compact={compact} />}
+      {!hideLever && <Lever onPull={onPull} disabled={leverDisabled} compact={compact} night={night} />}
     </div>
   );
 }
 
-function Reel({ spec, index, value, spinId, onDone, compact }: { spec: ReelSpec; index: number; value: string | null; spinId: number; onDone: () => void; compact?: boolean }) {
+function Reel({ spec, index, value, spinId, onDone, compact, duration: forced }: { spec: ReelSpec; index: number; value: string | null; spinId: number; onDone: () => void; compact?: boolean; duration?: number }) {
   const [scope, animateEl] = useAnimate<HTMLDivElement>();
   const windowRef = useRef<HTMLDivElement>(null);
   const shown = useRef<string | null>(null);
@@ -74,7 +78,7 @@ function Reel({ spec, index, value, spinId, onDone, compact }: { spec: ReelSpec;
   // Build a new strip each time a spin starts.
   useEffect(() => {
     if (!spinId || value == null) return;
-    const n = 16 + index * 7;
+    const n = forced ? Math.round(10 + forced * 7) : 16 + index * 7;
     setStrip([shown.current ?? "", ...decoyStrip(spec.kind, n, value), value]);
     setRun((r) => r + 1);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -85,8 +89,10 @@ function Reel({ spec, index, value, spinId, onDone, compact }: { spec: ReelSpec;
     if (!run || !strip || !scope.current || !windowRef.current) return;
     const h = windowRef.current.clientHeight;
     const dist = (strip.length - 1) * h;
-    const duration = 1.5 + index * 0.55;
-    const ease = [0.12, 0.6, 0.22, 1.035] as const; // fast start, long glide, tiny overshoot
+    const duration = forced ?? 1.5 + index * 0.55;
+    // Default: fast start, long glide, tiny overshoot. Timed (sleigh) spins keep
+    // speed to the end so the answer only shows when the present lands.
+    const ease = forced ? ([0.25, 0.2, 0.55, 1.03] as const) : ([0.12, 0.6, 0.22, 1.035] as const);
     animateEl(scope.current, { y: [0, -dist] }, { duration, ease }).then(() => {
       shown.current = strip[strip.length - 1];
       onDone();
@@ -97,7 +103,7 @@ function Reel({ spec, index, value, spinId, onDone, compact }: { spec: ReelSpec;
 
   const h = compact ? "h-24 md:h-28" : "h-32 md:h-40";
   return (
-    <div ref={windowRef} className={`reel-face relative overflow-hidden rounded-2xl ${h} ${compact ? "w-44 md:w-56" : "w-[5.3rem] sm:w-36 md:w-44"}`}>
+    <div ref={windowRef} data-reel className={`reel-face relative overflow-hidden rounded-2xl ${h} ${compact ? "w-44 md:w-56" : "w-[5.3rem] sm:w-36 md:w-44"}`}>
       {strip ? (
         <div ref={scope} className="absolute inset-x-0 top-0 will-change-transform">
           {strip.map((s, i) => (
@@ -136,7 +142,7 @@ function ReelItem({ text, spec, final, h }: { text: string; spec: ReelSpec; fina
  * The lever: drag the ball down (or click it). Seen from the front, the rod
  * shrinks to the pivot and grows below it as the ball comes down.
  */
-function Lever({ onPull, disabled, compact }: { onPull?: () => void; disabled?: boolean; compact?: boolean }) {
+function Lever({ onPull, disabled, compact, night }: { onPull?: () => void; disabled?: boolean; compact?: boolean; night?: boolean }) {
   const travel = compact ? 110 : 150;
   const pivot = compact ? 60 : 80;
   const y = useMotionValue(0);
@@ -162,8 +168,8 @@ function Lever({ onPull, disabled, compact }: { onPull?: () => void; disabled?: 
   return (
     <div className={`relative ml-1.5 md:ml-4 ${compact ? "h-[150px] w-10" : "h-[200px] w-10 md:w-12"}`} aria-hidden={disabled}>
       {/* pivot housing */}
-      <div className="absolute left-1/2 h-8 w-5 -translate-x-1/2 rounded-md bg-forest-2" style={{ top: pivot + 2 }} />
-      <motion.div className="absolute left-1/2 w-2.5 -translate-x-1/2 rounded-full bg-forest" style={{ top: rodTop, height: rodHeight }} />
+      <div className={`absolute left-1/2 h-8 w-5 -translate-x-1/2 rounded-md ${night ? "bg-[#46554a]" : "bg-forest-2"}`} style={{ top: pivot + 2 }} />
+      <motion.div className={`absolute left-1/2 w-2.5 -translate-x-1/2 rounded-full ${night ? "bg-pine" : "bg-forest"}`} style={{ top: rodTop, height: rodHeight }} />
       <motion.button
         type="button"
         aria-label="Pull the lever"

@@ -20,7 +20,7 @@ export function BriefCards({ brief, dim = false }: { brief: Brief; dim?: boolean
           initial={{ opacity: 0, y: 26, rotateX: -12 }}
           animate={{ opacity: 1, y: 0, rotateX: 0 }}
           transition={{ duration: 0.85, delay: 0.1 + i * 0.12, ease }}
-          className={`relative flex flex-col rounded-[1.5rem] p-6 ${c.dark ? "bg-forest text-cream" : "card"}`}
+          className={`relative flex flex-col rounded-[1.5rem] p-6 ${c.dark ? "bg-forest text-cream ring-1 ring-cream/15" : "card text-ink"}`}
         >
           <div className="flex items-center justify-between">
             <span className={`text-[10px] font-bold tracking-label ${c.dark ? "text-peach" : "text-clay"}`}>{c.k}</span>
