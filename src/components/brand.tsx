@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
-    <Link href="/" className={`font-display text-lg font-bold tracking-tight text-ink ${className}`}>
+    <Link href="/" className={`font-display text-lg font-bold tracking-tight ${className || "text-ink"}`}>
       the fable <span className="text-clay">club</span>
     </Link>
   );

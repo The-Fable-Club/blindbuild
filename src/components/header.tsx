@@ -5,19 +5,23 @@ import { LogOut } from "lucide-react";
 import { logout } from "@/lib/client";
 import { Wordmark } from "./brand";
 
-export function Header({ right, team }: { right?: React.ReactNode; team?: { id: string; name: string } | null }) {
+export function Header({ right, team, dark }: { right?: React.ReactNode; team?: { id: string; name: string } | null; dark?: boolean }) {
   return (
     <header className="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-5 md:px-8">
-      <Wordmark />
+      <Wordmark className={dark ? "text-cream" : ""} />
       <div className="flex items-center gap-3">
         {right}
         {team && (
           <>
             <div className="hidden text-right sm:block">
-              <div className="text-[10px] tracking-label text-muted">TEAM {team.id}</div>
+              <div className={`text-[10px] tracking-label ${dark ? "text-cream/60" : "text-muted"}`}>TEAM {team.id}</div>
               <div className="font-display text-sm font-semibold">{team.name}</div>
             </div>
-            <button onClick={logout} className="grid size-10 place-items-center rounded-full border border-line bg-paper text-muted transition-colors duration-500 hover:text-clay" aria-label="Log out">
+            <button
+              onClick={logout}
+              className={`grid size-10 place-items-center rounded-full border transition-colors duration-500 hover:text-clay ${dark ? "border-cream/20 bg-cream/5 text-cream/70" : "border-line bg-paper text-muted"}`}
+              aria-label="Log out"
+            >
               <LogOut className="size-4" />
             </button>
           </>

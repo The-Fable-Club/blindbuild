@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
  * Falling snow on a canvas, three depth layers. Near flakes are bigger, faster
  * and drift more with the pointer, which gives the page a little parallax.
  */
-export function Snow({ density = 1, className = "", dark = false }: { density?: number; className?: string; dark?: boolean }) {
+export function Snow({ density = 1, className = "", dark = false, contained = false }: { density?: number; className?: string; dark?: boolean; contained?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -82,5 +82,5 @@ export function Snow({ density = 1, className = "", dark = false }: { density?: 
     };
   }, [density, dark]);
 
-  return <canvas ref={ref} aria-hidden className={`pointer-events-none fixed inset-0 z-0 h-full w-full ${className}`} />;
+  return <canvas ref={ref} aria-hidden className={`pointer-events-none ${contained ? "absolute" : "fixed"} inset-0 z-0 h-full w-full ${className}`} />;
 }
