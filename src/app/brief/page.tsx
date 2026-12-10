@@ -12,6 +12,9 @@ import { CURVEBALL_REEL } from "@/components/reels";
 import { BriefCards } from "@/components/brief-cards";
 import { Burst } from "@/components/burst";
 import { Loading } from "@/components/loading";
+import { Candle } from "@/components/candle";
+import { Stocking } from "@/components/stocking";
+import { chime } from "@/lib/sfx";
 import { ToastProvider, useToast } from "@/components/toast";
 import { api, useNow, usePoll } from "@/lib/client";
 import { eventTime, JUDGING, TIMELINE } from "@/lib/event";
@@ -116,8 +119,10 @@ function Countdown({ deadline, serverNow }: { deadline: string; serverNow: strin
   const sec = Math.floor((left % 6e4) / 1000);
   const pad = (n: number) => String(n).padStart(2, "0");
   const tone = done ? "bg-ink text-cream" : started && left < 30 * 6e4 ? "bg-clay text-white" : "bg-forest text-cream";
+  const share = started ? left / Math.max(1, end - BUILD_START) : 1;
   return (
-    <motion.div layout className={`min-w-[15rem] overflow-hidden rounded-[1.25rem] px-6 pt-4 pb-3 transition-colors duration-700 ${tone}`}>
+    <motion.div layout className={`flex min-w-[15rem] items-end gap-4 overflow-hidden rounded-[1.25rem] py-3 pr-4 pl-6 transition-colors duration-700 ${tone}`}>
+      <div className="flex-1 pt-1">
       <div className="flex items-center gap-2 text-[10px] font-bold tracking-label opacity-85">
         {!started && <span className="size-1.5 animate-pulse-soft rounded-full bg-peach" />}
         {done ? "TIME'S UP · SUBMISSIONS CLOSED" : started ? "BUILD CLOCK · TIME LEFT" : "BUILD CLOCK · STARTS AT 9:15"}
@@ -129,6 +134,8 @@ function Countdown({ deadline, serverNow }: { deadline: string; serverNow: strin
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/15">
         <div className="h-full rounded-full bg-peach transition-[width] duration-300 ease-linear" style={{ width: `${progress * 100}%` }} />
       </div>
+      </div>
+      <Candle left={share} urgent={started && !done && left < 30 * 6e4} className="h-24 w-10 shrink-0" />
     </motion.div>
   );
 }
@@ -248,6 +255,7 @@ function Submission({ data, onSaved }: { data: TeamView; onSaved: () => Promise<
   const [demoUrl, setDemo] = useState(data.submission?.demoUrl ?? "");
   const [note, setNote] = useState(data.submission?.note ?? "");
   const [busy, setBusy] = useState(false);
+  const [drop, setDrop] = useState(0);
   const words = note.trim().split(/\s+/).filter(Boolean).length;
   const closed = new Date(data.deadline).getTime() < new Date(data.now).getTime();
 
@@ -256,6 +264,8 @@ function Submission({ data, onSaved }: { data: TeamView; onSaved: () => Promise<
     setBusy(true);
     try {
       await api("/api/team/submit", { repoUrl: repoUrl.trim(), demoUrl: demoUrl.trim(), note });
+      setDrop((d) => d + 1);
+      chime([1568, 2093], [1000, 1150]);
       toast(data.submission ? "Submission updated" : "Submitted! You can still edit until the deadline.", "good");
       await onSaved();
     } catch (err) {
@@ -272,11 +282,14 @@ function Submission({ data, onSaved }: { data: TeamView; onSaved: () => Promise<
           <div className="text-[10px] font-bold tracking-label text-clay">SUBMISSION</div>
           <h2 className="mt-1 font-display text-2xl font-bold">Ship it by 3:15 PM</h2>
         </div>
-        {data.submission && (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-forest px-3 py-1 text-xs font-semibold text-cream">
-            <CheckCircle2 className="size-3.5" /> Submitted
-          </span>
-        )}
+        <div className="flex items-center gap-3">
+          {data.submission && (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-forest px-3 py-1 text-xs font-semibold text-cream">
+              <CheckCircle2 className="size-3.5" /> Submitted
+            </span>
+          )}
+          <Stocking filled={!!data.submission} drop={drop} className="w-12 shrink-0" />
+        </div>
       </div>
       <p className="mt-2 text-sm text-muted">Your team, brief and curveball are attached automatically.</p>
 
