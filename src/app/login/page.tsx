@@ -8,6 +8,7 @@ import { Snow } from "@/components/snow";
 import { Scenery } from "@/components/scenery";
 import { Header } from "@/components/header";
 import { SnowCap } from "@/components/brand";
+import { Snowman, type SnowmanMood } from "@/components/snowman";
 import { api } from "@/lib/client";
 
 const ease = [0.65, 0, 0.35, 1] as const;
@@ -19,6 +20,12 @@ export default function Login() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [scope, animate] = useAnimate();
+  const [mood, setMood] = useState<SnowmanMood>("idle");
+  const [bump, setBump] = useState(0);
+  const react = (m: SnowmanMood) => {
+    setMood(m);
+    setBump((b) => b + 1);
+  };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,10 +36,14 @@ export default function Login() {
       // Teams go back where they were heading (/spin or /brief); admins to the dashboard.
       const want = new URLSearchParams(window.location.search).get("next");
       const safe = want && /^\/(spin|brief)$/.test(want) ? want : null;
+      // The snowman waves you through and the card slides off before the page changes.
+      react("yes");
+      await animate(scope.current, { x: [0, -8, 60], opacity: [1, 1, 0] }, { duration: 0.7, delay: 0.5, ease: [0.65, 0, 0.35, 1] });
       window.location.href = r.role === "team" && safe ? safe : r.next;
     } catch (err) {
       setError((err as Error).message);
       setBusy(false);
+      react("no");
       animate(scope.current, { x: [0, -12, 10, -6, 4, 0] }, { duration: 0.5 });
     }
   };
@@ -47,6 +58,7 @@ export default function Login() {
             <ArrowLeft className="size-4 transition-transform duration-500 group-hover:-translate-x-1" /> Back
           </Link>
           <div className="relative">
+            <Snowman mood={mood} bump={bump} className="pointer-events-none absolute -bottom-2 -left-36 hidden w-32 md:block" />
             <SnowCap className="absolute -top-6 -left-4 z-10 w-44" />
             <form ref={scope} onSubmit={submit} className="relative rounded-[2rem] border-b-[10px] border-forest-2 bg-forest p-7 text-cream shadow-2xl md:p-9">
               <div className="flex items-center gap-3 pt-3">
@@ -90,7 +102,16 @@ export default function Login() {
               </label>
               <label className="mt-4 block">
                 <span className="text-[10px] font-semibold tracking-label text-peach">PASSWORD</span>
-                <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" className="field mt-1.5 text-ink" required />
+                <input
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  onFocus={() => setMood("peek")}
+                  onBlur={() => setMood((m) => (m === "peek" ? "idle" : m))}
+                  autoComplete="current-password"
+                  className="field mt-1.5 text-ink"
+                  required
+                />
               </label>
 
               {error && (
