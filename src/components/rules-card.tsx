@@ -8,7 +8,7 @@ import { RULES } from "@/lib/event";
 export function RulesCard({ onAccept }: { onAccept: () => Promise<void> }) {
   const [busy, setBusy] = useState(false);
   return (
-    <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.65, 0, 0.35, 1] }} className="card mx-auto max-w-xl p-7 md:p-9">
+    <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.65, 0, 0.35, 1] }} className="card mx-auto max-w-xl p-7 text-ink md:p-9">
       <div className="text-[10px] font-bold tracking-label text-clay">BEFORE YOU SPIN</div>
       <h2 className="mt-2 font-display text-2xl font-bold">The short rules</h2>
       <ol className="mt-5 space-y-3">
