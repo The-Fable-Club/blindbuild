@@ -11,7 +11,7 @@ export function BriefCards({ brief, dim = false }: { brief: Brief; dim?: boolean
   const cards = [
     { k: "DATASET", icon: Database, title: brief.dataset.name, desc: brief.dataset.desc, url: brief.dataset.url, dark: true },
     { k: "TARGET USER", icon: UserRound, title: brief.user.name, desc: brief.user.desc },
-    { k: "MISSION", icon: Compass, title: brief.mission.name, desc: brief.mission.desc },
+    { k: "FORMAT", icon: Compass, title: brief.mission.name, desc: brief.mission.desc },
   ];
   return (
     <div className={`grid gap-4 md:grid-cols-3 ${dim ? "opacity-60" : ""}`}>
@@ -47,7 +47,7 @@ export function BriefCards({ brief, dim = false }: { brief: Brief; dim?: boolean
   );
 }
 
-/** One Christmas piece per card, each different: snow on the dataset, holly on the user, a present on the mission. */
+/** One Christmas piece per card, each different: snow on the dataset, holly on the user, a present on the format. */
 function CardArt({ k }: { k: string }) {
   if (k === "DATASET") return <SnowCap className="pointer-events-none absolute -top-4 -left-2 w-32" />;
   if (k === "TARGET USER")

@@ -20,11 +20,11 @@ The site runs the Blind Build draw on 16 December. Teams spin for their brief on
 4. **Spin.** The lever stays locked until an organiser opens spinning. Pulling it dims the page and a sleigh flies off to the moon with bells ringing, then comes back over the machine and drops a present in. The three reels show the brief once it lands:
    - **Dataset**: the data they must build on
    - **User**: who they build for
-   - **Mission**: what the product must do
+   - **Format**: what the product must do
 
    They can **keep** the brief or use their **one respin**. Respinning throws the first brief away for good, and the second one is final. The speaker button in the header mutes the sound.
 5. **Brief page.** This is the team's home for the day:
-   - their dataset, user and mission, with the dataset download link
+   - their dataset, user and format, with the dataset download link
    - a **build clock** that counts down from 9:15 AM to the 3:15 PM deadline on its own, with a candle that burns down beside it
    - the **curveball** envelope, sealed until we release it; then it starts to glow and wiggle, and they break the seal to slide the letter out
    - the **submission form**: GitHub link, live link or screen recording, and a note under 100 words. They can edit it until the deadline, and it locks at 3:15 PM. Submitting drops a tag into the stocking
@@ -55,7 +55,7 @@ The site runs the Blind Build draw on 16 December. Teams spin for their brief on
 ## Good to know
 
 - **Several laptops** can be logged in as admin, or as the same team, at once.
-- **No two teams get the same brief.** Each brief is a pre-made set of dataset, user, mission and curveball, handed out at random. Each target user appears only once.
+- **No two teams get the same brief.** Each brief is a pre-made set of dataset, user, format and curveball, handed out at random. Each target user appears only once.
 - **Curveballs are already set inside each brief**, so a clash like "colour blind" for a visually impaired user can't happen. Keep the paper bowl as a backup only.
 - If the site goes down, run the doc's fallback: organisers spin on the team's behalf from the admin page, or use paper.
 - The site checks for updates every few seconds only while a team waits for the draw to open, and every 20 s from 1 PM until their curveball is out. Otherwise it checks every 5 minutes.

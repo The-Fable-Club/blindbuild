@@ -2,7 +2,7 @@
 
 The spin portal for **Blind Build**, The Fable Club's 6-hour AI build competition (16 December 2026, VIT Chennai). Planned home: `blindbuild.thefableclub.com`.
 
-Teams log in, pull a lever and get a random brief (**dataset + target user + mission**). After lunch, organisers release a **curveball**, and each team opens an envelope to reveal it. Teams submit on the site. Admins see everything on `/admin`.
+Teams log in, pull a lever and get a random brief (**dataset + target user + format**). After lunch, organisers release a **curveball**, and each team opens an envelope to reveal it. Teams submit on the site. Admins see everything on `/admin`.
 
 ## Pages
 
@@ -19,7 +19,7 @@ Admins clicking **View as team** see the team pages as the `TEST` team. Its spin
 
 ## How the draw works
 
-- `db/combos.json` holds 40 pre-made briefs (dataset, user, mission, curveball). Each user appears only once. Edit `scripts/make-combos.mjs` and rerun it, or edit briefs on `/admin` on the day.
+- `db/combos.json` holds 40 pre-made briefs (dataset, user, format, curveball). Each user appears only once. Edit `scripts/make-combos.mjs` and rerun it, or edit briefs on `/admin` on the day.
 - A spin hands the team a random brief that no other team holds. Spins run one at a time behind a Postgres advisory lock, and a unique index backs this up, so two teams can't get the same brief.
 - On a respin, the first brief goes back into the pool for other teams, but never back to the same team.
 - **Close draw** locks every team on whatever it currently holds.

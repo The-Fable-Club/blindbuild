@@ -55,7 +55,7 @@ export default function Home() {
                 A 6-HOUR AI BUILD COMPETITION
               </motion.p>
               <motion.p {...rise(0.55)} className="mt-5 max-w-md text-lg text-cream/75">
-                Spin a random <b className="text-cream">dataset</b>, <b className="text-cream">user</b> and <b className="text-cream">mission</b>. Build an
+                Spin a random <b className="text-cream">dataset</b>, <b className="text-cream">user</b> and <b className="text-cream">format</b>. Build an
                 AI-powered product for it, then adapt to a <span className="rounded-full bg-peach px-2.5 py-0.5 text-ink">curveball</span>.
               </motion.p>
               <motion.div {...rise(0.65)} className="mt-8 flex flex-wrap gap-3">
