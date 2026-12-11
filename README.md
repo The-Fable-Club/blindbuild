@@ -2,32 +2,32 @@
 
 The spin portal for **Blind Build**, The Fable Club's 6-hour AI build competition (16 December 2026, VIT Chennai). Planned home: `blindbuild.thefableclub.com`.
 
-Teams log in, pull a lever and get a random brief (**dataset + target user + format**). After lunch, organisers release a **curveball**, and each team opens an envelope to reveal it. Teams submit on the site. Admins see everything on `/admin`.
+Teams log in, pull a lever and get a random brief (**dataset + target user + format**). After Round 1 evaluation, organisers release a **Snowball twist**, and each team opens an envelope to reveal it. Teams submit on the site. Admins see everything on `/admin`.
 
 ## Pages
 
 | Path | Who | What |
 |---|---|---|
-| `/` | everyone | Landing page: night hero with a static slot machine, buttons to spin / brief, then a scroll-driven explainer (GSAP ScrollTrigger + Lenis): draw, brief, day, curveball, rules and submission, ending in the login button |
+| `/` | everyone | Landing page: night hero with a static slot machine, buttons to spin / brief, then a scroll-driven explainer (GSAP ScrollTrigger + Lenis): draw, brief, day, Snowball twist, rules and submission, ending in the login button |
 | `/login` | everyone | Team login (Team ID + password from the check-in card) or admin login |
 | `/spin` | team | Short rules, then the slot machine at night. Pulling the lever plays the sleigh sequence (focus, the sleigh shrinks away behind the moon, comes back and drops one present into the machine, then the reels settle; a Christmas bells clip, see public/sounds/CREDITS.md, which you can mute). 2 tries; a respin throws the first brief away and is final |
-| `/brief` | team | Brief cards, build clock with a burning candle (runs in the browser, 9:15 AM to the deadline), curveball envelope (seal, flap, the letter slides out), Christmas art on the brief cards, submission form with the stocking, timeline, judging |
-| `/admin` | admin | Open/pause/close the draw, release curveballs (all or selected), team list with actions, submissions + CSV, brief editor, add walk-in teams |
+| `/brief` | team | Brief cards, build clock with a burning candle (runs in the browser, 9:00 AM to the deadline), Snowball twist envelope (seal, flap, the letter slides out), Christmas art on the brief cards, submission form with the stocking, timeline, judging |
+| `/admin` | admin | Open/pause/close the draw, release Snowball twists (all or selected), team list with actions, submissions + CSV, brief editor, add walk-in teams |
 | `/stage` | admin | Projector view: each spin lands live on the big screen |
 
 Admins clicking **View as team** see the team pages as the `TEST` team. Its spins never take a brief away from real teams, and it can be reset.
 
 ## How the draw works
 
-- `db/combos.json` holds 40 pre-made briefs (dataset, user, format, curveball). Each user appears only once. Edit `scripts/make-combos.mjs` and rerun it, or edit briefs on `/admin` on the day.
+- `db/combos.json` holds 40 pre-made briefs (dataset, user, format, twist; the twist is stored as `curveball`, the format as `mission`). Each user appears only once. Edit `scripts/make-combos.mjs` and rerun it, or edit briefs on `/admin` on the day.
 - A spin hands the team a random brief that no other team holds. Spins run one at a time behind a Postgres advisory lock, and a unique index backs this up, so two teams can't get the same brief.
 - On a respin, the first brief goes back into the pool for other teams, but never back to the same team.
 - **Close draw** locks every team on whatever it currently holds.
-- The curveball is already part of each brief. The text only leaves the server once the admin releases it and the team pulls its lever.
+- The Snowball twist is already part of each brief. The text only leaves the server once the admin releases it and the team opens its envelope.
 
 ## Polling (database load)
 
-Pages poll one cheap endpoint (`/api/me` is a single query). The build clock runs in the browser, so `/brief` checks the server only every 5 min, or every 20 s from 1 PM until that team's curveball is released. `/spin` polls every 3 s only while waiting for the draw to open, and not at all once locked. Hidden tabs don't poll; focus triggers one refetch. Admin polls every 5 s, stage every 3 s. Search and filters on `/admin` are client-side.
+Pages poll one cheap endpoint (`/api/me` is a single query). The build clock runs in the browser, so `/brief` checks the server only every 5 min, or every 20 s from 12:30 PM until that team's twist is released. `/spin` polls every 3 s only while waiting for the draw to open, and not at all once locked. Hidden tabs don't poll; focus triggers one refetch. Admin polls every 5 s, stage every 3 s. Search and filters on `/admin` are client-side.
 
 ## Demo mode
 
@@ -57,6 +57,7 @@ To start fresh, stop the server and delete `.data/`.
    ```bash
    node scripts/setup.mjs migrate          # creates schema blindbuild (RLS on, no public access)
    node scripts/setup.mjs combos           # loads the 40 briefs
+   node scripts/setup.mjs formats          # later: copy edited formats from db/combos.json into the database
    node scripts/setup.mjs admin <name>     # one per organiser; prints the password
    node scripts/setup.mjs test-team
    node scripts/setup.mjs teams teams.csv  # lines: id,name,member1;member2;member3
@@ -70,8 +71,8 @@ All data goes through the Next.js server with the database connection string. Th
 ## Day-of checklist
 
 - 8:00: teams log in at check-in and accept the rules (the lever stays locked).
-- 8:50: **Open spinning** on `/admin`. Put `/stage` on the projector.
-- About 9:15: **Close draw** (locks unused respins). The build clock needs no start: it counts to the deadline (3:15 PM, changeable on `/admin`).
-- 1:30 PM: **Release to all** (or by selected rows).
-- 3:15 PM: submissions close automatically (change the deadline on `/admin`; **+10 min** per team for emergencies).
+- 8:45: **Open spinning** on `/admin`. Put `/stage` on the projector.
+- About 9:00: **Close draw** (locks unused respins). The build clock needs no start: it counts to the deadline (3:30 PM, changeable on `/admin`).
+- About 12:40 PM, after Round 1 evaluation: **Release to all** (or by selected rows).
+- 3:30 PM: submissions close automatically (change the deadline on `/admin`; **+10 min** per team for emergencies).
 - Fallback: **Spin for team** on a team row if someone can't log in.
