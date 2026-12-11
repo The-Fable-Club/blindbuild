@@ -3,7 +3,9 @@ import os, sys
 import numpy as np, pandas as pd
 rng = np.random.default_rng(29)
 cat, out = sys.argv[1], sys.argv[2]; os.makedirs(out, exist_ok=True)
-B = pd.read_csv(cat, sep="|", header=None, names=["title", "author", "language", "first_published", "genre", "audience"])
+B = pd.read_csv(cat, sep="|", header=None, names=["title", "author", "language", "first_published", "genre", "audience", "original_language", "year_is_approximate"])
+B["first_published"] = B.first_published.astype("Int64")
+B = B[["title", "author", "language", "original_language", "first_published", "year_is_approximate", "genre", "audience"]]
 B.insert(0, "book_id", [f"BK{i:04d}" for i in range(1, len(B) + 1)])
 lvl = {"Children": ["4-6", "7-9", "10-12"], "Young adult": ["13-17"], "Adult": ["18+"], "All ages": ["10-12", "13-17", "18+"]}
 def level(r):
