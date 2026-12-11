@@ -8,7 +8,7 @@ import { Snow } from "@/components/snow";
 import { Scenery } from "@/components/scenery";
 import { Header } from "@/components/header";
 import { SnowCap } from "@/components/brand";
-import { Snowman, type SnowmanMood } from "@/components/snowman";
+import { Snowman, SnowmanBubble, type SnowmanMood } from "@/components/snowman";
 import { api } from "@/lib/client";
 
 const ease = [0.65, 0, 0.35, 1] as const;
@@ -22,6 +22,16 @@ export default function Login() {
   const [scope, animate] = useAnimate();
   const [mood, setMood] = useState<SnowmanMood>("idle");
   const [bump, setBump] = useState(0);
+  const said =
+    mood === "no" && error
+      ? { text: `${error} Try again?`, tone: "error" as const }
+      : mood === "yes"
+        ? { text: "You're in. Good luck out there!", tone: "good" as const }
+        : busy
+          ? { text: "Checking the list…", tone: "plain" as const }
+          : mood === "peek"
+            ? { text: "Not looking, promise!", tone: "plain" as const }
+            : { text: kind === "team" ? "Hi there! Your Team ID and password are on your check-in card." : "Organisers, this way.", tone: "plain" as const };
   const react = (m: SnowmanMood) => {
     setMood(m);
     setBump((b) => b + 1);
@@ -57,8 +67,12 @@ export default function Login() {
           <Link href="/" className="group mb-8 inline-flex items-center gap-2 rounded-full border border-line bg-cream/80 px-4 py-2 text-sm font-semibold text-ink transition-colors duration-500 hover:border-clay hover:text-clay">
             <ArrowLeft className="size-4 transition-transform duration-500 group-hover:-translate-x-1" /> Back
           </Link>
+          {/* The snowman: beside the card on wide screens, above it on phones. */}
+          <div className="pointer-events-none mb-4 flex items-end gap-3 lg:absolute lg:right-full lg:bottom-0 lg:mr-6 lg:mb-0 lg:w-72 lg:flex-col-reverse lg:items-center lg:gap-1">
+            <Snowman mood={mood} bump={bump} className="w-20 shrink-0 lg:w-60" />
+            <SnowmanBubble text={said.text} tone={said.tone} className="mb-6 flex-1 lg:mb-0 lg:w-full" />
+          </div>
           <div className="relative">
-            <Snowman mood={mood} bump={bump} className="pointer-events-none absolute -bottom-2 -left-36 hidden w-32 md:block" />
             <SnowCap className="absolute -top-6 -left-4 z-10 w-44" />
             <form ref={scope} onSubmit={submit} className="relative rounded-[2rem] border-b-[10px] border-forest-2 bg-forest p-7 text-cream shadow-2xl md:p-9">
               <div className="flex items-center gap-3 pt-3">
