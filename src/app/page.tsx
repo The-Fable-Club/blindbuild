@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, FileText } from "lucide-react";
+import { ArrowRight, Download, FileText } from "lucide-react";
 import { Snow } from "@/components/snow";
 import { Header } from "@/components/header";
 import { SlotMachine } from "@/components/slot-machine";
@@ -56,7 +56,7 @@ export default function Home() {
               </motion.p>
               <motion.p {...rise(0.55)} className="mt-5 max-w-md text-lg text-cream/75">
                 Spin a random <b className="text-cream">dataset</b>, <b className="text-cream">user</b> and <b className="text-cream">format</b>. Build an
-                AI-powered product for it, then adapt to a <span className="rounded-full bg-peach px-2.5 py-0.5 text-ink">curveball</span>.
+                AI-powered product for it, then adapt to a <span className="rounded-full bg-peach px-2.5 py-0.5 text-ink">Snowball twist</span>.
               </motion.p>
               <motion.div {...rise(0.65)} className="mt-8 flex flex-wrap gap-3">
                 <Link href="/spin" className="group inline-flex items-center gap-2 rounded-full bg-clay px-7 py-3.5 font-semibold text-white shadow-[0_14px_30px_-12px_rgba(196,100,59,0.8)] transition-colors duration-500 hover:bg-clay-2">
@@ -66,6 +66,15 @@ export default function Home() {
                   <FileText className="size-4" /> My brief
                 </Link>
               </motion.div>
+              <motion.a
+                {...rise(0.72)}
+                href="/blind-build-participant-guide.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-peach underline-offset-4 hover:underline"
+              >
+                <Download className="size-4" /> Participant guide (PDF)
+              </motion.a>
             </div>
 
             <motion.div initial={{ opacity: 0, scale: 0.92, rotate: -2 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1.1, delay: 0.35, ease }} className="flex justify-center lg:justify-end">
