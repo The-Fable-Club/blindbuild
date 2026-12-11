@@ -24,7 +24,7 @@ export const TIMELINE: { at: string; end?: string; title: string; desc: string; 
 
 export const RULES = [
   "All work starts after the draw. No pre-written project code or reused past projects.",
-  "Use your drawn dataset meaningfully and design for your drawn user. Follow your mission.",
+  "Use your drawn dataset meaningfully and design for your drawn user. Follow your format.",
   "Include at least one real AI component (LLM, ML, vision or speech model).",
   "AI coding assistants are allowed, but you must be able to explain everything you built.",
   "The curveball is mandatory. Ignoring it costs you in judging.",

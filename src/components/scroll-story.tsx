@@ -29,13 +29,13 @@ const ROWS = 24;
 const REELS = [
   { label: "DATASET", items: DECOYS.dataset, land: "IPL ball-by-ball" },
   { label: "USER", items: DECOYS.user, land: "Hosteller" },
-  { label: "MISSION", items: DECOYS.mission, land: "Find patterns" },
+  { label: "FORMAT", items: DECOYS.mission, land: "Find patterns" },
 ] as const;
 
 const CARDS = [
   { k: "DATASET", I: Database, front: "IPL ball-by-ball", back: "Real data you must build on. Download link on your brief, USB backup at the desk.", tone: "bg-forest text-cream" },
   { k: "TARGET USER", I: UserRound, front: "First-year hosteller", back: "The one person your product serves. Their needs shape every decision.", tone: "bg-paper text-ink" },
-  { k: "MISSION", I: Compass, front: "Find hidden patterns", back: "Your direction: what the product must do for that user with that data.", tone: "bg-paper text-ink" },
+  { k: "FORMAT", I: Compass, front: "Find hidden patterns", back: "Your direction: what the product must do for that user with that data.", tone: "bg-paper text-ink" },
 ];
 
 const CURVEBALLS = ["No screens", "Works offline", "One-hand use", "2G only", "Low literacy", "Multilingual", "One minute", "Colour blind"];
@@ -193,7 +193,7 @@ export function ScrollStory() {
         </div>
         <div className="relative mt-10 h-24 w-full max-w-xl text-center">
           <p id="draw-copy-1" className="absolute inset-0 text-lg text-cream/80 md:text-xl">
-            Log in with your Team ID and pull the lever. Three reels decide your <b className="text-cream">dataset</b>, <b className="text-cream">user</b> and <b className="text-cream">mission</b>.
+            Log in with your Team ID and pull the lever. Three reels decide your <b className="text-cream">dataset</b>, <b className="text-cream">user</b> and <b className="text-cream">format</b>.
           </p>
           <p id="draw-copy-2" className="absolute inset-0 text-lg text-cream/80 opacity-0 md:text-xl">
             Don&apos;t like it? You get <b className="text-peach">one respin</b>. Your first brief vanishes for good and the second one is final.

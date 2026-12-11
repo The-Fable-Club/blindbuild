@@ -340,7 +340,7 @@ function TeamDetail({ t, act }: { t: TeamRow; act: (b: Record<string, unknown>, 
           <div className="grid gap-2 sm:grid-cols-2">
             <Field k="Dataset" v={t.combo.dataset} />
             <Field k="User" v={t.combo.target_user} />
-            <Field k="Mission" v={t.combo.mission} />
+            <Field k="Format" v={t.combo.mission} />
             <Field k={`Curveball${t.curveballRevealed ? " (seen)" : t.curveballReleased ? " (released)" : " (sealed)"}`} v={t.combo.curveball} />
           </div>
         ) : (
@@ -415,7 +415,7 @@ function SmallBtn({ children, onClick, danger }: { children: React.ReactNode; on
 function Submissions({ teams }: { teams: TeamRow[] }) {
   const done = teams.filter((t) => t.submission);
   const exportCsv = () => {
-    const head = ["team_id", "team", "members", "dataset", "user", "mission", "curveball", "repo", "demo", "note", "submitted_at"];
+    const head = ["team_id", "team", "members", "dataset", "user", "format", "curveball", "repo", "demo", "note", "submitted_at"];
     const rows = teams.map((t) => [t.id, t.name, t.members.join("; "), t.combo?.dataset, t.combo?.target_user, t.combo?.mission, t.combo?.curveball, t.submission?.repoUrl, t.submission?.demoUrl, t.submission?.note, t.submission?.updatedAt]);
     const csv = [head, ...rows].map((r) => r.map((c) => `"${String(c ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
     const a = document.createElement("a");
@@ -463,7 +463,7 @@ function Combos({ combos, act }: { combos: Combo[]; act: (b: Record<string, unkn
   return (
     <div className="overflow-hidden rounded-[1.25rem] border border-line bg-paper">
       <div className="hidden grid-cols-[3rem_1fr_1fr_1fr_1fr_6rem] gap-3 border-b border-line px-4 py-2 text-[10px] font-bold tracking-[0.16em] text-muted uppercase md:grid">
-        <span>#</span><span>Dataset</span><span>User</span><span>Mission</span><span>Curveball</span><span>Held by</span>
+        <span>#</span><span>Dataset</span><span>User</span><span>Format</span><span>Curveball</span><span>Held by</span>
       </div>
       {combos.map((c) => (
         <div key={c.id} className="border-b border-line last:border-0">
@@ -516,8 +516,8 @@ function ComboForm({ c, onSave }: { c: Combo; onSave: (v: Omit<Combo, "id" | "he
       {f("dataset_desc", "Dataset description", true)}
       {f("target_user", "Target user")}
       {f("user_desc", "User description", true)}
-      {f("mission", "Mission")}
-      {f("mission_desc", "Mission description", true)}
+      {f("mission", "Format")}
+      {f("mission_desc", "Format description", true)}
       {f("curveball", "Curveball")}
       {f("curveball_desc", "Curveball description", true)}
       <div className="flex items-end">
