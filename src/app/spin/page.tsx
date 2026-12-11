@@ -8,7 +8,7 @@ import { Snow } from "@/components/snow";
 import { Moon, Stars, Village } from "@/components/night";
 import { SleighLayer, type SleighHandle } from "@/components/sleigh";
 import { SoundToggle } from "@/components/sound-toggle";
-import { jingleBells } from "@/lib/sfx";
+import { preloadBells, sleighBells } from "@/lib/sfx";
 import { AdminBanner, Header } from "@/components/header";
 import { SlotMachine } from "@/components/slot-machine";
 import { BRIEF_REELS } from "@/components/reels";
@@ -58,6 +58,8 @@ function Spin() {
   const wantMs = !data ? 4000 : waitingForDraw ? 3000 : data.team.locked ? null : 20000;
   if (wantMs !== pollMs) setPollMs(wantMs);
 
+  useEffect(() => preloadBells(), []);
+
   // A locked team that reloads this page goes straight to its brief.
   useEffect(() => {
     if (data && data.team.locked && !spinning && spinId === 0 && !data.team.isTest) router.replace("/brief");
@@ -85,8 +87,7 @@ function Spin() {
     setFocus(true);
     const box = new DOMRect(reels[0].left, Math.min(...reels.map((r) => r.top)), reels[2].right - reels[0].left, reels[0].height);
     const { lands } = sleigh.current.fly(moon.current.getBoundingClientRect(), box);
-    // The Jingle Bells chorus, timed to end about when the present lands.
-    jingleBells(Math.max(150, Math.min(260, lands / 16)));
+    sleighBells();
     return lands;
   };
 
