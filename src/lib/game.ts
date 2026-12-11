@@ -184,7 +184,7 @@ export async function revealCurveball(teamId: string) {
       returning c.curveball, c.curveball_desc`,
     [teamId],
   );
-  if (!r) throw new GameError("Your curveball hasn't been released yet.");
+  if (!r) throw new GameError("Your Snowball twist hasn't been released yet.");
   return { name: r.curveball, desc: r.curveball_desc };
 }
 

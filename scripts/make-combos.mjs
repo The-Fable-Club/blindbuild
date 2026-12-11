@@ -1,11 +1,11 @@
-// Draft content for the 40 pre-made briefs. Edit the lists, then run
+// Content for the 30 pre-made briefs (12 datasets, 2-3 users each). Edit the lists, then run
 //   node scripts/make-combos.mjs
 // to regenerate db/combos.json. (Or edit combos from the admin page on the day.)
 import fs from "node:fs";
 
 const D = {
   rain: ["Chennai rainfall & weather", "Daily rainfall, temperature and humidity for Chennai over 10+ years."],
-  rail: ["Indian railway delays", "Train-wise arrival and departure delays across Indian Railways stations."],
+  rail: ["Train delays", "Train-wise arrival and departure delays for long-distance and Chennai suburban trains."],
   food: ["Food & nutrition facts", "Calories, macros and micronutrients for common Indian and global foods."],
   ipl: ["IPL ball-by-ball", "Every ball bowled in the IPL: batter, bowler, runs, extras, wickets."],
   movies: ["Movie ratings & reviews", "Films with genres, ratings, languages and written audience reviews."],
@@ -13,11 +13,9 @@ const D = {
   crop: ["Crop market prices", "Daily mandi prices for vegetables, fruits and grains across states."],
   spend: ["Personal expenses", "A year of anonymised personal transactions with categories and amounts."],
   roads: ["Road accident records", "Road accidents with time, place, weather, vehicle type and severity."],
-  power: ["Household electricity use", "Smart-meter readings: appliance-level power use by hour."],
-  bus: ["City bus routes & timings", "Bus routes, stops and scheduled timings for a metro bus network."],
+  power: ["Electricity use", "Smart-meter readings by hour and appliance, for homes and small shops."],
+  bus: ["City bus routes & timings", "Bus routes, stops (with step-free access flags) and scheduled timings for a metro bus network."],
   books: ["Library catalogue & loans", "Books with genres and authors, plus who borrowed what and when."],
-  fuel: ["Fuel prices", "Daily petrol, diesel and CNG prices across Indian cities."],
-  health: ["Public health facilities", "Hospitals and clinics with services, beds, timings and location."],
 };
 
 const U = [
@@ -94,25 +92,34 @@ const C = [
 // [dataset, user#, mission#, curveball#] (1-based numbers into U, M, C)
 const T = [
   ["rain", 19, 4, 1], ["rain", 30, 1, 7], ["rain", 28, 3, 4],
-  ["rail", 13, 1, 11], ["rail", 8, 5, 12], ["rail", 23, 9, 10],
-  ["food", 26, 5, 3], ["food", 22, 7, 8], ["food", 17, 9, 6],
+  ["rail", 13, 1, 11], ["rail", 8, 5, 12],
+  ["food", 26, 5, 3], ["food", 22, 7, 8], ["food", 17, 3, 6],
   ["ipl", 14, 1, 4], ["ipl", 35, 5, 1], ["ipl", 18, 2, 9],
-  ["movies", 2, 6, 11], ["movies", 15, 10, 6], ["movies", 4, 6, 4],
-  ["air", 37, 4, 2], ["air", 1, 4, 1], ["air", 40, 3, 7],
-  ["crop", 7, 1, 10], ["crop", 3, 3, 5], ["crop", 24, 9, 2],
-  ["spend", 39, 7, 3], ["spend", 34, 9, 7], ["spend", 12, 2, 2],
+  ["movies", 2, 6, 11], ["movies", 4, 6, 4],
+  ["air", 37, 4, 2], ["air", 1, 4, 1],
+  ["crop", 3, 3, 5], ["crop", 24, 9, 2], ["crop", 12, 1, 10],
+  ["spend", 39, 7, 3], ["spend", 34, 9, 7],
   ["roads", 21, 10, 11], ["roads", 31, 3, 6], ["roads", 5, 4, 1],
-  ["power", 25, 2, 8], ["power", 38, 9, 4], ["power", 11, 8, 12],
-  ["bus", 20, 6, 3], ["bus", 29, 5, 5], ["bus", 9, 1, 11],
-  ["books", 36, 7, 9], ["books", 6, 8, 12], ["books", 16, 6, 8],
-  ["fuel", 33, 6, 1], ["fuel", 27, 3, 2],
-  ["health", 10, 5, 10], ["health", 32, 1, 9],
+  ["power", 25, 2, 8], ["power", 38, 9, 4],
+  ["bus", 20, 6, 7], ["bus", 29, 5, 5], ["bus", 9, 1, 11],
+  ["books", 36, 7, 9], ["books", 6, 8, 12],
 ];
+// Small-scale farmer + crop prices is the handbook's published example, so it
+// is left out of the pool on purpose.
+
+// Twists that would contradict the user (by user name).
+const CLASH = {
+  "Visually impaired student": ["No screens allowed", "User is colour blind", "User has low literacy"],
+  "Tourist who doesn't speak Tamil": ["Multilingual"],
+  "Wheelchair user": ["Explain it to a 10-year-old"],
+};
 
 const usedUsers = new Set();
 const combos = T.map(([d, u, m, c]) => {
   if (usedUsers.has(u)) throw new Error(`user ${u} used twice`);
   usedUsers.add(u);
+  if (!D[d]) throw new Error(`unknown dataset ${d}`);
+  if (CLASH[U[u - 1][0]]?.includes(C[c - 1][0])) throw new Error(`twist "${C[c - 1][0]}" clashes with user "${U[u - 1][0]}"`);
   return {
     dataset: D[d][0], dataset_desc: D[d][1], dataset_url: null,
     target_user: U[u - 1][0], user_desc: U[u - 1][1],
@@ -120,5 +127,8 @@ const combos = T.map(([d, u, m, c]) => {
     curveball: C[c - 1][0], curveball_desc: C[c - 1][1],
   };
 });
+const perDataset = {};
+for (const [d] of T) perDataset[d] = (perDataset[d] ?? 0) + 1;
+for (const d of Object.keys(D)) if ((perDataset[d] ?? 0) < 2) throw new Error(`dataset ${d} has fewer than 2 briefs`);
 fs.writeFileSync(new URL("../db/combos.json", import.meta.url), JSON.stringify(combos, null, 2) + "\n");
-console.log(`wrote ${combos.length} combos`);
+console.log(`wrote ${combos.length} combos across ${Object.keys(D).length} datasets`);

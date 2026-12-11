@@ -244,7 +244,7 @@ export function ScrollStory() {
               <br />
               <span className="text-peach">hour by hour.</span>
             </h2>
-            <p className="mt-4 max-w-sm text-cream/70">Building runs about six hours, roughly 9:15 AM to 3:15 PM. Your brief page has a clock that counts it down. Times may shift a little on the day.</p>
+            <p className="mt-4 max-w-sm text-cream/70">Building starts at 9:00 AM and submissions close at 3:30 PM sharp, with a Round 1 evaluation at noon. Your brief page has a clock that counts it down.</p>
           </div>
           {TIMELINE.map((t, i) => (
             <div
@@ -280,7 +280,7 @@ export function ScrollStory() {
           <div className="flex justify-center pt-40" style={{ perspective: 1000 }}>
             <div id="env" className="relative h-44 w-64 will-change-transform" style={{ transformStyle: "preserve-3d" }}>
               <div id="env-card" className="absolute inset-x-4 top-3 flex h-40 flex-col justify-between rounded-xl bg-ink p-5 text-cream shadow-xl">
-                <span className="text-[10px] font-bold tracking-label text-peach">YOUR CURVEBALL</span>
+                <span className="text-[10px] font-bold tracking-label text-peach">YOUR SNOWBALL TWIST</span>
                 <span className="font-display text-2xl font-bold">Works offline</span>
               </div>
               <div className="absolute inset-0 rounded-2xl bg-paper shadow-[0_24px_50px_-20px_rgba(30,38,33,0.5)]" style={{ background: "linear-gradient(155deg, #fbf8f4 49.5%, #efe5d9 50%), #fbf8f4" }} />
@@ -293,10 +293,10 @@ export function ScrollStory() {
             </div>
           </div>
           <div id="curve-copy" className="max-w-md">
-            <Kicker n="04" t="The curveball" />
-            <h2 className="mt-3 font-display text-4xl font-extrabold md:text-5xl">After lunch, things might shift.</h2>
+            <Kicker n="04" t="The Snowball twist" />
+            <h2 className="mt-3 font-display text-4xl font-extrabold md:text-5xl">At 12:40, things shift.</h2>
             <p className="mt-4 text-lg text-ink/70">
-              Some time after lunch the organisers should release the curveballs. The envelope on your brief page wakes up: break the seal and take the letter out. No swaps. It changes <i>how</i> you build, not <i>what</i>, and it&apos;s mandatory.
+              After the Round 1 evaluation, around 12:40, the organisers release the Snowball twists. The envelope on your brief page wakes up: break the seal and take the letter out. No swaps. It changes <i>how</i> you build, not <i>what</i>, and it&apos;s mandatory.
             </p>
           </div>
         </div>
@@ -323,7 +323,7 @@ export function ScrollStory() {
               <ul className="mt-5 space-y-4">
                 {[
                   { I: FolderGit2, t: "GitHub repository", d: "Public, with commits from today." },
-                  { I: Link2, t: "Live link or screen recording", d: "A deployed link, or a 1–2 minute video." },
+                  { I: Link2, t: "Deployment link", d: "A live, working URL of your product." },
                   { I: NotebookPen, t: "A short note", d: "What it does and how AI is used, in 100 words or fewer." },
                 ].map(({ I, t, d }) => (
                   <li key={t} className="flex gap-3">

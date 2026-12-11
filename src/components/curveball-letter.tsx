@@ -62,7 +62,7 @@ export function CurveballLetter({ state, name, onOpen, onOpened }: { state: Lett
           type="button"
           onClick={ready ? onOpen : undefined}
           disabled={!ready}
-          aria-label="Open your curveball"
+          aria-label="Open your Snowball twist"
           className={`seal absolute top-[54%] left-1/2 z-[5] grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-clay text-2xl text-white shadow-md ${ready ? "cursor-pointer animate-[pulse-ring_2.2s_ease-in-out_infinite]" : "cursor-default"}`}
         >
           ❄
@@ -82,7 +82,7 @@ function Letter({ name, className = "", pop }: { name?: string; className?: stri
       style={{ backgroundImage: "repeating-linear-gradient(transparent 0 22px, rgba(196,100,59,0.12) 22px 23px)" }}
     >
       <div className="flex items-center justify-between">
-        <span className="text-[9px] font-bold tracking-label text-clay">YOUR CURVEBALL</span>
+        <span className="text-[9px] font-bold tracking-label text-clay">YOUR TWIST</span>
         <span className="text-sm text-clay">❄</span>
       </div>
       <div className="font-display text-xl leading-tight font-extrabold text-ink">{name ?? ""}</div>

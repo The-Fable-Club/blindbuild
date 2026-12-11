@@ -80,8 +80,8 @@ function Admin() {
     { k: "Rules OK", v: real.filter((t) => t.rulesAccepted).length },
     { k: "Spun", v: real.filter((t) => t.combo).length },
     { k: "Locked", v: real.filter((t) => t.locked).length },
-    { k: "Curveball out", v: real.filter((t) => t.curveballReleased).length },
-    { k: "Curveball seen", v: real.filter((t) => t.curveballRevealed).length },
+    { k: "Twist out", v: real.filter((t) => t.curveballReleased).length },
+    { k: "Twist seen", v: real.filter((t) => t.curveballRevealed).length },
     { k: "Submitted", v: real.filter((t) => t.submission).length },
     { k: "Briefs free", v: data.combos.filter((c) => !c.heldBy).length },
   ];
@@ -157,7 +157,7 @@ function Admin() {
           <div className="rounded-[1.25rem] bg-clay p-5 text-white">
             <div className="text-[10px] font-bold tracking-label text-white/80">CURVEBALLS</div>
             <div className="mt-4 flex flex-wrap gap-2">
-              <CtlButton onClick={() => confirm("Release the curveball to every team that has a brief?") && act({ action: "release", teams: "all" }, "Curveballs released")} icon={<Zap className="size-4" />} strong light>
+              <CtlButton onClick={() => confirm("Release the Snowball twist to every team that has a brief?") && act({ action: "release", teams: "all" }, "Snowball twists released")} icon={<Zap className="size-4" />} strong light>
                 Release to all
               </CtlButton>
               <CtlButton
@@ -250,7 +250,7 @@ function DeadlineCard({ deadline, onSet }: { deadline: string; onSet: (iso: stri
           </button>
         </div>
       )}
-      <p className="mt-3 border-t border-line pt-3 text-xs text-muted">Build runs 9:15 AM to this time. Team clocks count down to it on their own, no start needed.</p>
+      <p className="mt-3 border-t border-line pt-3 text-xs text-muted">Build runs 9:00 AM to this time. Team clocks count down to it on their own, no start needed.</p>
     </div>
   );
 }
@@ -263,7 +263,7 @@ function Status({ t }: { t: TeamRow }) {
     <div className="flex flex-wrap gap-1">
       {!t.combo && chip(t.rulesAccepted ? "ready to spin" : "rules not accepted", "bg-line text-muted")}
       {t.combo && chip(t.locked ? "locked" : `try ${t.tries}/2`, t.locked ? "bg-ink text-cream" : "bg-peach text-clay-2")}
-      {t.curveballRevealed ? chip("curveball seen", "bg-clay text-white") : t.curveballReleased ? chip("curveball out", "bg-peach text-clay-2") : null}
+      {t.curveballRevealed ? chip("twist seen", "bg-clay text-white") : t.curveballReleased ? chip("twist out", "bg-peach text-clay-2") : null}
       {t.submission && chip("submitted", "bg-pine text-white")}
     </div>
   );
@@ -341,7 +341,7 @@ function TeamDetail({ t, act }: { t: TeamRow; act: (b: Record<string, unknown>, 
             <Field k="Dataset" v={t.combo.dataset} />
             <Field k="User" v={t.combo.target_user} />
             <Field k="Format" v={t.combo.mission} />
-            <Field k={`Curveball${t.curveballRevealed ? " (seen)" : t.curveballReleased ? " (released)" : " (sealed)"}`} v={t.combo.curveball} />
+            <Field k={`Snowball twist${t.curveballRevealed ? " (seen)" : t.curveballReleased ? " (released)" : " (sealed)"}`} v={t.combo.curveball} />
           </div>
         ) : (
           <div className="text-muted">Hasn&apos;t spun yet. Rules {t.rulesAccepted ? "accepted" : "not accepted"}.</div>
@@ -371,8 +371,8 @@ function TeamDetail({ t, act }: { t: TeamRow; act: (b: Record<string, unknown>, 
           </SmallBtn>
         )}
         {t.combo && !t.curveballReleased && (
-          <SmallBtn onClick={() => act({ action: "release", teams: [t.id] }, `Curveball released to ${t.id}`)}>
-            <Zap className="size-3.5" /> Release curveball
+          <SmallBtn onClick={() => act({ action: "release", teams: [t.id] }, `Twist released to ${t.id}`)}>
+            <Zap className="size-3.5" /> Release twist
           </SmallBtn>
         )}
         <SmallBtn onClick={() => act({ action: "extend", teamId: t.id, minutes: 10 }, `${t.id}: deadline +10 min`)}>
@@ -387,7 +387,7 @@ function TeamDetail({ t, act }: { t: TeamRow; act: (b: Record<string, unknown>, 
         >
           <KeyRound className="size-3.5" /> New password
         </SmallBtn>
-        <SmallBtn danger onClick={() => confirm(`Reset ${t.id}? Their brief, tries, curveball and submission are wiped.`) && act({ action: "reset", teamId: t.id }, `${t.id} reset`)}>
+        <SmallBtn danger onClick={() => confirm(`Reset ${t.id}? Their brief, tries, twist and submission are wiped.`) && act({ action: "reset", teamId: t.id }, `${t.id} reset`)}>
           <RotateCcw className="size-3.5" /> Reset team
         </SmallBtn>
       </div>
@@ -415,7 +415,7 @@ function SmallBtn({ children, onClick, danger }: { children: React.ReactNode; on
 function Submissions({ teams }: { teams: TeamRow[] }) {
   const done = teams.filter((t) => t.submission);
   const exportCsv = () => {
-    const head = ["team_id", "team", "members", "dataset", "user", "format", "curveball", "repo", "demo", "note", "submitted_at"];
+    const head = ["team_id", "team", "members", "dataset", "user", "format", "twist", "repo", "demo", "note", "submitted_at"];
     const rows = teams.map((t) => [t.id, t.name, t.members.join("; "), t.combo?.dataset, t.combo?.target_user, t.combo?.mission, t.combo?.curveball, t.submission?.repoUrl, t.submission?.demoUrl, t.submission?.note, t.submission?.updatedAt]);
     const csv = [head, ...rows].map((r) => r.map((c) => `"${String(c ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
     const a = document.createElement("a");
@@ -463,7 +463,7 @@ function Combos({ combos, act }: { combos: Combo[]; act: (b: Record<string, unkn
   return (
     <div className="overflow-hidden rounded-[1.25rem] border border-line bg-paper">
       <div className="hidden grid-cols-[3rem_1fr_1fr_1fr_1fr_6rem] gap-3 border-b border-line px-4 py-2 text-[10px] font-bold tracking-[0.16em] text-muted uppercase md:grid">
-        <span>#</span><span>Dataset</span><span>User</span><span>Format</span><span>Curveball</span><span>Held by</span>
+        <span>#</span><span>Dataset</span><span>User</span><span>Format</span><span>Twist</span><span>Held by</span>
       </div>
       {combos.map((c) => (
         <div key={c.id} className="border-b border-line last:border-0">
@@ -518,8 +518,8 @@ function ComboForm({ c, onSave }: { c: Combo; onSave: (v: Omit<Combo, "id" | "he
       {f("user_desc", "User description", true)}
       {f("mission", "Format")}
       {f("mission_desc", "Format description", true)}
-      {f("curveball", "Curveball")}
-      {f("curveball_desc", "Curveball description", true)}
+      {f("curveball", "Snowball twist")}
+      {f("curveball_desc", "Twist description", true)}
       <div className="flex items-end">
         <button className="rounded-full bg-ink px-6 py-2.5 text-sm font-semibold text-cream">Save brief</button>
       </div>

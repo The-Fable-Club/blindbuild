@@ -56,7 +56,7 @@ export default function Home() {
               </motion.p>
               <motion.p {...rise(0.55)} className="mt-5 max-w-md text-lg text-cream/75">
                 Spin a random <b className="text-cream">dataset</b>, <b className="text-cream">user</b> and <b className="text-cream">format</b>. Build an
-                AI-powered product for it, then adapt to a <span className="rounded-full bg-peach px-2.5 py-0.5 text-ink">curveball</span>.
+                AI-powered product for it, then adapt to a <span className="rounded-full bg-peach px-2.5 py-0.5 text-ink">Snowball twist</span>.
               </motion.p>
               <motion.div {...rise(0.65)} className="mt-8 flex flex-wrap gap-3">
                 <Link href="/spin" className="group inline-flex items-center gap-2 rounded-full bg-clay px-7 py-3.5 font-semibold text-white shadow-[0_14px_30px_-12px_rgba(196,100,59,0.8)] transition-colors duration-500 hover:bg-clay-2">
