@@ -41,7 +41,7 @@ export function SlotMachine({ reels, values, spinId, onPull, onSpinEnd, leverDis
   };
 
   return (
-    <div className={`relative flex shrink-0 items-center ${className}`}>
+    <div className={`relative flex shrink-0 items-center select-none ${className}`}>
       <div className={`relative rounded-[2rem] border-b-[10px] shadow-[0_30px_60px_-25px_rgba(30,38,33,0.55)] ${night ? "border-[#46554a] bg-pine" : "border-forest-2 bg-forest"} ${compact ? "p-2.5" : "p-3 md:p-4"}`}>
         {/* Landing glow: its own element, so the reels never remount (a remount restarts the spin). */}
         {flash > 0 && (
