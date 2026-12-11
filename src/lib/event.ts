@@ -10,15 +10,15 @@ export const EVENT = {
 export const TIMELINE: { at: string; end?: string; title: string; desc: string; key?: boolean }[] = [
   { at: "08:00", end: "08:30", title: "Check-in", desc: "Attendance, seating, Wi-Fi, portal login check" },
   { at: "08:30", end: "08:50", title: "Opening", desc: "Welcome, rules briefing, judging criteria" },
-  { at: "08:50", end: "09:15", title: "The Draw", desc: "Spinning opens; every team spins for its brief", key: true },
+  { at: "08:50", end: "09:15", title: "The Draw", desc: "Spinning should open around now; every team spins for its brief", key: true },
   { at: "09:15", title: "Build begins", desc: "The six-hour clock starts", key: true },
-  { at: "10:45", title: "Checkpoint 1", desc: "A volunteer collects your one-line product idea" },
+  { at: "10:45", title: "Checkpoint 1", desc: "A volunteer may come by for your one-line product idea" },
   { at: "12:30", end: "13:30", title: "Lunch", desc: "Staggered; eat in shifts and keep building" },
-  { at: "13:30", title: "The Curveball", desc: "Curveballs are released; open your envelope", key: true },
-  { at: "14:30", title: "Checkpoint 2", desc: "Volunteer checks progress on the curveball" },
-  { at: "15:15", title: "Build ends", desc: "Code freeze; submissions close", key: true },
-  { at: "15:15", end: "16:00", title: "Round 1 judging", desc: "Judges visit each table for a 3-minute demo" },
-  { at: "16:00", end: "16:40", title: "Finals", desc: "Top 5–6 teams on stage (4 min + 2 min Q&A)" },
+  { at: "13:30", title: "The Curveball", desc: "Curveballs may drop soon; keep an eye on your envelope", key: true },
+  { at: "14:30", title: "Checkpoint 2", desc: "A volunteer may check how the curveball is going" },
+  { at: "15:15", title: "Build ends", desc: "Code freeze; submissions close at the deadline", key: true },
+  { at: "15:15", end: "16:00", title: "Round 1 judging", desc: "Judges should come round to each table for a short demo" },
+  { at: "16:00", end: "16:40", title: "Finals", desc: "The top teams may present on stage" },
   { at: "16:40", end: "17:00", title: "Closing", desc: "Results, prizes, photographs" },
 ];
 
@@ -29,7 +29,7 @@ export const RULES = [
   "AI coding assistants are allowed, but you must be able to explain everything you built.",
   "The curveball is mandatory. Ignoring it costs you in judging.",
   "Software only. No sharing code with or getting help from other teams.",
-  "Submit on this site by 3:15 PM sharp. Late submissions are not judged.",
+  "Submit on this site before the deadline (3:15 PM unless we announce otherwise). Late submissions may not be judged.",
 ];
 
 export const JUDGING = [
