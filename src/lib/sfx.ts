@@ -46,45 +46,57 @@ export function chime(notes: number[], atMs: number[]) {
   });
 }
 
+// "Jingle Bells" (James Lord Pierpont, 1857; public domain): the chorus line
+// "Jingle bells, jingle bells, jingle all the way". [note Hz, beats]
+const E5 = 659.25, G5 = 783.99, C5 = 523.25, D5 = 587.33;
+const JINGLE: [number, number][] = [
+  [E5, 1], [E5, 1], [E5, 2],
+  [E5, 1], [E5, 1], [E5, 2],
+  [E5, 1], [G5, 1], [C5, 1.5], [D5, 0.5],
+  [E5, 4],
+];
+
 /**
- * Sleigh bells for `durMs`. `loud(ms)` (0..1) shapes the volume over time, so
- * the bells can fade as the sleigh flies off and swell as it comes back.
- * Each shake is a cluster of small metallic hits plus a burst of noise.
+ * Plays the Jingle Bells chorus on bell tones, with a sleigh-bell shake on
+ * every beat underneath. Steady volume. `beatMs` sets the tempo; returns the
+ * length in ms.
  */
-export function sleighBells(durMs: number, loud: (ms: number) => number) {
+export function jingleBells(beatMs = 210) {
   const c = audio();
-  if (!c) return;
+  const total = JINGLE.reduce((n, [, b]) => n + b, 0) * beatMs;
+  if (!c) return total;
   const out = c.createGain();
-  out.gain.value = 0.9;
+  out.gain.value = 0.55;
   out.connect(c.destination);
+
+  // shaker: one short burst of filtered noise, reused
+  const noise = c.createBuffer(1, Math.floor(c.sampleRate * 0.08), c.sampleRate);
+  const ch = noise.getChannelData(0);
+  for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / ch.length) ** 2;
   const hp = c.createBiquadFilter();
   hp.type = "highpass";
-  hp.frequency.value = 900;
+  hp.frequency.value = 5000;
   hp.connect(out);
 
-  // One short burst of white noise, reused for every shake.
-  const noise = c.createBuffer(1, Math.floor(c.sampleRate * 0.06), c.sampleRate);
-  const ch = noise.getChannelData(0);
-  for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / ch.length);
-
-  const t0 = c.currentTime + 0.03;
-  for (let ms = 0, n = 0; ms < durMs; ms += 120, n++) {
-    const v = Math.max(0, Math.min(1, loud(ms)));
-    if (v < 0.03) continue;
-    const t = t0 + ms / 1000 + (n % 2 ? 0.03 : 0);
-    const accent = n % 4 === 0 ? 1.4 : 1;
-    // three bells in the cluster, slightly out of step
-    for (let k = 0; k < 3; k++) {
-      const base = 2200 + Math.random() * 1400;
-      const tk = t + k * 0.014;
-      [1, 2.32, 4.1].forEach((r, j) => tone(c, hp, base * r, tk, Math.max(0.0002, (0.35 * v * accent) / (j + 1.5)), 0.22 - j * 0.05));
-    }
+  const t0 = c.currentTime + 0.04;
+  let at = 0;
+  for (const [f, beats] of JINGLE) {
+    const t = t0 + at / 1000;
+    const len = Math.min(1.6, (beats * beatMs) / 1000 + 0.5);
+    // glockenspiel-ish bell: fundamental plus two bright partials
+    tone(c, out, f, t, 0.3, len);
+    tone(c, out, f * 2, t, 0.08, len * 0.6);
+    tone(c, out, f * 3.01, t, 0.04, len * 0.35);
+    at += beats * beatMs;
+  }
+  for (let b = 0; b * beatMs < total; b++) {
     const src = c.createBufferSource();
     const g = c.createGain();
     src.buffer = noise;
-    g.gain.value = 0.18 * v * accent;
+    g.gain.value = b % 2 ? 0.35 : 0.5;
     src.connect(g);
     g.connect(hp);
-    src.start(t);
+    src.start(t0 + (b * beatMs) / 1000);
   }
+  return total;
 }

@@ -8,7 +8,7 @@ import { Snow } from "@/components/snow";
 import { Moon, Stars, Village } from "@/components/night";
 import { SleighLayer, type SleighHandle } from "@/components/sleigh";
 import { SoundToggle } from "@/components/sound-toggle";
-import { chime, sleighBells } from "@/lib/sfx";
+import { jingleBells } from "@/lib/sfx";
 import { AdminBanner, Header } from "@/components/header";
 import { SlotMachine } from "@/components/slot-machine";
 import { BRIEF_REELS } from "@/components/reels";
@@ -84,11 +84,9 @@ function Spin() {
     if (!moon.current || !sleigh.current || reels.length !== 3) return null;
     setFocus(true);
     const box = new DOMRect(reels[0].left, Math.min(...reels.map((r) => r.top)), reels[2].right - reels[0].left, reels[0].height);
-    const { lands, total } = sleigh.current.fly(moon.current.getBoundingClientRect(), box);
-    // Loud while the sleigh is close, fading as it shrinks towards the moon,
-    // swelling again as it comes back over the machine.
-    sleighBells(total, (ms) => (ms < 1700 ? 1 - 0.85 * (ms / 1700) : ms < lands - 900 ? 0.15 + 0.85 * ((ms - 1700) / Math.max(1, lands - 2600)) : Math.max(0, 1 - (ms - (lands - 900)) / 1600)));
-    chime([1568, 2093], [lands, lands + 180]);
+    const { lands } = sleigh.current.fly(moon.current.getBoundingClientRect(), box);
+    // The Jingle Bells chorus, timed to end about when the present lands.
+    jingleBells(Math.max(150, Math.min(260, lands / 16)));
     return lands;
   };
 
