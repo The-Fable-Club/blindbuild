@@ -7,13 +7,12 @@ import { CheckCircle2, FolderGit2, Link2, Loader2, Send, Zap } from "lucide-reac
 import { Snow } from "@/components/snow";
 import { Scenery } from "@/components/scenery";
 import { AdminBanner, Header } from "@/components/header";
-import { SlotMachine } from "@/components/slot-machine";
-import { CURVEBALL_REEL } from "@/components/reels";
 import { BriefCards } from "@/components/brief-cards";
 import { Burst } from "@/components/burst";
 import { Loading } from "@/components/loading";
 import { Candle } from "@/components/candle";
 import { Stocking } from "@/components/stocking";
+import { CurveballLetter, type LetterState } from "@/components/curveball-letter";
 import { chime } from "@/lib/sfx";
 import { ToastProvider, useToast } from "@/components/toast";
 import { api, useNow, usePoll } from "@/lib/client";
@@ -151,21 +150,20 @@ function Countdown({ deadline }: { deadline: string }) {
 
 function Curveball({ data, onReveal, toastError }: { data: TeamView; onReveal: () => Promise<void>; toastError: (m: string) => void }) {
   const { team } = data;
-  const [spinId, setSpinId] = useState(0);
-  const [values, setValues] = useState<string[] | null>(null);
-  const [spinning, setSpinning] = useState(false);
-  const stage = data.curveball && !spinning ? "revealed" : team.curveballReleased ? "released" : "sealed";
+  const [name, setName] = useState<string | null>(null);
+  const [opening, setOpening] = useState(false);
+  const stage = data.curveball && !opening ? "revealed" : team.curveballReleased ? "released" : "sealed";
+  const letter: LetterState = stage === "revealed" ? "open" : opening && name ? "opening" : stage === "released" ? "ready" : "sealed";
 
-  const pull = async () => {
-    if (spinning) return;
-    setSpinning(true);
+  const open = async () => {
+    if (opening) return;
+    setOpening(true);
     try {
       const c = await api<{ name: string }>("/api/team/curveball", {});
-      setValues([c.name]);
-      setSpinId((x) => x + 1);
+      setName(c.name);
     } catch (e) {
       toastError((e as Error).message);
-      setSpinning(false);
+      setOpening(false);
     }
   };
 
@@ -178,24 +176,16 @@ function Curveball({ data, onReveal, toastError }: { data: TeamView; onReveal: (
 
       <div className="mt-6 grid items-center gap-8 rounded-[2rem] bg-blush/80 p-6 md:grid-cols-[auto_1fr] md:p-10">
         <div className="flex justify-center">
-          {stage === "revealed" ? (
-            <Envelope open />
-          ) : stage === "released" ? (
-            <SlotMachine
-              compact
-              reels={CURVEBALL_REEL}
-              values={values}
-              spinId={spinId}
-              onPull={pull}
-              leverDisabled={spinning}
-              onSpinEnd={async () => {
-                await onReveal();
-                setTimeout(() => setSpinning(false), 900);
-              }}
-            />
-          ) : (
-            <Envelope />
-          )}
+          <CurveballLetter
+            state={letter}
+            name={stage === "revealed" ? data.curveball?.name : (name ?? undefined)}
+            onOpen={open}
+            onOpened={async () => {
+              chime([1318.5, 1568, 2093], [0, 120, 240]);
+              await onReveal();
+              setOpening(false);
+            }}
+          />
         </div>
 
         <AnimatePresence mode="wait">
@@ -204,7 +194,7 @@ function Curveball({ data, onReveal, toastError }: { data: TeamView; onReveal: (
               <>
                 <h2 className="font-display text-3xl font-bold">Sealed for now.</h2>
                 <p className="mt-3 max-w-lg text-ink/70">
-                  Around <b>1:30 PM</b>, right after lunch, the organisers release your curveball. A second lever appears here: pull it to find out what changes. It
+                  Around <b>1:30 PM</b>, right after lunch, the organisers release your curveball. The envelope wakes up then: open it to find out what changes. It
                   changes <i>how</i> you build, not <i>what</i>.
                 </p>
               </>
@@ -215,7 +205,14 @@ function Curveball({ data, onReveal, toastError }: { data: TeamView; onReveal: (
                   <Zap className="size-3.5" /> RELEASED
                 </div>
                 <h2 className="mt-3 font-display text-3xl font-bold">Your curveball is here.</h2>
-                <p className="mt-3 max-w-lg text-ink/70">Pull the lever. One pull, no respin. Your product has to absorb it without starting over.</p>
+                <p className="mt-3 max-w-lg text-ink/70">Break the seal to take the letter out. It&apos;s yours for good: no swaps. Your product has to absorb it without starting over.</p>
+                <button
+                  onClick={open}
+                  disabled={opening}
+                  className="mt-5 inline-flex items-center gap-2 rounded-full bg-clay px-6 py-3 font-semibold text-white transition-colors duration-500 hover:bg-clay-2 disabled:opacity-60"
+                >
+                  {opening ? <Loader2 className="size-4 animate-spin" /> : <Zap className="size-4" />} Open the envelope
+                </button>
               </>
             )}
             {stage === "revealed" && data.curveball && (
@@ -230,27 +227,6 @@ function Curveball({ data, onReveal, toastError }: { data: TeamView; onReveal: (
         </AnimatePresence>
       </div>
     </section>
-  );
-}
-
-function Envelope({ open = false }: { open?: boolean }) {
-  return (
-    <div className={`relative h-40 w-56 ${open ? "" : "animate-float"}`} style={{ perspective: 600 }}>
-      <div className="absolute inset-0 rounded-2xl bg-paper shadow-[0_20px_40px_-18px_rgba(30,38,33,0.45)]" />
-      <div className="absolute inset-x-0 bottom-0 h-full rounded-2xl" style={{ background: "linear-gradient(155deg, transparent 49.5%, #efe5d9 50%), linear-gradient(-155deg, transparent 49.5%, #f3ebe1 50%)" }} />
-      <motion.div
-        className="absolute inset-x-0 top-0 h-1/2 origin-top"
-        initial={false}
-        animate={{ rotateX: open ? 180 : 0 }}
-        transition={{ duration: 0.9, ease }}
-        style={{ transformStyle: "preserve-3d" }}
-      >
-        <div className="h-full w-full bg-cream-2" style={{ clipPath: "polygon(0 0, 100% 0, 50% 100%)" }} />
-      </motion.div>
-      {!open && (
-        <div className="absolute top-1/2 left-1/2 grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-clay text-xl text-white shadow-md">❄</div>
-      )}
-    </div>
   );
 }
 

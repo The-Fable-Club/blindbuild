@@ -14,7 +14,7 @@ export const TIMELINE: { at: string; end?: string; title: string; desc: string; 
   { at: "09:15", title: "Build begins", desc: "The six-hour clock starts", key: true },
   { at: "10:45", title: "Checkpoint 1", desc: "A volunteer collects your one-line product idea" },
   { at: "12:30", end: "13:30", title: "Lunch", desc: "Staggered; eat in shifts and keep building" },
-  { at: "13:30", title: "The Curveball", desc: "Curveballs are released; pull your second lever", key: true },
+  { at: "13:30", title: "The Curveball", desc: "Curveballs are released; open your envelope", key: true },
   { at: "14:30", title: "Checkpoint 2", desc: "Volunteer checks progress on the curveball" },
   { at: "15:15", title: "Build ends", desc: "Code freeze; submissions close", key: true },
   { at: "15:15", end: "16:00", title: "Round 1 judging", desc: "Judges visit each table for a 3-minute demo" },
