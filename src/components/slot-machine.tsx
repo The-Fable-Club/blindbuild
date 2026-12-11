@@ -78,7 +78,7 @@ function Reel({ spec, index, value, spinId, onDone, compact, duration: forced }:
   // Build a new strip each time a spin starts.
   useEffect(() => {
     if (!spinId || value == null) return;
-    const n = forced ? Math.round(10 + forced * 7) : 16 + index * 7;
+    const n = forced ? Math.round(12 + forced * 9) : 16 + index * 7;
     setStrip([shown.current ?? "", ...decoyStrip(spec.kind, n, value), value]);
     setRun((r) => r + 1);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -89,14 +89,26 @@ function Reel({ spec, index, value, spinId, onDone, compact, duration: forced }:
     if (!run || !strip || !scope.current || !windowRef.current) return;
     const h = windowRef.current.clientHeight;
     const dist = (strip.length - 1) * h;
-    const duration = forced ?? 1.5 + index * 0.55;
-    // Default: fast start, long glide, tiny overshoot. Timed (sleigh) spins keep
-    // speed to the end so the answer only shows when the present lands.
-    const ease = forced ? ([0.25, 0.2, 0.55, 1.03] as const) : ([0.12, 0.6, 0.22, 1.035] as const);
-    animateEl(scope.current, { y: [0, -dist] }, { duration, ease }).then(() => {
+    const done = () => {
       shown.current = strip[strip.length - 1];
       onDone();
-    });
+    };
+    if (forced) {
+      // Timed (sleigh) spin: a steady blur until just before the landing time,
+      // then a quick settle, so the answer only shows once the present is in.
+      const settle = Math.min(0.45, forced * 0.4);
+      const fast = forced - settle;
+      const cruise = dist - h * 1.5;
+      const el = scope.current;
+      animateEl(el, { y: [0, -cruise] }, { duration: fast, ease: [0.3, 0, 1, 1] }).then(() =>
+        animateEl(el, { y: [-cruise, -dist] }, { duration: settle, ease: [0.2, 1.4, 0.4, 1] }).then(done),
+      );
+      animateEl(el, { filter: ["blur(0px)", "blur(3px)", "blur(3px)", "blur(0px)"] }, { duration: forced, times: [0, 0.1, (fast - 0.05) / forced, 1] });
+      return;
+    }
+    const duration = 1.5 + index * 0.55;
+    // Fast start, long glide, tiny overshoot.
+    animateEl(scope.current, { y: [0, -dist] }, { duration, ease: [0.12, 0.6, 0.22, 1.035] }).then(done);
     animateEl(scope.current, { filter: ["blur(0px)", "blur(2.5px)", "blur(2px)", "blur(0px)"] }, { duration, times: [0, 0.15, 0.7, 1] });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [run]);
