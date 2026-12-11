@@ -16,13 +16,13 @@ import { CurveballLetter, type LetterState } from "@/components/curveball-letter
 import { preloadBells, sleighBells } from "@/lib/sfx";
 import { ToastProvider, useToast } from "@/components/toast";
 import { api, useNow, usePoll } from "@/lib/client";
-import { eventTime, JUDGING, TIMELINE } from "@/lib/event";
+import { eventTime, JUDGING, JUDGING_TIES, TIMELINE } from "@/lib/event";
 import type { TeamView } from "@/lib/game-types";
 
 const ease = [0.65, 0, 0.35, 1] as const;
 const SLOW_POLL = 5 * 60_000;
-const CURVEBALL_WATCH_FROM = eventTime("13:00").getTime();
-const BUILD_START = eventTime("09:15").getTime();
+const CURVEBALL_WATCH_FROM = eventTime("12:30").getTime();
+const BUILD_START = eventTime("09:00").getTime();
 
 export default function BriefPage() {
   return (
@@ -39,7 +39,7 @@ function BriefView() {
   const { data, refresh } = usePoll<TeamView>("/api/me", pollMs);
   const minute = useNow(60_000);
   // The clock runs in the browser, so the server is only asked every few
-  // minutes (deadline changes). Exception: from 1 PM until the curveball is
+  // minutes (deadline changes). Exception: from 12:30 until the twist is
   // out, check every 20s so the lever lights up soon after release.
   const awaitingCurveball = !!data && !data.team.curveballReleased && minute >= CURVEBALL_WATCH_FROM;
   const wantMs = awaitingCurveball ? 20_000 : SLOW_POLL;
@@ -132,7 +132,7 @@ function Countdown({ deadline }: { deadline: string }) {
       <div className="flex-1 pt-1">
       <div className="flex items-center gap-2 text-[10px] font-bold tracking-label opacity-85">
         {!started && <span className="size-1.5 animate-pulse-soft rounded-full bg-peach" />}
-        {done ? "TIME'S UP" : started ? "BUILD CLOCK · TIME LEFT" : "BUILD CLOCK · STARTS AT 9:15"}
+        {done ? "TIME'S UP" : started ? "BUILD CLOCK · TIME LEFT" : "BUILD CLOCK · STARTS AT 9:00"}
       </div>
       <div className="mt-1 font-display text-4xl font-bold tabular-nums">
         {pad(h)}:{pad(m)}
@@ -171,7 +171,7 @@ function Curveball({ data, onReveal, toastError }: { data: TeamView; onReveal: (
   return (
     <section className="mt-16">
       <div className="flex items-center gap-4">
-        <span className="text-xs font-semibold tracking-label text-clay">THE CURVEBALL</span>
+        <span className="text-xs font-semibold tracking-label text-clay">THE SNOWBALL TWIST</span>
         <span className="h-px flex-1 bg-line" />
       </div>
 
@@ -195,8 +195,8 @@ function Curveball({ data, onReveal, toastError }: { data: TeamView; onReveal: (
               <>
                 <h2 className="font-display text-3xl font-bold">Sealed for now.</h2>
                 <p className="mt-3 max-w-lg text-ink/70">
-                  Your curveball should arrive some time after lunch. When it does, this envelope wakes up: open it to see what changes. It changes <i>how</i> you
-                  build, not <i>what</i>.
+                  Your Snowball twist should arrive some time after Round 1 evaluation. When it does, this envelope wakes up: open it to see what changes. You
+                  adapt to it without starting over.
                 </p>
               </>
             )}
@@ -205,7 +205,7 @@ function Curveball({ data, onReveal, toastError }: { data: TeamView; onReveal: (
                 <div className="inline-flex items-center gap-2 rounded-full bg-clay px-3 py-1 text-xs font-bold tracking-label text-white">
                   <Zap className="size-3.5" /> RELEASED
                 </div>
-                <h2 className="mt-3 font-display text-3xl font-bold">Your curveball is here.</h2>
+                <h2 className="mt-3 font-display text-3xl font-bold">Your Snowball twist is here.</h2>
                 <p className="mt-3 max-w-lg text-ink/70">Break the seal to take the letter out. It&apos;s yours for good: no swaps. Your product has to absorb it without starting over.</p>
                 <button
                   onClick={open}
@@ -218,10 +218,10 @@ function Curveball({ data, onReveal, toastError }: { data: TeamView; onReveal: (
             )}
             {stage === "revealed" && data.curveball && (
               <>
-                <div className="text-[10px] font-bold tracking-label text-clay">YOUR CURVEBALL</div>
+                <div className="text-[10px] font-bold tracking-label text-clay">YOUR SNOWBALL TWIST</div>
                 <h2 className="mt-2 font-display text-4xl font-extrabold">{data.curveball.name}</h2>
                 <p className="mt-3 max-w-lg text-lg text-ink/75">{data.curveball.desc}</p>
-                <p className="mt-4 text-sm text-muted">Mandatory. The final product must satisfy your brief and this curveball. A volunteer may check in on how it is going.</p>
+                <p className="mt-4 text-sm text-muted">Mandatory. Your final product must handle this twist as part of the design, not a patch. Ignoring it will be penalised.</p>
               </>
             )}
           </motion.div>
@@ -275,17 +275,17 @@ function Submission({ data, onSaved }: { data: TeamView; onSaved: () => Promise<
           <Stocking filled={!!data.submission} drop={drop} className="w-12 shrink-0" />
         </div>
       </div>
-      <p className="mt-2 text-sm text-muted">Your team, brief and curveball are attached automatically.</p>
+      <p className="mt-2 text-sm text-muted">Your team, members, brief and twist are attached automatically.</p>
 
       <fieldset disabled={closed || busy} className="mt-5 space-y-4 disabled:opacity-60">
         <label className="block">
           <span className="flex items-center gap-2 text-sm font-semibold"><FolderGit2 className="size-4" /> GitHub repository</span>
-          <span className="text-xs text-muted">Public, with commits from today.</span>
+          <span className="text-xs text-muted">Must be <b className="text-clay">public</b>, with commit history from the event day.</span>
           <input value={repoUrl} onChange={(e) => setRepo(e.target.value)} placeholder="https://github.com/your-team/project" className="field mt-1.5" required />
         </label>
         <label className="block">
-          <span className="flex items-center gap-2 text-sm font-semibold"><Link2 className="size-4" /> Live link or screen recording</span>
-          <span className="text-xs text-muted">A deployed link, or a 1–2 minute video (Drive, YouTube unlisted…).</span>
+          <span className="flex items-center gap-2 text-sm font-semibold"><Link2 className="size-4" /> Deployment link</span>
+          <span className="text-xs text-muted">A live, working URL of your product.</span>
           <input value={demoUrl} onChange={(e) => setDemo(e.target.value)} placeholder="https://…" className="field mt-1.5" required />
         </label>
         <label className="block">
@@ -293,6 +293,9 @@ function Submission({ data, onSaved }: { data: TeamView; onSaved: () => Promise<
           <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={5} className="field mt-1.5 resize-none" required />
           <span className={`mt-1 block text-right text-xs ${words > 100 ? "font-semibold text-clay" : "text-muted"}`}>{words} / 100 words</span>
         </label>
+        <div className="rounded-2xl bg-clay/10 px-4 py-3 text-sm text-clay-2">
+          <b>Your GitHub repo must be public.</b> Open the link in a private or incognito window before you submit. If it asks you to log in, judges can&apos;t see it.
+        </div>
         <button className="flex w-full items-center justify-center gap-2 rounded-full bg-clay py-3.5 font-semibold text-white transition-colors duration-500 hover:bg-clay-2">
           {busy ? <Loader2 className="size-5 animate-spin" /> : <><Send className="size-4" /> {closed ? "Submissions closed" : data.submission ? "Update submission" : "Submit"}</>}
         </button>
@@ -383,22 +386,34 @@ function Judging() {
   return (
     <section className="mt-16">
       <div className="text-[10px] font-bold tracking-label text-clay">HOW YOU&apos;RE JUDGED</div>
-      <h2 className="mt-1 font-display text-2xl font-bold">Out of 100</h2>
-      <div className="mt-5 divide-y divide-line">
-        {JUDGING.map((j, i) => (
-          <div key={j.name} className="grid grid-cols-[9rem_1fr_2.5rem] items-center gap-4 py-3 md:grid-cols-[12rem_1fr_3rem]">
-            <div className="font-display text-sm font-bold">{j.name}</div>
-            <div>
-              <div className="h-2 overflow-hidden rounded-full bg-blush">
-                <motion.div initial={{ width: 0 }} whileInView={{ width: `${(j.pts / 25) * 100}%` }} viewport={{ once: true }} transition={{ duration: 1.1, delay: i * 0.08, ease }} className="h-full rounded-full bg-clay" />
-              </div>
-              <div className="mt-1 text-xs text-muted">{j.q}</div>
+      <h2 className="mt-1 font-display text-2xl font-bold">Two rounds, each out of 100</h2>
+      <p className="mt-1 max-w-2xl text-sm text-muted">We judge how well your product serves the drawn user with the drawn data, not how complex your code is.</p>
+      <div className="mt-6 grid gap-8 lg:grid-cols-2">
+        {JUDGING.map((round) => (
+          <div key={round.title} className="card p-6">
+            <div className="flex items-baseline justify-between gap-3">
+              <h3 className="font-display text-lg font-bold">{round.title}</h3>
+              <span className="text-xs font-semibold text-muted">{round.when}</span>
             </div>
-            <div className="text-right font-display text-xl font-bold">{j.pts}</div>
+            <p className="mt-1 text-sm text-muted">{round.intro}</p>
+            <div className="mt-4 divide-y divide-line">
+              {round.items.map((j, i) => (
+                <div key={j.name} className="grid grid-cols-[8.5rem_1fr_2rem] items-center gap-3 py-2.5">
+                  <div className="font-display text-sm font-bold">{j.name}</div>
+                  <div>
+                    <div className="h-2 overflow-hidden rounded-full bg-blush">
+                      <motion.div initial={{ width: 0 }} whileInView={{ width: `${(j.pts / 25) * 100}%` }} viewport={{ once: true }} transition={{ duration: 1.1, delay: i * 0.08, ease }} className="h-full rounded-full bg-clay" />
+                    </div>
+                    <div className="mt-1 text-xs text-muted">{j.q}</div>
+                  </div>
+                  <div className="text-right font-display text-lg font-bold">{j.pts}</div>
+                </div>
+              ))}
+            </div>
           </div>
         ))}
       </div>
-      <p className="mt-3 text-xs text-muted">Ties go to User fit, then Curveball handling.</p>
+      <p className="mt-3 text-xs text-muted">{JUDGING_TIES}</p>
     </section>
   );
 }

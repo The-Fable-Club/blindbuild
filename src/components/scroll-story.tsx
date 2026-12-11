@@ -7,7 +7,7 @@
  *  01 The draw       pinned machine in 3D; scroll pulls the lever and rolls the reels
  *  02 Your brief     three cards fly in from depth and flip over to explain themselves
  *  03 Six hours      vertical scroll drives a sideways timeline; cards tilt as they pass
- *  04 The curveball  an envelope turns, opens and lets its card rise out
+ *  04 Snowball twist an envelope turns, opens and lets its card rise out
  *  05 Ground rules   the rules tick in one by one; what to submit and what to bring
  *  End               words light up, then the lever (= login) button
  */
@@ -17,7 +17,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { ArrowRight, Compass, Database, FolderGit2, Laptop, Link2, NotebookPen, UserRound } from "lucide-react";
+import { AppWindow, ArrowRight, Database, FolderGit2, Laptop, Link2, NotebookPen, UserRound } from "lucide-react";
 import { SnowCap } from "./brand";
 import { Tree } from "./scenery";
 import { DECOYS } from "@/lib/decoys";
@@ -27,18 +27,18 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const ROWS = 24;
 const REELS = [
-  { label: "DATASET", items: DECOYS.dataset, land: "IPL ball-by-ball" },
-  { label: "USER", items: DECOYS.user, land: "Hosteller" },
-  { label: "FORMAT", items: DECOYS.mission, land: "Find patterns" },
+  { label: "DATASET", items: DECOYS.dataset, land: "Crop prices" },
+  { label: "USER", items: DECOYS.user, land: "Small farmer" },
+  { label: "FORMAT", items: DECOYS.mission, land: "Voice assistant" },
 ] as const;
 
 const CARDS = [
-  { k: "DATASET", I: Database, front: "IPL ball-by-ball", back: "Real data you must build on. Download link on your brief, USB backup at the desk.", tone: "bg-forest text-cream" },
-  { k: "TARGET USER", I: UserRound, front: "First-year hosteller", back: "The one person your product serves. Their needs shape every decision.", tone: "bg-paper text-ink" },
-  { k: "FORMAT", I: Compass, front: "Find hidden patterns", back: "Your direction: what the product must do for that user with that data.", tone: "bg-paper text-ink" },
+  { k: "DATASET", I: Database, front: "Crop market prices", back: "What the product knows. Real data you must build on.", tone: "bg-forest text-cream" },
+  { k: "TARGET USER", I: UserRound, front: "Small-scale farmer", back: "Who it helps. Their needs shape every decision.", tone: "bg-paper text-ink" },
+  { k: "FORMAT", I: AppWindow, front: "Voice assistant", back: "How they use it: web app, chatbot, voice assistant and more.", tone: "bg-paper text-ink" },
 ];
 
-const CURVEBALLS = ["No screens", "Works offline", "One-hand use", "2G only", "Low literacy", "Multilingual", "One minute", "Colour blind"];
+const TWISTS = ["No screens", "Works offline", "One-hand use", "Slow internet only", "Low literacy", "Multilingual", "One minute", "Colour blind"];
 
 export function ScrollStory() {
   const root = useRef<HTMLDivElement>(null);
@@ -225,7 +225,7 @@ export function ScrollStory() {
           ))}
         </div>
         <p id="brief-example" className="mt-16 max-w-xl text-center text-base text-ink/75 md:mt-20 md:text-lg">
-          Put together: <b className="text-ink">a tool that helps first-year hostellers spot patterns in IPL ball-by-ball data</b>. Every team gets a different mix, so no two products look alike.
+          Put together: <b className="text-ink">a spoken assistant that reads price trends and tells a farmer where and when to sell</b>. &ldquo;Should I sell my tomatoes today?&rdquo; Every team gets a different mix.
         </p>
       </section>
 
@@ -244,7 +244,7 @@ export function ScrollStory() {
               <br />
               <span className="text-peach">hour by hour.</span>
             </h2>
-            <p className="mt-4 max-w-sm text-cream/70">Building runs about six hours, roughly 9:15 AM to 3:15 PM. Your brief page has a clock that counts it down. Times may shift a little on the day.</p>
+            <p className="mt-4 max-w-sm text-cream/70">Building runs from about 9:00 AM, with judging after Round 1 and a twist after that. Your brief page has a clock that counts down to the deadline. Times may shift a little on the day.</p>
           </div>
           {TIMELINE.map((t, i) => (
             <div
@@ -266,7 +266,7 @@ export function ScrollStory() {
       {/* 04 the curveball */}
       <section id="s-curve" className="relative flex h-dvh items-center justify-center overflow-hidden bg-cream px-5">
         <div className="pointer-events-none absolute inset-0" style={{ perspective: 900 }}>
-          {CURVEBALLS.map((c, i) => (
+          {TWISTS.map((c, i) => (
             <span
               key={c}
               className="cb-chip absolute inline-flex items-center gap-2 rounded-full border border-line bg-paper py-2 pr-4 pl-2.5 text-sm font-semibold text-ink/70 shadow-sm"
@@ -280,8 +280,8 @@ export function ScrollStory() {
           <div className="flex justify-center pt-40" style={{ perspective: 1000 }}>
             <div id="env" className="relative h-44 w-64 will-change-transform" style={{ transformStyle: "preserve-3d" }}>
               <div id="env-card" className="absolute inset-x-4 top-3 flex h-40 flex-col justify-between rounded-xl bg-ink p-5 text-cream shadow-xl">
-                <span className="text-[10px] font-bold tracking-label text-peach">YOUR CURVEBALL</span>
-                <span className="font-display text-2xl font-bold">Works offline</span>
+                <span className="text-[10px] font-bold tracking-label text-peach">YOUR SNOWBALL TWIST</span>
+                <span className="font-display text-2xl font-bold">Slow internet only</span>
               </div>
               <div className="absolute inset-0 rounded-2xl bg-paper shadow-[0_24px_50px_-20px_rgba(30,38,33,0.5)]" style={{ background: "linear-gradient(155deg, #fbf8f4 49.5%, #efe5d9 50%), #fbf8f4" }} />
               <div id="env-flap" className="absolute inset-x-0 top-0 h-1/2 origin-top" style={{ transformStyle: "preserve-3d" }}>
@@ -293,10 +293,10 @@ export function ScrollStory() {
             </div>
           </div>
           <div id="curve-copy" className="max-w-md">
-            <Kicker n="04" t="The curveball" />
-            <h2 className="mt-3 font-display text-4xl font-extrabold md:text-5xl">After lunch, things might shift.</h2>
+            <Kicker n="04" t="The Snowball twist" />
+            <h2 className="mt-3 font-display text-4xl font-extrabold md:text-5xl">Then things might shift.</h2>
             <p className="mt-4 text-lg text-ink/70">
-              Some time after lunch the organisers should release the curveballs. The envelope on your brief page wakes up: break the seal and take the letter out. No swaps. It changes <i>how</i> you build, not <i>what</i>, and it&apos;s mandatory.
+              Some time after Round 1 evaluation the organisers should release the Snowball twists. The envelope on your brief page wakes up: break the seal and take the letter out. No swaps. You adapt to it <i>without starting over</i>, and ignoring it will be penalised.
             </p>
           </div>
         </div>
@@ -322,8 +322,8 @@ export function ScrollStory() {
               <div className="text-xs font-bold tracking-label text-peach">WHAT YOU SUBMIT · BEFORE THE DEADLINE</div>
               <ul className="mt-5 space-y-4">
                 {[
-                  { I: FolderGit2, t: "GitHub repository", d: "Public, with commits from today." },
-                  { I: Link2, t: "Live link or screen recording", d: "A deployed link, or a 1–2 minute video." },
+                  { I: FolderGit2, t: "GitHub repository", d: "Must be public, with commit history from the event day." },
+                  { I: Link2, t: "Deployment link", d: "A live, working URL of your product." },
                   { I: NotebookPen, t: "A short note", d: "What it does and how AI is used, in 100 words or fewer." },
                 ].map(({ I, t, d }) => (
                   <li key={t} className="flex gap-3">
@@ -335,17 +335,17 @@ export function ScrollStory() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-5 text-sm text-cream/70">All of it goes in the form on your brief page. You can edit it until the deadline.</p>
+              <p className="mt-5 text-sm text-cream/70">All of it goes in the form on your brief page; your team, brief and twist are attached for you. You can edit it until the deadline. Check your repo opens in a private window first.</p>
             </div>
             <div className="s-card rounded-[1.75rem] border border-line bg-cream p-7 will-change-transform">
               <div className="flex items-center gap-2 text-xs font-bold tracking-label text-clay">
                 <Laptop className="size-4" /> BRING
               </div>
               <ul className="mt-4 space-y-2 text-ink/80">
-                <li>A charged laptop and its charger</li>
+                <li>Your laptop and charger</li>
+                <li>Your own API keys</li>
                 <li>A GitHub account you can push from</li>
-                <li>Whatever AI tools you like to build with</li>
-                <li>Your check-in card with the Team ID and password</li>
+                <li>A team of 1 to 3. Wi-Fi and power points are provided</li>
               </ul>
             </div>
           </div>
