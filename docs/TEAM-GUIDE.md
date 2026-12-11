@@ -14,20 +14,20 @@ The site runs the Blind Build draw on 16 December. Teams spin for their brief on
 
 ## What a team sees
 
-1. **Home page.** A slot machine and a scroll-through explainer of the day. "Spin for your brief" and "Pull the lever" both lead to login.
-2. **Login.** The Team ID and password are printed on the card each team gets at check-in. Several laptops can be logged in to the same team.
+1. **Home page.** A night-time hero with the slot machine, then a scroll-through explainer: the draw, the brief, the day, the curveball, the rules and what to submit. "Spin for your brief" and "Pull the lever" both lead to login.
+2. **Login.** The Team ID and password are printed on the card each team gets at check-in. Several laptops can be logged in to the same team. A snowman beside the form shuts its eyes while you type the password and shakes its head at a wrong one.
 3. **Rules.** Seven short rules. The team taps "We're in".
-4. **Spin.** The lever stays locked until an organiser opens spinning. Pulling it rolls three reels:
+4. **Spin.** The lever stays locked until an organiser opens spinning. Pulling it dims the page, a sleigh flies round the moon with bells ringing, and it drops a present on each of the three reels:
    - **Dataset**: the data they must build on
    - **User**: who they build for
    - **Mission**: what the product must do
 
-   They can **keep** the brief or use their **one respin**. Respinning throws the first brief away for good, and the second one is final.
+   They can **keep** the brief or use their **one respin**. Respinning throws the first brief away for good, and the second one is final. The speaker button in the header mutes the sound.
 5. **Brief page.** This is the team's home for the day:
    - their dataset, user and mission, with the dataset download link
-   - a **build clock** that counts down from 9:15 AM to the 3:15 PM deadline on its own
+   - a **build clock** that counts down from 9:15 AM to the 3:15 PM deadline on its own, with a candle that burns down beside it
    - the **curveball** envelope, sealed until we release it; then a second lever appears and they pull it to reveal their curveball
-   - the **submission form**: GitHub link, live link or screen recording, and a note under 100 words. They can edit it until the deadline, and it locks at 3:15 PM
+   - the **submission form**: GitHub link, live link or screen recording, and a note under 100 words. They can edit it until the deadline, and it locks at 3:15 PM. Submitting drops a tag into the stocking
    - the day's timeline and the judging criteria
 
 ## What admins do (`/admin`, log in with the Admin tab)
