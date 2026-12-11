@@ -10,7 +10,7 @@ Teams log in, pull a lever and get a random brief (**dataset + target user + mis
 |---|---|---|
 | `/` | everyone | Landing page: night hero with a static slot machine, buttons to spin / brief, then a scroll-driven explainer (GSAP ScrollTrigger + Lenis): draw, brief, day, curveball, rules and submission, ending in the login button |
 | `/login` | everyone | Team login (Team ID + password from the check-in card) or admin login |
-| `/spin` | team | Short rules, then the slot machine at night. Pulling the lever plays the sleigh sequence (focus, orbit round the moon, a present lands on each reel, synthesised bells; mutable, skipped for reduced motion). 2 tries; a respin throws the first brief away and is final |
+| `/spin` | team | Short rules, then the slot machine at night. Pulling the lever plays the sleigh sequence (focus, orbit round the moon, a present lands on each reel, synthesised bells you can mute). 2 tries; a respin throws the first brief away and is final |
 | `/brief` | team | Brief cards, build clock with a burning candle (runs in the browser, 9:15 AM to the deadline), curveball envelope + lever, submission form with the stocking, timeline, judging |
 | `/admin` | admin | Open/pause/close the draw, release curveballs (all or selected), team list with actions, submissions + CSV, brief editor, add walk-in teams |
 | `/stage` | admin | Projector view: each spin lands live on the big screen |

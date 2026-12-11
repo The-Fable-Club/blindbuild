@@ -77,9 +77,9 @@ function Spin() {
   }, [data]);
 
   // The show: dim the page, fly the sleigh round the moon, drop a present on
-  // each reel. Returns when each present lands (ms from now), or null to skip.
+  // each reel. Plays even with reduced motion on: it is the point of the page.
+  // Returns when each present lands (ms from now), or null if it can't run.
   const startSequence = () => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return null;
     const reels = [...(machine.current?.querySelectorAll("[data-reel]") ?? [])].map((el) => el.getBoundingClientRect());
     if (!moon.current || !sleigh.current || reels.length !== 3) return null;
     setFocus(true);
