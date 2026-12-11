@@ -3,6 +3,8 @@
 //
 //   node scripts/setup.mjs migrate                 apply db/migrations/*.sql
 //   node scripts/setup.mjs combos                  load db/combos.json (only if the table is empty)
+//   node scripts/setup.mjs formats                 copy the format of each brief from db/combos.json into
+//                                                  the database (matched by dataset + user; nothing else changes)
 //   node scripts/setup.mjs admin <username>        create/replace an admin, prints the password
 //   node scripts/setup.mjs test-team               create the organisers' TEST team
 //   node scripts/setup.mjs teams <file.csv>        create teams from "id,name,member1;member2;member3"
@@ -35,6 +37,20 @@ const pw = (len = 6) => {
   const abc = "abcdefghjkmnpqrstuvwxyz23456789";
   return Array.from(crypto.randomBytes(len), (b) => abc[b % abc.length]).join("");
 };
+
+// Update each brief's format (mission / mission_desc columns) in place, so
+// teams already holding a brief keep it.
+async function formats() {
+  const list = JSON.parse(fs.readFileSync(path.join(root, "db", "combos.json"), "utf8"));
+  let updated = 0;
+  for (const c of list) {
+    const r = await sql`update blindbuild.combos set mission = ${c.mission}, mission_desc = ${c.mission_desc}
+                        where dataset = ${c.dataset} and target_user = ${c.target_user}`;
+    if (r.count === 1) updated++;
+    else console.warn(`no single match for ${c.dataset} / ${c.target_user} (${r.count})`);
+  }
+  console.log(`formats updated on ${updated} of ${list.length} briefs`);
+}
 
 async function migrate() {
   await sql`create table if not exists public._bb_migrations (name text primary key, applied_at timestamptz default now())`;
@@ -101,6 +117,7 @@ body{font-family:system-ui,sans-serif;margin:0;padding:12mm;background:#fff}
 try {
   if (cmd === "migrate") await migrate();
   else if (cmd === "combos") await combos();
+  else if (cmd === "formats") await formats();
   else if (cmd === "admin") await admin(arg);
   else if (cmd === "test-team") {
     const [t] = await createTeams([{ id: "TEST", name: "Organisers' test team", members: ["Admins"], isTest: true }]);

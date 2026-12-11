@@ -63,17 +63,19 @@ const U = [
   ["School bus driver", "Drives the same route twice a day with 40 kids, safety is everything."],
 ];
 
-const M = [
-  ["Predict something", "Use the data to tell your user what is likely to happen next."],
-  ["Find hidden patterns", "Surface something in the data your user would never notice alone."],
-  ["Make a decision easier", "Turn the data into a clear choice your user can act on."],
-  ["Warn before it goes wrong", "Spot trouble early and tell your user in time to act."],
-  ["Answer questions in plain language", "Let your user ask the data anything, the way they would ask a friend."],
-  ["Compare and recommend", "Weigh the options in the data and suggest the best one for your user."],
-  ["Turn it into a game or habit", "Make engaging with the data something your user wants to come back to."],
-  ["Teach them something", "Help your user understand something new through the data."],
-  ["Save them time or money", "Show your user a concrete saving hiding in the data."],
-  ["Tell the story behind it", "Turn the numbers into a story your user cares about."],
+// Format = what kind of product they build (participant guide). Stored in the
+// database's mission / mission_desc columns.
+const F = [
+  ["Web app", "A website your user opens in a browser."],
+  ["Mobile-first web app", "Built for a phone screen first; installable is a bonus."],
+  ["Chatbot", "Your user types questions and gets answers in a chat."],
+  ["Voice assistant", "Your user talks to it and it talks back."],
+  ["WhatsApp or Telegram bot", "Lives inside a messaging app your user already has."],
+  ["Browser extension", "Adds help right inside the websites your user already visits."],
+  ["Dashboard", "One screen that shows your user what matters at a glance."],
+  ["Alerts service", "Reaches out to your user at the right moment (SMS, email or push)."],
+  ["Game or quiz", "A playable experience your user wants to come back to."],
+  ["Kiosk app", "A touch screen in a public place: big buttons, walk-up use."],
 ];
 
 const C = [
@@ -91,32 +93,37 @@ const C = [
   ["Multilingual", "Serve users in at least two languages."],
 ];
 
-// [dataset, user#, mission#, curveball#] (1-based numbers into U, M, C)
+// [dataset, user#, format#, curveball#] (1-based numbers into U, F, C).
+// Formats are matched to the user and kept clear of clashing twists: every
+// "No screens" twist is a voice assistant; "Works offline" never lands on a
+// messaging bot or alerts; "No notifications" never lands on alerts.
 const T = [
-  ["rain", 19, 4, 1], ["rain", 30, 1, 7], ["rain", 28, 3, 4],
-  ["rail", 13, 1, 11], ["rail", 8, 5, 12], ["rail", 23, 9, 10],
-  ["food", 26, 5, 3], ["food", 22, 7, 8], ["food", 17, 9, 6],
-  ["ipl", 14, 1, 4], ["ipl", 35, 5, 1], ["ipl", 18, 2, 9],
-  ["movies", 2, 6, 11], ["movies", 15, 10, 6], ["movies", 4, 6, 4],
-  ["air", 37, 4, 2], ["air", 1, 4, 1], ["air", 40, 3, 7],
-  ["crop", 7, 1, 10], ["crop", 3, 3, 5], ["crop", 24, 9, 2],
-  ["spend", 39, 7, 3], ["spend", 34, 9, 7], ["spend", 12, 2, 2],
-  ["roads", 21, 10, 11], ["roads", 31, 3, 6], ["roads", 5, 4, 1],
-  ["power", 25, 2, 8], ["power", 38, 9, 4], ["power", 11, 8, 12],
-  ["bus", 20, 6, 3], ["bus", 29, 5, 5], ["bus", 9, 1, 11],
-  ["books", 36, 7, 9], ["books", 6, 8, 12], ["books", 16, 6, 8],
-  ["fuel", 33, 6, 1], ["fuel", 27, 3, 2],
-  ["health", 10, 5, 10], ["health", 32, 1, 9],
+  ["rain", 19, 4, 1], ["rain", 30, 2, 7], ["rain", 28, 8, 4],
+  ["rail", 13, 5, 11], ["rail", 8, 3, 12], ["rail", 23, 5, 10],
+  ["food", 26, 3, 3], ["food", 22, 9, 8], ["food", 17, 5, 6],
+  ["ipl", 14, 6, 4], ["ipl", 35, 4, 1], ["ipl", 18, 7, 9],
+  ["movies", 2, 1, 11], ["movies", 15, 5, 6], ["movies", 4, 3, 4],
+  ["air", 37, 2, 2], ["air", 1, 4, 1], ["air", 40, 8, 7],
+  ["crop", 7, 4, 10], ["crop", 3, 5, 5], ["crop", 24, 7, 2],
+  ["spend", 39, 9, 3], ["spend", 34, 2, 7], ["spend", 12, 2, 2],
+  ["roads", 21, 1, 11], ["roads", 31, 7, 6], ["roads", 5, 4, 1],
+  ["power", 25, 7, 8], ["power", 38, 1, 4], ["power", 11, 8, 12],
+  ["bus", 20, 2, 3], ["bus", 29, 10, 5], ["bus", 9, 8, 11],
+  ["books", 36, 10, 9], ["books", 6, 9, 12], ["books", 16, 6, 8],
+  ["fuel", 33, 4, 1], ["fuel", 27, 6, 2],
+  ["health", 10, 5, 10], ["health", 32, 10, 9],
 ];
 
+const CLASH = { 1: [1, 2, 3, 5, 6, 7, 8, 9, 10], 2: [5, 8], 8: [8] }; // twist# -> formats it rules out
 const usedUsers = new Set();
 const combos = T.map(([d, u, m, c]) => {
   if (usedUsers.has(u)) throw new Error(`user ${u} used twice`);
+  if (CLASH[c]?.includes(m)) throw new Error(`twist ${c} clashes with format ${m} (${d}, user ${u})`);
   usedUsers.add(u);
   return {
     dataset: D[d][0], dataset_desc: D[d][1], dataset_url: null,
     target_user: U[u - 1][0], user_desc: U[u - 1][1],
-    mission: M[m - 1][0], mission_desc: M[m - 1][1],
+    mission: F[m - 1][0], mission_desc: F[m - 1][1],
     curveball: C[c - 1][0], curveball_desc: C[c - 1][1],
   };
 });
