@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import { Compass, Database, Download, UserRound } from "lucide-react";
 import type { Brief } from "@/lib/game-types";
+import { SnowCap } from "./brand";
 
 const ease = [0.65, 0, 0.35, 1] as const;
 
@@ -22,6 +23,7 @@ export function BriefCards({ brief, dim = false }: { brief: Brief; dim?: boolean
           transition={{ duration: 0.85, delay: 0.1 + i * 0.12, ease }}
           className={`relative flex flex-col rounded-[1.5rem] p-6 ${c.dark ? "bg-forest text-cream ring-1 ring-cream/15" : "card text-ink"}`}
         >
+          <CardArt k={c.k} />
           <div className="flex items-center justify-between">
             <span className={`text-[10px] font-bold tracking-label ${c.dark ? "text-peach" : "text-clay"}`}>{c.k}</span>
             <c.icon className={`size-5 stroke-[1.6] ${c.dark ? "text-peach" : "text-clay"}`} />
@@ -42,5 +44,36 @@ export function BriefCards({ brief, dim = false }: { brief: Brief; dim?: boolean
         </motion.article>
       ))}
     </div>
+  );
+}
+
+/** One Christmas piece per card, each different: snow on the dataset, holly on the user, a present on the mission. */
+function CardArt({ k }: { k: string }) {
+  if (k === "DATASET") return <SnowCap className="pointer-events-none absolute -top-4 -left-2 w-32" />;
+  if (k === "TARGET USER")
+    return (
+      <svg viewBox="-40 -24 80 48" className="pointer-events-none absolute -right-4 -bottom-4 w-28" aria-hidden>
+        <path d="M0 0 C-6 -10 -20 -13 -30 -6 L-26 -1 L-33 3 C-20 12 -6 10 0 0 Z" fill="#5b6b5c" transform="rotate(-12)" />
+        <path d="M0 0 C6 -10 20 -13 30 -6 L26 -1 L33 3 C20 12 6 10 0 0 Z" fill="#2c3a31" transform="rotate(18)" />
+        {[
+          [-3, -4],
+          [6, -2],
+          [1, 6],
+        ].map(([x, y], i) => (
+          <motion.circle key={i} cx={x} cy={y} r="5.5" fill={i === 1 ? "#a9512c" : "#c4643b"} animate={{ scale: [1, 1.12, 1] }} transition={{ duration: 2.4, delay: i * 0.3, repeat: Infinity }} style={{ transformBox: "fill-box", transformOrigin: "50% 50%" }} />
+        ))}
+        <circle cx="-5" cy="-6" r="1.6" fill="#fff" opacity=".6" />
+      </svg>
+    );
+  return (
+    <svg viewBox="0 0 48 48" className="pointer-events-none absolute right-5 -bottom-2 w-16" aria-hidden>
+      <rect x="8" y="22" width="32" height="24" rx="3" fill="#c4643b" />
+      <rect x="21" y="22" width="6" height="24" fill="#e2b46b" />
+      <motion.g animate={{ y: [0, 0, -7, 0, -3, 0] }} transition={{ duration: 3.2, times: [0, 0.7, 0.78, 0.86, 0.92, 1], repeat: Infinity }}>
+        <rect x="6" y="15" width="36" height="9" rx="3" fill="#a9512c" />
+        <rect x="21" y="15" width="6" height="9" fill="#e2b46b" />
+        <path d="M24 15 C 15 5, 10 12, 22 15 M24 15 C 33 5, 38 12, 26 15" stroke="#e2b46b" strokeWidth="3.2" fill="none" strokeLinecap="round" />
+      </motion.g>
+    </svg>
   );
 }
