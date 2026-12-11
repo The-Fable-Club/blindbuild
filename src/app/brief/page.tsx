@@ -13,7 +13,7 @@ import { Loading } from "@/components/loading";
 import { Candle } from "@/components/candle";
 import { Stocking } from "@/components/stocking";
 import { CurveballLetter, type LetterState } from "@/components/curveball-letter";
-import { chime } from "@/lib/sfx";
+import { preloadBells, sleighBells } from "@/lib/sfx";
 import { ToastProvider, useToast } from "@/components/toast";
 import { api, useNow, usePoll } from "@/lib/client";
 import { eventTime, JUDGING, TIMELINE } from "@/lib/event";
@@ -45,6 +45,7 @@ function BriefView() {
   const wantMs = awaitingCurveball ? 20_000 : SLOW_POLL;
   if (wantMs !== pollMs) setPollMs(wantMs);
   const [burst, setBurst] = useState(0);
+  useEffect(() => preloadBells(), []);
 
   useEffect(() => {
     if (data && !data.brief) router.replace("/spin");
@@ -181,7 +182,7 @@ function Curveball({ data, onReveal, toastError }: { data: TeamView; onReveal: (
             name={stage === "revealed" ? data.curveball?.name : (name ?? undefined)}
             onOpen={open}
             onOpened={async () => {
-              chime([1318.5, 1568, 2093], [0, 120, 240]);
+              sleighBells(1800);
               await onReveal();
               setOpening(false);
             }}
@@ -194,8 +195,8 @@ function Curveball({ data, onReveal, toastError }: { data: TeamView; onReveal: (
               <>
                 <h2 className="font-display text-3xl font-bold">Sealed for now.</h2>
                 <p className="mt-3 max-w-lg text-ink/70">
-                  Around <b>1:30 PM</b>, right after lunch, the organisers release your curveball. The envelope wakes up then: open it to find out what changes. It
-                  changes <i>how</i> you build, not <i>what</i>.
+                  Your curveball should arrive some time after lunch. When it does, this envelope wakes up: open it to see what changes. It changes <i>how</i> you
+                  build, not <i>what</i>.
                 </p>
               </>
             )}
@@ -220,7 +221,7 @@ function Curveball({ data, onReveal, toastError }: { data: TeamView; onReveal: (
                 <div className="text-[10px] font-bold tracking-label text-clay">YOUR CURVEBALL</div>
                 <h2 className="mt-2 font-display text-4xl font-extrabold">{data.curveball.name}</h2>
                 <p className="mt-3 max-w-lg text-lg text-ink/75">{data.curveball.desc}</p>
-                <p className="mt-4 text-sm text-muted">Mandatory. The final product must satisfy your brief and this curveball. Checkpoint 2 at 2:30 PM.</p>
+                <p className="mt-4 text-sm text-muted">Mandatory. The final product must satisfy your brief and this curveball. A volunteer may check in on how it is going.</p>
               </>
             )}
           </motion.div>
@@ -248,7 +249,7 @@ function Submission({ data, onSaved }: { data: TeamView; onSaved: () => Promise<
     try {
       await api("/api/team/submit", { repoUrl: repoUrl.trim(), demoUrl: demoUrl.trim(), note });
       setDrop((d) => d + 1);
-      chime([1568, 2093], [1000, 1150]);
+      setTimeout(() => sleighBells(1500), 900);
       toast(data.submission ? "Submission updated" : "Submitted! You can still edit until the deadline.", "good");
       await onSaved();
     } catch (err) {
@@ -263,7 +264,7 @@ function Submission({ data, onSaved }: { data: TeamView; onSaved: () => Promise<
       <div className="flex items-center justify-between gap-3">
         <div>
           <div className="text-[10px] font-bold tracking-label text-clay">SUBMISSION</div>
-          <h2 className="mt-1 font-display text-2xl font-bold">Ship it by 3:15 PM</h2>
+          <h2 className="mt-1 font-display text-2xl font-bold">Ship it by {new Date(data.deadline).toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit" })}</h2>
         </div>
         <div className="flex items-center gap-3">
           {data.submission && (
@@ -314,7 +315,10 @@ function Timeline() {
     <div>
       <div className="text-[10px] font-bold tracking-label text-clay">THE DAY</div>
       <div className="flex items-end justify-between gap-3">
-        <h2 className="mt-1 font-display text-2xl font-bold">Timeline</h2>
+        <div>
+          <h2 className="mt-1 font-display text-2xl font-bold">Timeline</h2>
+          <p className="text-xs text-muted">Times are a guide and may shift a little on the day.</p>
+        </div>
         <span className="text-xs font-semibold text-muted tabular-nums">
           {done} / {TIMELINE.length}
         </span>

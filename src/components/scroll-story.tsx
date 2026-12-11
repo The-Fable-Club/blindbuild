@@ -244,7 +244,7 @@ export function ScrollStory() {
               <br />
               <span className="text-peach">hour by hour.</span>
             </h2>
-            <p className="mt-4 max-w-sm text-cream/70">Build runs 9:15 AM to 3:15 PM. Your brief page has a live clock that counts it down.</p>
+            <p className="mt-4 max-w-sm text-cream/70">Building runs about six hours, roughly 9:15 AM to 3:15 PM. Your brief page has a clock that counts it down. Times may shift a little on the day.</p>
           </div>
           {TIMELINE.map((t, i) => (
             <div
@@ -294,9 +294,9 @@ export function ScrollStory() {
           </div>
           <div id="curve-copy" className="max-w-md">
             <Kicker n="04" t="The curveball" />
-            <h2 className="mt-3 font-display text-4xl font-extrabold md:text-5xl">At 1:30, everything shifts.</h2>
+            <h2 className="mt-3 font-display text-4xl font-extrabold md:text-5xl">After lunch, things might shift.</h2>
             <p className="mt-4 text-lg text-ink/70">
-              Right after lunch the organisers release the curveballs. The envelope on your brief page wakes up: break the seal and take the letter out. No swaps. It changes <i>how</i> you build, not <i>what</i>, and it&apos;s mandatory.
+              Some time after lunch the organisers should release the curveballs. The envelope on your brief page wakes up: break the seal and take the letter out. No swaps. It changes <i>how</i> you build, not <i>what</i>, and it&apos;s mandatory.
             </p>
           </div>
         </div>
@@ -319,7 +319,7 @@ export function ScrollStory() {
           </div>
           <div className="space-y-5 lg:pt-24" style={{ perspective: 900 }}>
             <div className="s-card rounded-[1.75rem] bg-forest p-7 text-cream will-change-transform">
-              <div className="text-xs font-bold tracking-label text-peach">WHAT YOU SUBMIT · BY 3:15 PM</div>
+              <div className="text-xs font-bold tracking-label text-peach">WHAT YOU SUBMIT · BEFORE THE DEADLINE</div>
               <ul className="mt-5 space-y-4">
                 {[
                   { I: FolderGit2, t: "GitHub repository", d: "Public, with commits from today." },
