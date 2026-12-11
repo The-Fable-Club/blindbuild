@@ -8,7 +8,7 @@ const C = { snow: "#fbf8f4", edge: "#d9cbbb", ink: "#1e2621", clay: "#c4643b", c
 
 /**
  * Login doorman.
- * - peek: mittens come up over its eyes while a password is typed
+ * - peek: squeezes its eyes shut, mittens up by its face, while a password is typed
  * - no:   shakes its head and body, the hat flies up and lands
  * - yes:  jumps and waves
  * Change `bump` to replay a reaction.
@@ -56,24 +56,30 @@ export function Snowman({ mood, bump = 0, className = "" }: { mood: SnowmanMood;
       <circle cx="70" cy="160" r="3.2" fill={C.ink} />
       <motion.g key={`head-${bump}`} style={origin(70, 86)} animate={mood === "no" ? { rotate: [0, -22, 20, -16, 12, -6, 0] } : { rotate: 0 }} transition={{ duration: 0.9, ease: "easeInOut" }}>
         <circle cx="70" cy="58" r="26" fill={C.snow} stroke={C.edge} strokeWidth="2" />
-        {/* eyes blink now and then */}
-        <motion.g style={origin(70, 53)} animate={{ scaleY: [1, 1, 0.1, 1] }} transition={{ duration: 4, times: [0, 0.92, 0.96, 1], repeat: Infinity }}>
-          <circle cx="62" cy="53" r="3" fill={C.ink} />
-          <circle cx="78" cy="53" r="3" fill={C.ink} />
-        </motion.g>
-        <path d="M70 60 L92 64 L70 66 Z" fill={C.clay} />
-        <path d={mood === "no" ? "M61 75 q9 -6 18 0" : mood === "yes" ? "M59 69 q11 11 22 0" : "M61 71 q9 7 18 0"} stroke={C.ink} strokeWidth="2.5" strokeLinecap="round" fill="none" />
-        {/* mittens over the eyes */}
+        {mood === "peek" ? (
+          /* eyes squeezed shut */
+          <path d="M56 51 q6 5 12 0 M72 51 q6 5 12 0" stroke={C.ink} strokeWidth="2.6" strokeLinecap="round" fill="none" />
+        ) : (
+          /* eyes blink now and then */
+          <motion.g style={origin(70, 53)} animate={{ scaleY: [1, 1, 0.1, 1] }} transition={{ duration: 4, times: [0, 0.92, 0.96, 1], repeat: Infinity }}>
+            <circle cx="62" cy="53" r="3" fill={C.ink} />
+            <circle cx="78" cy="53" r="3" fill={C.ink} />
+          </motion.g>
+        )}
+        {/* mittens (drawn under the nose) */}
         <AnimatePresence>
           {mood === "peek" && (
             <motion.g key="mitts" initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 60, opacity: 0 }} transition={{ type: "spring", stiffness: 260, damping: 18 }}>
-              <rect x="50" y="44" width="18" height="18" rx="8" fill={C.clay} />
-              <rect x="72" y="44" width="18" height="18" rx="8" fill={C.clay} />
-              <rect x="48" y="58" width="22" height="6" rx="3" fill={C.snow} />
-              <rect x="70" y="58" width="22" height="6" rx="3" fill={C.snow} />
+              {/* mittens up by the cheeks, just under the shut eyes */}
+              <rect x="40" y="56" width="18" height="17" rx="8" fill={C.clay} />
+              <rect x="82" y="56" width="18" height="17" rx="8" fill={C.clay} />
+              <rect x="38" y="69" width="22" height="6" rx="3" fill={C.snow} />
+              <rect x="80" y="69" width="22" height="6" rx="3" fill={C.snow} />
             </motion.g>
           )}
         </AnimatePresence>
+        <path d="M70 60 L92 64 L70 66 Z" fill={C.clay} />
+        <path d={mood === "no" ? "M61 75 q9 -6 18 0" : mood === "yes" ? "M59 69 q11 11 22 0" : "M61 71 q9 7 18 0"} stroke={C.ink} strokeWidth="2.5" strokeLinecap="round" fill="none" />
         <rect x="44" y="80" width="52" height="11" rx="5.5" fill={C.clay} />
         <path d="M80 86 l6 22 l9 -3 l-6 -20 z" fill={C.clay2} />
         <motion.g
