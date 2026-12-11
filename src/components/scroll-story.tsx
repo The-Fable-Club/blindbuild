@@ -269,10 +269,10 @@ export function ScrollStory() {
           {CURVEBALLS.map((c, i) => (
             <span
               key={c}
-              className="cb-chip absolute rounded-full border border-line bg-paper px-4 py-2 text-sm font-semibold text-ink/60 shadow-sm"
+              className="cb-chip absolute inline-flex items-center gap-2 rounded-full border border-line bg-paper py-2 pr-4 pl-2.5 text-sm font-semibold text-ink/70 shadow-sm"
               style={{ left: `${[6, 72, 14, 80, 4, 66, 22, 84][i]}%`, top: `${[14, 12, 72, 70, 42, 86, 88, 40][i]}%` }}
             >
-              ⚡ {c}
+              <KitIcon i={i} /> {c}
             </span>
           ))}
         </div>
@@ -371,6 +371,42 @@ export function ScrollStory() {
         <p className="mt-4 text-sm text-cream/60">You&apos;ll log in with the Team ID from your check-in card.</p>
       </section>
     </div>
+  );
+}
+
+/** Tiny pieces of the Christmas kit for the curveball pills: snowflake, star, bell, holly. */
+function KitIcon({ i }: { i: number }) {
+  const k = i % 4;
+  return (
+    <svg viewBox="-12 -12 24 24" className="size-5 shrink-0" aria-hidden>
+      {k === 0 && (
+        <g stroke="#5b6b5c" strokeWidth="2" strokeLinecap="round">
+          {[0, 60, 120].map((a) => (
+            <g key={a} transform={`rotate(${a})`}>
+              <line x1="0" y1="-10" x2="0" y2="10" />
+              <path d="M-3 -7 L0 -4 L3 -7 M-3 7 L0 4 L3 7" fill="none" />
+            </g>
+          ))}
+        </g>
+      )}
+      {k === 1 && <polygon points="0,-11 3,-3.5 11,-3.4 4.8,1.6 7,9.5 0,5 -7,9.5 -4.8,1.6 -11,-3.4 -3,-3.5" fill="#e2b46b" />}
+      {k === 2 && (
+        <g>
+          <path d="M-8 5 C-8 -4 -4 -9 0 -9 C4 -9 8 -4 8 5 L10 8 L-10 8 Z" fill="#e2b46b" />
+          <circle cx="0" cy="9.5" r="2.4" fill="#a9512c" />
+          <circle cx="0" cy="-10" r="1.8" fill="none" stroke="#e2b46b" strokeWidth="1.5" />
+        </g>
+      )}
+      {k === 3 && (
+        <g>
+          <path d="M0 0 C-3 -5 -9 -6 -11 -2 L-9 0 L-11 2 C-9 6 -3 5 0 0 Z" fill="#5b6b5c" />
+          <path d="M0 0 C3 -5 9 -6 11 -2 L9 0 L11 2 C9 6 3 5 0 0 Z" fill="#2c3a31" />
+          <circle cx="-2" cy="-2" r="3" fill="#c4643b" />
+          <circle cx="2.5" cy="-1" r="3" fill="#a9512c" />
+          <circle cx="0" cy="3" r="3" fill="#c4643b" />
+        </g>
+      )}
+    </svg>
   );
 }
 
