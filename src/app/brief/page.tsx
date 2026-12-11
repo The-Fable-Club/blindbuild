@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { CheckCircle2, FolderGit2, Link2, Loader2, Send, Zap } from "lucide-react";
+import { Check, CheckCircle2, FolderGit2, Link2, Loader2, Send, Zap } from "lucide-react";
 import { Snow } from "@/components/snow";
 import { Scenery } from "@/components/scenery";
 import { AdminBanner, Header } from "@/components/header";
@@ -303,16 +303,27 @@ function Submission({ data, onSaved }: { data: TeamView; onSaved: () => Promise<
 /* ------------------------------------------------------------- timeline */
 
 function Timeline() {
-  const now = useNow(30_000);
-  const idx = TIMELINE.reduce((acc, t, i) => (eventTime(t.at).getTime() <= now ? i : acc), -1);
+  // A progress bar down the day: each step's segment fills as time passes.
+  // Uses the visitor's clock, like the build clock, so it moves on any day.
+  const now = useNow(20_000);
+  const at = TIMELINE.map((t) => sameTimeToday(eventTime(t.at).getTime(), now));
+  const fill = (i: number) => (i === at.length - 1 ? (now >= at[i] ? 1 : 0) : Math.max(0, Math.min(1, (now - at[i]) / (at[i + 1] - at[i]))));
+  const idx = at.reduce((acc, t, i) => (t <= now ? i : acc), -1);
+  const done = at.filter((t) => t <= now).length;
   return (
     <div>
       <div className="text-[10px] font-bold tracking-label text-clay">THE DAY</div>
-      <h2 className="mt-1 font-display text-2xl font-bold">Timeline</h2>
-      <ol className="relative mt-5 space-y-2 border-l border-line pl-6">
+      <div className="flex items-end justify-between gap-3">
+        <h2 className="mt-1 font-display text-2xl font-bold">Timeline</h2>
+        <span className="text-xs font-semibold text-muted tabular-nums">
+          {done} / {TIMELINE.length}
+        </span>
+      </div>
+      <ol className="relative mt-5">
         {TIMELINE.map((t, i) => {
           const current = i === idx;
           const past = i < idx;
+          const last = i === TIMELINE.length - 1;
           return (
             <motion.li
               key={t.title}
@@ -320,17 +331,33 @@ function Timeline() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: i * 0.04, ease }}
-              className={`relative rounded-xl px-4 py-2.5 transition-colors duration-700 ${current ? "bg-forest text-cream" : past ? "opacity-50" : ""}`}
+              className="relative pb-2 pl-10"
             >
-              <span className={`absolute top-4 -left-[31px] size-2.5 rounded-full ring-4 ring-cream ${current ? "bg-clay" : t.key ? "bg-clay/70" : "bg-line"}`} />
-              {current && <span className="absolute top-3.5 -left-[34px] size-4 animate-ping rounded-full bg-clay/40" />}
-              <div className="flex items-baseline gap-3">
-                <span className={`w-24 shrink-0 font-display text-xs font-bold tabular-nums ${current ? "text-peach" : "text-muted"}`}>
-                  {fmt(t.at)}{t.end ? `–${fmt(t.end)}` : ""}
+              {/* this step's slice of the bar, down to the next dot */}
+              {!last && (
+                <span className="absolute top-5 bottom-0 left-[11px] w-1.5 -translate-x-1/2 overflow-hidden rounded-full bg-line">
+                  <span className="block w-full origin-top rounded-full bg-clay transition-[height] duration-1000 ease-out" style={{ height: `${fill(i) * 100}%` }} />
                 </span>
-                <div>
-                  <div className="font-semibold">{t.title}</div>
-                  <div className={`text-xs ${current ? "text-cream/70" : "text-muted"}`}>{t.desc}</div>
+              )}
+              <span
+                className={`absolute top-3 left-[11px] z-10 grid size-5 -translate-x-1/2 place-items-center rounded-full border-2 transition-colors duration-700 ${
+                  past ? "border-clay bg-clay text-white" : current ? "border-clay bg-paper" : "border-line bg-paper"
+                }`}
+              >
+                {past && <Check className="size-3" strokeWidth={3.5} />}
+                {current && <span className="size-2 rounded-full bg-clay" />}
+              </span>
+              {current && <span className="absolute top-2 left-[11px] size-7 -translate-x-1/2 animate-ping rounded-full bg-clay/30" />}
+              <div className={`rounded-xl px-4 py-2.5 transition-colors duration-700 ${current ? "bg-forest text-cream" : past ? "opacity-55" : ""}`}>
+                <div className="flex items-baseline gap-3">
+                  <span className={`w-24 shrink-0 font-display text-xs font-bold tabular-nums ${current ? "text-peach" : "text-muted"}`}>
+                    {fmt(t.at)}
+                    {t.end ? `–${fmt(t.end)}` : ""}
+                  </span>
+                  <div>
+                    <div className="font-semibold">{t.title}</div>
+                    <div className={`text-xs ${current ? "text-cream/70" : "text-muted"}`}>{t.desc}</div>
+                  </div>
                 </div>
               </div>
             </motion.li>
