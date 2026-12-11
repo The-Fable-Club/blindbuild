@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, CalendarDays, FileText, MapPin } from "lucide-react";
+import { ArrowRight, FileText } from "lucide-react";
 import { Snow } from "@/components/snow";
 import { Header } from "@/components/header";
 import { SlotMachine } from "@/components/slot-machine";
@@ -11,7 +11,6 @@ import { BRIEF_REELS } from "@/components/reels";
 import { ScrollStory } from "@/components/scroll-story";
 import { Moon, Stars, Village } from "@/components/night";
 import { SmoothScroll } from "@/components/smooth-scroll";
-import { EVENT } from "@/lib/event";
 
 const ease = [0.65, 0, 0.35, 1] as const;
 const rise = (d = 0) => ({ initial: { opacity: 0, y: 28 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, delay: d, ease } });
@@ -75,23 +74,9 @@ export default function Home() {
             </motion.div>
           </div>
 
-          <motion.div {...rise(0.75)} className="mt-14 grid gap-3 rounded-[1.5rem] border border-cream/15 bg-cream/5 p-2 backdrop-blur-sm sm:grid-cols-2">
-            {[
-              { icon: CalendarDays, k: "DATE", v: EVENT.date },
-              { icon: MapPin, k: "VENUE", v: `${EVENT.venue}, VIT Chennai` },
-            ].map(({ icon: Icon, k, v }) => (
-              <div key={k} className="flex items-center gap-4 rounded-2xl px-5 py-4">
-                <Icon className="size-7 stroke-[1.5] text-peach" />
-                <div>
-                  <div className="text-[10px] font-semibold tracking-label text-peach">{k}</div>
-                  <div className="font-display font-semibold">{v}</div>
-                </div>
-              </div>
-            ))}
-          </motion.div>
         </section>
 
-        <Village className="relative z-[1] mt-6 h-28 md:h-40" snow="#f6efe7" />
+        <Village className="relative z-[1] mt-16 h-28 md:h-40" snow="#f6efe7" />
       </div>
 
       <ScrollStory />
