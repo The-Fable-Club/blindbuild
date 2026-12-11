@@ -158,7 +158,7 @@ function Spin() {
     <main className="relative min-h-dvh overflow-hidden bg-forest text-cream">
       <Snow dark density={0.8} />
       <Stars count={60} />
-      <Moon ref={moon} className={`absolute top-24 right-[6%] size-16 md:top-28 md:right-[9%] md:size-24 ${focus ? "z-50" : "z-0"}`} />
+      <Moon ref={moon} className={`absolute top-36 right-[5%] size-14 md:top-28 md:right-[9%] md:size-24 ${focus ? "z-50" : "z-0"}`} />
       <Burst fire={burst} />
       <SleighLayer ref={sleigh} />
       <AnimatePresence>
