@@ -46,25 +46,45 @@ export function chime(notes: number[], atMs: number[]) {
   });
 }
 
-/** Sleigh bells that swell and fade over `durMs`, then a chime per landing. */
-export function sleighBells(durMs: number, landsMs: number[]) {
+/**
+ * Sleigh bells for `durMs`. `loud(ms)` (0..1) shapes the volume over time, so
+ * the bells can fade as the sleigh flies off and swell as it comes back.
+ * Each shake is a cluster of small metallic hits plus a burst of noise.
+ */
+export function sleighBells(durMs: number, loud: (ms: number) => number) {
   const c = audio();
   if (!c) return;
   const out = c.createGain();
-  out.gain.value = 0.3;
+  out.gain.value = 0.9;
   out.connect(c.destination);
   const hp = c.createBiquadFilter();
   hp.type = "highpass";
-  hp.frequency.value = 1800;
+  hp.frequency.value = 900;
   hp.connect(out);
-  const t0 = c.currentTime + 0.05;
-  const dur = durMs / 1000;
-  for (let s = 0.1, n = 0; s < dur; s += 0.075, n++) {
-    const env = Math.sin(Math.PI * Math.min(1, s / dur));
-    const amp = 0.18 * env * (n % 4 === 0 ? 1.6 : 1);
-    const base = 2600 + Math.random() * 1600;
-    [1, 1.47, 2.09].forEach((r, k) => tone(c, hp, base * r, t0 + s + Math.random() * 0.02, Math.max(0.0002, amp / (k + 1)), 0.16));
+
+  // One short burst of white noise, reused for every shake.
+  const noise = c.createBuffer(1, Math.floor(c.sampleRate * 0.06), c.sampleRate);
+  const ch = noise.getChannelData(0);
+  for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / ch.length);
+
+  const t0 = c.currentTime + 0.03;
+  for (let ms = 0, n = 0; ms < durMs; ms += 120, n++) {
+    const v = Math.max(0, Math.min(1, loud(ms)));
+    if (v < 0.03) continue;
+    const t = t0 + ms / 1000 + (n % 2 ? 0.03 : 0);
+    const accent = n % 4 === 0 ? 1.4 : 1;
+    // three bells in the cluster, slightly out of step
+    for (let k = 0; k < 3; k++) {
+      const base = 2200 + Math.random() * 1400;
+      const tk = t + k * 0.014;
+      [1, 2.32, 4.1].forEach((r, j) => tone(c, hp, base * r, tk, Math.max(0.0002, (0.35 * v * accent) / (j + 1.5)), 0.22 - j * 0.05));
+    }
+    const src = c.createBufferSource();
+    const g = c.createGain();
+    src.buffer = noise;
+    g.gain.value = 0.18 * v * accent;
+    src.connect(g);
+    g.connect(hp);
+    src.start(t);
   }
-  const sorted = [...landsMs].sort((a, b) => a - b);
-  chime([1318.5, 1568, 2093].slice(0, sorted.length), sorted);
 }
