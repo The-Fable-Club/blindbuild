@@ -8,7 +8,7 @@ import { Snow } from "@/components/snow";
 import { Moon, Stars, Village } from "@/components/night";
 import { SleighLayer, type SleighHandle } from "@/components/sleigh";
 import { SoundToggle } from "@/components/sound-toggle";
-import { sleighBells } from "@/lib/sfx";
+import { chime, sleighBells } from "@/lib/sfx";
 import { AdminBanner, Header } from "@/components/header";
 import { SlotMachine } from "@/components/slot-machine";
 import { BRIEF_REELS } from "@/components/reels";
@@ -83,8 +83,12 @@ function Spin() {
     const reels = [...(machine.current?.querySelectorAll("[data-reel]") ?? [])].map((el) => el.getBoundingClientRect());
     if (!moon.current || !sleigh.current || reels.length !== 3) return null;
     setFocus(true);
-    const lands = sleigh.current.fly(moon.current.getBoundingClientRect(), reels);
-    sleighBells(Math.max(...lands) - 150, lands);
+    const box = new DOMRect(reels[0].left, Math.min(...reels.map((r) => r.top)), reels[2].right - reels[0].left, reels[0].height);
+    const { lands, total } = sleigh.current.fly(moon.current.getBoundingClientRect(), box);
+    // Loud while the sleigh is close, fading as it shrinks towards the moon,
+    // swelling again as it comes back over the machine.
+    sleighBells(total, (ms) => (ms < 1700 ? 1 - 0.85 * (ms / 1700) : ms < lands - 900 ? 0.15 + 0.85 * ((ms - 1700) / Math.max(1, lands - 2600)) : Math.max(0, 1 - (ms - (lands - 900)) / 1600)));
+    chime([1568, 2093], [lands, lands + 180]);
     return lands;
   };
 
@@ -97,8 +101,8 @@ function Spin() {
     try {
       const r = await api<{ brief: Brief; tries: number; locked: boolean }>("/api/team/spin", {});
       const late = performance.now() - started;
-      // Each reel lands when its present hits.
-      setLandAt(lands ? lands.map((ms) => Math.max(0.8, (ms - late) / 1000)) : undefined);
+      // The reels only settle once the present has dropped in.
+      setLandAt(lands ? [0, 0.15, 0.3].map((d) => Math.max(0.8, (lands - late) / 1000 + 0.45 + d)) : undefined);
       setValues(toValues(r.brief));
       setSpinId((s) => s + 1);
     } catch (e) {
