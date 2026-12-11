@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 
 export type SnowmanMood = "idle" | "peek" | "no" | "yes";
 
@@ -8,7 +8,7 @@ const C = { snow: "#fbf8f4", edge: "#d9cbbb", ink: "#1e2621", clay: "#c4643b", c
 
 /**
  * Login doorman.
- * - peek: squeezes its eyes shut, mittens up by its face, while a password is typed
+ * - peek: squeezes its eyes shut while a password is typed
  * - no:   shakes its head and body, the hat flies up and lands
  * - yes:  jumps and waves
  * Change `bump` to replay a reaction.
@@ -66,18 +66,6 @@ export function Snowman({ mood, bump = 0, className = "" }: { mood: SnowmanMood;
             <circle cx="78" cy="53" r="3" fill={C.ink} />
           </motion.g>
         )}
-        {/* mittens (drawn under the nose) */}
-        <AnimatePresence>
-          {mood === "peek" && (
-            <motion.g key="mitts" initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 60, opacity: 0 }} transition={{ type: "spring", stiffness: 260, damping: 18 }}>
-              {/* mittens up by the cheeks, just under the shut eyes */}
-              <rect x="40" y="56" width="18" height="17" rx="8" fill={C.clay} />
-              <rect x="82" y="56" width="18" height="17" rx="8" fill={C.clay} />
-              <rect x="38" y="69" width="22" height="6" rx="3" fill={C.snow} />
-              <rect x="80" y="69" width="22" height="6" rx="3" fill={C.snow} />
-            </motion.g>
-          )}
-        </AnimatePresence>
         <path d="M70 60 L92 64 L70 66 Z" fill={C.clay} />
         <path d={mood === "no" ? "M61 75 q9 -6 18 0" : mood === "yes" ? "M59 69 q11 11 22 0" : "M61 71 q9 7 18 0"} stroke={C.ink} strokeWidth="2.5" strokeLinecap="round" fill="none" />
         <rect x="44" y="80" width="52" height="11" rx="5.5" fill={C.clay} />
