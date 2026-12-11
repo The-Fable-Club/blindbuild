@@ -8,7 +8,7 @@
  *  02 Your brief     three cards fly in from depth and flip over to explain themselves
  *  03 Six hours      vertical scroll drives a sideways timeline; cards tilt as they pass
  *  04 The curveball  an envelope turns, opens and lets its card rise out
- *  05 Judging        bars fill as you scroll
+ *  05 Ground rules   the rules tick in one by one; what to submit and what to bring
  *  End               words light up, then the lever (= login) button
  */
 
@@ -17,11 +17,11 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { ArrowRight, Compass, Database, UserRound } from "lucide-react";
+import { ArrowRight, Compass, Database, FolderGit2, Laptop, Link2, NotebookPen, UserRound } from "lucide-react";
 import { SnowCap } from "./brand";
 import { Tree } from "./scenery";
 import { DECOYS } from "@/lib/decoys";
-import { JUDGING, TIMELINE } from "@/lib/event";
+import { RULES, TIMELINE } from "@/lib/event";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -117,9 +117,15 @@ export function ScrollStory() {
         env.fromTo(chip, { opacity: 0, z: -400, y: 40 }, { opacity: 1, z: 0, y: 0, duration: 0.6, ease: "power2.out" }, 0.4 + i * 0.12);
       });
 
-      /* 05 judging bars */
-      gsap.utils.toArray<HTMLElement>(".j-bar").forEach((bar) => {
-        gsap.fromTo(bar, { scaleX: 0 }, { scaleX: 1, ease: "power2.out", scrollTrigger: { trigger: bar, start: "top 85%", end: "top 55%", scrub: 1 } });
+      /* 02 example line, after the cards have flipped */
+      gsap.fromTo("#brief-example", { opacity: 0, y: 20 }, { opacity: 1, y: 0, ease: "power2.out", scrollTrigger: { trigger: "#s-brief", start: "top+=1500 top", end: "top+=1900 top", scrub: 1 } });
+
+      /* 05 ground rules: each rule flakes in */
+      gsap.utils.toArray<HTMLElement>(".r-item").forEach((el) => {
+        gsap.fromTo(el, { opacity: 0, x: -30, rotateY: -25 }, { opacity: 1, x: 0, rotateY: 0, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 90%", end: "top 65%", scrub: 1 } });
+      });
+      gsap.utils.toArray<HTMLElement>(".s-card").forEach((el) => {
+        gsap.fromTo(el, { opacity: 0, y: 50, rotateX: 25 }, { opacity: 1, y: 0, rotateX: 0, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 92%", end: "top 70%", scrub: 1 } });
       });
 
       /* end: words */
@@ -218,6 +224,9 @@ export function ScrollStory() {
             </div>
           ))}
         </div>
+        <p id="brief-example" className="mt-16 max-w-xl text-center text-base text-ink/75 md:mt-20 md:text-lg">
+          Put together: <b className="text-ink">a tool that helps first-year hostellers spot patterns in IPL ball-by-ball data</b>. Every team gets a different mix, so no two products look alike.
+        </p>
       </section>
 
       {/* 03 the day */}
@@ -293,26 +302,53 @@ export function ScrollStory() {
         </div>
       </section>
 
-      {/* 05 judging */}
+      {/* 05 ground rules */}
       <section className="relative bg-paper px-5 py-28">
-        <div className="mx-auto max-w-4xl">
-          <Kicker n="05" t="Judging" />
-          <h2 className="mt-3 font-display text-4xl font-extrabold md:text-5xl">Judged on fit, not on code size.</h2>
-          <div className="mt-10 divide-y divide-line">
-            {JUDGING.map((j) => (
-              <div key={j.name} className="grid grid-cols-[8.5rem_1fr_2.5rem] items-center gap-4 py-4 md:grid-cols-[12rem_1fr_3rem]">
-                <div className="font-display font-bold">{j.name}</div>
-                <div>
-                  <div className="h-2.5 overflow-hidden rounded-full bg-blush">
-                    <div className="j-bar h-full origin-left rounded-full bg-clay" style={{ width: `${(j.pts / 25) * 100}%` }} />
-                  </div>
-                  <div className="mt-1.5 text-xs text-muted">{j.q}</div>
-                </div>
-                <div className="text-right font-display text-2xl font-bold">{j.pts}</div>
-              </div>
-            ))}
+        <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-[1.15fr_1fr]">
+          <div style={{ perspective: 900 }}>
+            <Kicker n="05" t="Ground rules" />
+            <h2 className="mt-3 font-display text-4xl font-extrabold md:text-5xl">Fair, fast and from scratch.</h2>
+            <ol className="mt-10 space-y-3">
+              {RULES.map((r, i) => (
+                <li key={r} className="r-item flex gap-4 rounded-2xl border border-line bg-cream/60 p-4 will-change-transform">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-forest font-display text-sm font-bold text-cream">{i + 1}</span>
+                  <span className="pt-1 text-ink/85">{r}</span>
+                </li>
+              ))}
+            </ol>
           </div>
-          <p className="mt-6 text-sm text-muted">Submit your GitHub repo, a live link or screen recording, and a short note on this site by 3:15 PM.</p>
+          <div className="space-y-5 lg:pt-24" style={{ perspective: 900 }}>
+            <div className="s-card rounded-[1.75rem] bg-forest p-7 text-cream will-change-transform">
+              <div className="text-xs font-bold tracking-label text-peach">WHAT YOU SUBMIT · BY 3:15 PM</div>
+              <ul className="mt-5 space-y-4">
+                {[
+                  { I: FolderGit2, t: "GitHub repository", d: "Public, with commits from today." },
+                  { I: Link2, t: "Live link or screen recording", d: "A deployed link, or a 1–2 minute video." },
+                  { I: NotebookPen, t: "A short note", d: "What it does and how AI is used, in 100 words or fewer." },
+                ].map(({ I, t, d }) => (
+                  <li key={t} className="flex gap-3">
+                    <I className="mt-0.5 size-5 shrink-0 text-peach" />
+                    <div>
+                      <div className="font-semibold">{t}</div>
+                      <div className="text-sm text-cream/70">{d}</div>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-sm text-cream/70">All of it goes in the form on your brief page. You can edit it until the deadline.</p>
+            </div>
+            <div className="s-card rounded-[1.75rem] border border-line bg-cream p-7 will-change-transform">
+              <div className="flex items-center gap-2 text-xs font-bold tracking-label text-clay">
+                <Laptop className="size-4" /> BRING
+              </div>
+              <ul className="mt-4 space-y-2 text-ink/80">
+                <li>A charged laptop and its charger</li>
+                <li>A GitHub account you can push from</li>
+                <li>Whatever AI tools you like to build with</li>
+                <li>Your check-in card with the Team ID and password</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 
