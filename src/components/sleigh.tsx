@@ -98,9 +98,18 @@ export function SleighLayer({ ref }: { ref?: Ref<SleighHandle> }) {
       // Out: from low on the left, arcing up into the moon's centre.
       const o = out.current!;
       o.style.offsetPath = pathOf(curve([-160, H * 0.62], [W * 0.45, H * 0.15], [mx, my]));
-      anims.push(o.animate([{ offsetDistance: "0%", opacity: 1 }, { offsetDistance: "100%", opacity: 1 }], opts(OUT, 0, "cubic-bezier(.3,0,.6,1)")));
-      anims.push(outScale.current!.animate([{ transform: "scale(1.7)" }, { transform: "scale(0.18)" }], opts(OUT, 0, "cubic-bezier(.3,0,.6,1)")));
-      anims.push(o.animate([{ visibility: "visible" }, { visibility: "hidden" }], { duration: 1, delay: OUT, fill: "forwards" }));
+      // Fades out as it reaches the moon, so nothing is left sitting on it afterwards.
+      anims.push(
+        o.animate(
+          [
+            { offsetDistance: "0%", opacity: 1 },
+            { offsetDistance: "88%", opacity: 1, offset: 0.88 },
+            { offsetDistance: "100%", opacity: 0 },
+          ],
+          opts(OUT, 0, "cubic-bezier(.3,0,.6,1)"),
+        ),
+      );
+      anims.push(outScale.current!.animate([{ transform: "scale(1.7)" }, { transform: "scale(0.42)" }], opts(OUT, 0, "cubic-bezier(.3,0,.6,1)")));
 
       // Back: from off the right edge, over the machine, off the left edge.
       const startX = W + 160, endX = -260;
