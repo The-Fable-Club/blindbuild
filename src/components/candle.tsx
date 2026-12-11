@@ -12,7 +12,7 @@ export function Candle({ left, urgent, className = "" }: { left: number; urgent?
   const wax = 14 + 62 * Math.max(0, Math.min(1, left)); // px of candle above the plate
   const top = 100 - wax;
   return (
-    <svg viewBox="0 0 44 112" className={className} aria-hidden>
+    <svg viewBox="0 -22 44 134" className={className} aria-hidden overflow="visible">
       <ellipse cx="22" cy="104" rx="19" ry="5" fill="#1e2621" opacity=".35" />
       <ellipse cx="22" cy="101" rx="17" ry="4.5" fill="#e2b46b" />
       <rect x="12" y={top} width="20" height={wax + 1} rx="3" fill="#fbf8f4" />

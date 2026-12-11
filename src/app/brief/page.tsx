@@ -75,7 +75,7 @@ function BriefView() {
             <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tight md:text-6xl">{team.name}</h1>
             {team.members.length > 0 && <p className="mt-2 text-muted">{team.members.join(" · ")}</p>}
           </motion.div>
-          <Countdown deadline={data.deadline} serverNow={data.now} />
+          <Countdown deadline={data.deadline} />
         </div>
 
         <div className="mt-8">
@@ -105,27 +105,34 @@ function BriefView() {
 
 /* ------------------------------------------------------------ countdown */
 
-function Countdown({ deadline, serverNow }: { deadline: string; serverNow: string }) {
-  // Runs entirely in the browser. The skew corrects a laptop clock that is off.
-  const [skew] = useState(() => new Date(serverNow).getTime() - Date.now());
-  const now = useNow(250) + skew;
-  const end = new Date(deadline).getTime();
-  const started = now >= BUILD_START;
-  const left = Math.max(0, end - Math.max(now, BUILD_START));
+const DAY = 864e5;
+const IST = 5.5 * 3.6e6;
+/** The same IST time of day as `t`, on today's IST date. */
+const sameTimeToday = (t: number, now: number) => Math.floor((now + IST) / DAY) * DAY - IST + ((t + IST) % DAY);
+
+function Countdown({ deadline }: { deadline: string }) {
+  // Runs entirely in the browser, on the visitor's own clock. It counts from
+  // 9:15 to the deadline's time today, so it is right on event day and still
+  // runs when someone opens the page on any other day.
+  const now = useNow(250);
+  const start = sameTimeToday(BUILD_START, now);
+  const end = sameTimeToday(new Date(deadline).getTime(), now);
+  const started = now >= start;
+  const left = Math.max(0, end - Math.max(now, start));
   const done = left <= 0;
-  const progress = started ? Math.min(1, (now - BUILD_START) / Math.max(1, end - BUILD_START)) : 0;
+  const progress = started ? Math.min(1, (now - start) / Math.max(1, end - start)) : 0;
   const h = Math.floor(left / 3.6e6);
   const m = Math.floor((left % 3.6e6) / 6e4);
   const sec = Math.floor((left % 6e4) / 1000);
   const pad = (n: number) => String(n).padStart(2, "0");
   const tone = done ? "bg-ink text-cream" : started && left < 30 * 6e4 ? "bg-clay text-white" : "bg-forest text-cream";
-  const share = started ? left / Math.max(1, end - BUILD_START) : 1;
+  const share = started ? left / Math.max(1, end - start) : 1;
   return (
     <motion.div layout className={`flex min-w-[15rem] items-end gap-4 overflow-hidden rounded-[1.25rem] py-3 pr-4 pl-6 transition-colors duration-700 ${tone}`}>
       <div className="flex-1 pt-1">
       <div className="flex items-center gap-2 text-[10px] font-bold tracking-label opacity-85">
         {!started && <span className="size-1.5 animate-pulse-soft rounded-full bg-peach" />}
-        {done ? "TIME'S UP · SUBMISSIONS CLOSED" : started ? "BUILD CLOCK · TIME LEFT" : "BUILD CLOCK · STARTS AT 9:15"}
+        {done ? "TIME'S UP" : started ? "BUILD CLOCK · TIME LEFT" : "BUILD CLOCK · STARTS AT 9:15"}
       </div>
       <div className="mt-1 font-display text-4xl font-bold tabular-nums">
         {pad(h)}:{pad(m)}
@@ -135,7 +142,7 @@ function Countdown({ deadline, serverNow }: { deadline: string; serverNow: strin
         <div className="h-full rounded-full bg-peach transition-[width] duration-300 ease-linear" style={{ width: `${progress * 100}%` }} />
       </div>
       </div>
-      <Candle left={share} urgent={started && !done && left < 30 * 6e4} className="h-24 w-10 shrink-0" />
+      <Candle left={share} urgent={started && !done && left < 30 * 6e4} className="h-28 w-10 shrink-0" />
     </motion.div>
   );
 }
