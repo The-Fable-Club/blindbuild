@@ -3,20 +3,24 @@
 // to regenerate db/combos.json. (Or edit combos from the admin page on the day.)
 import fs from "node:fs";
 
+// [name, description, download file in public/datasets/ (built from the datasets workspace)]
 const D = {
-  rain: ["Chennai rainfall & weather", "Daily rainfall, temperature and humidity for Chennai over 10+ years."],
-  rail: ["Train delays", "Train-wise arrival and departure delays for long-distance and Chennai suburban trains."],
-  food: ["Food & nutrition facts", "Calories, macros and micronutrients for common Indian and global foods."],
-  ipl: ["IPL ball-by-ball", "Every ball bowled in the IPL: batter, bowler, runs, extras, wickets."],
-  movies: ["Movie ratings & reviews", "Films with genres, ratings, languages and written audience reviews."],
-  air: ["City air quality", "Hourly AQI and pollutant readings (PM2.5, PM10, NO2) for Indian cities."],
-  crop: ["Crop market prices", "Daily mandi prices for vegetables, fruits and grains across states."],
-  spend: ["Personal expenses", "A year of anonymised personal transactions with categories and amounts."],
-  roads: ["Road accident records", "Road accidents with time, place, weather, vehicle type and severity."],
-  power: ["Electricity use", "Smart-meter readings by hour and appliance, for homes and small shops."],
-  bus: ["City bus routes & timings", "Bus routes, stops (with step-free access flags) and scheduled timings for a metro bus network."],
-  books: ["Library catalogue & loans", "Books with genres and authors, plus who borrowed what and when."],
+  rain: ["Chennai rainfall & weather", "Real daily Chennai weather since 2010 (rain, temperature, humidity, wind, cloud, sunshine) plus hourly data from 2023.", "bb-rain-b56ab5.zip"],
+  rail: ["Train delays", "Station-by-station delays and cancellations for Chennai suburban and long-distance trains, Aug to Nov 2025, with rain days.", "bb-rail-08a203.zip"],
+  food: ["Food & nutrition facts", "Nutrition, glycemic index and cost for 121 everyday Indian foods (with Tamil names), plus sample meal and glucose logs.", "bb-food-bdd9a6.zip"],
+  ipl: ["IPL ball-by-ball", "Real: every ball bowled in the IPL 2008-2026 (batter, bowler, runs, extras, wickets), plus results and playing XIs.", "bb-ipl-9b1f59.zip"],
+  movies: ["Movie ratings & reviews", "227 Indian and world films with genres, languages and directors, plus ratings and short reviews from 1,800 viewers.", "bb-movies-b058f0.zip"],
+  air: ["City air quality", "Real hourly PM2.5, PM10, NO2, ozone and AQI, with weather, for 6 Indian cities, 2023 to 2025.", "bb-air-37ed75.zip"],
+  crop: ["Crop market prices", "Daily mandi prices and arrivals for 18 vegetables, fruits and grains across 12 markets in 5 states, 2023 to 2025.", "bb-crop-cfe4fb.zip"],
+  spend: ["Personal expenses", "13 months of bank-statement transactions (UPI, card, cash) for 5 different households, with categories and balances.", "bb-spend-167cfd.zip"],
+  roads: ["Road accident records", "23,500 Chennai road accidents with time, place, weather, vehicles, cause and severity, 2022 to 2025.", "bb-roads-8e18ae.zip"],
+  power: ["Electricity use", "A year of hourly smart-meter readings split by appliance, for 20 flats, their common areas and 4 small shops.", "bb-power-ae2f29.zip"],
+  bus: ["City bus routes & timings", "Chennai bus routes and stops (step-free flags, Tamil and Hindi names), full timetables and hourly boardings.", "bb-bus-f27be7.zip"],
+  books: ["Library catalogue & loans", "A community library's 220 books (Tamil, English, Hindi), 950 members, and two years of loans and events.", "bb-books-36eaa1.zip"],
 };
+// Links are site-relative by default (served from public/datasets/). Set DATASET_BASE_URL
+// to serve them from somewhere else, e.g. a storage bucket: DATASET_BASE_URL=https://.../datasets/
+const BASE = process.env.DATASET_BASE_URL ?? "/datasets/";
 
 const U = [
   ["70-year-old grandparent", "Lives alone, uses a basic smartphone, prefers calls to apps, worried about health and money."],
@@ -121,7 +125,7 @@ const combos = T.map(([d, u, m, c]) => {
   if (!D[d]) throw new Error(`unknown dataset ${d}`);
   if (CLASH[U[u - 1][0]]?.includes(C[c - 1][0])) throw new Error(`twist "${C[c - 1][0]}" clashes with user "${U[u - 1][0]}"`);
   return {
-    dataset: D[d][0], dataset_desc: D[d][1], dataset_url: null,
+    dataset: D[d][0], dataset_desc: D[d][1], dataset_url: BASE + D[d][2],
     target_user: U[u - 1][0], user_desc: U[u - 1][1],
     mission: M[m - 1][0], mission_desc: M[m - 1][1],
     curveball: C[c - 1][0], curveball_desc: C[c - 1][1],
@@ -130,5 +134,6 @@ const combos = T.map(([d, u, m, c]) => {
 const perDataset = {};
 for (const [d] of T) perDataset[d] = (perDataset[d] ?? 0) + 1;
 for (const d of Object.keys(D)) if ((perDataset[d] ?? 0) < 2) throw new Error(`dataset ${d} has fewer than 2 briefs`);
+if (BASE.startsWith("/")) for (const d of Object.keys(D)) if (!fs.existsSync(new URL(`../public/datasets/${D[d][2]}`, import.meta.url))) throw new Error(`missing public/datasets/${D[d][2]}`);
 fs.writeFileSync(new URL("../db/combos.json", import.meta.url), JSON.stringify(combos, null, 2) + "\n");
 console.log(`wrote ${combos.length} combos across ${Object.keys(D).length} datasets`);

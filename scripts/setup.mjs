@@ -3,6 +3,8 @@
 //
 //   node scripts/setup.mjs migrate                 apply db/migrations/*.sql
 //   node scripts/setup.mjs combos                  load db/combos.json (only if the table is empty)
+//   node scripts/setup.mjs combos --replace        swap every brief for db/combos.json (refused once a real team has spun;
+//                                                  the TEST team is reset)
 //   node scripts/setup.mjs admin <username>        create/replace an admin, prints the password
 //   node scripts/setup.mjs test-team               create the organisers' TEST team
 //   node scripts/setup.mjs teams <file.csv>        create teams from "id,name,member1;member2;member3"
@@ -51,11 +53,27 @@ async function migrate() {
   console.log("migrations up to date");
 }
 
-async function combos() {
-  const [{ n }] = await sql`select count(*)::int as n from blindbuild.combos`;
-  if (n > 0) return console.log(`combos already loaded (${n}); edit them from the admin page`);
+async function combos(mode) {
   const list = JSON.parse(fs.readFileSync(path.join(root, "db", "combos.json"), "utf8"));
-  for (const c of list) await sql`insert into blindbuild.combos ${sql(c)}`;
+  const insert = async (q) => {
+    for (const c of list) await q`insert into blindbuild.combos ${q(c)}`;
+  };
+  const [{ n }] = await sql`select count(*)::int as n from blindbuild.combos`;
+  if (mode === "--replace") {
+    await sql.begin(async (q) => {
+      const held = await q`select id from blindbuild.teams
+                           where not is_test and (combo_id is not null or discarded_combo_id is not null)`;
+      if (held.length) throw new Error(`refusing to replace: ${held.length} real team(s) already spun (${held.map((t) => t.id).join(", ")}). Reset them on /admin first.`);
+      await q`update blindbuild.teams set tries = 0, combo_id = null, discarded_combo_id = null, locked = false,
+                curveball_released = false, curveball_revealed = false, spun_at = null where is_test`;
+      await q`delete from blindbuild.combos`;
+      await insert(q);
+    });
+    return console.log(`replaced ${n} combos with ${list.length} from db/combos.json (TEST team reset)`);
+  }
+  if (mode) throw new Error(`unknown option ${mode} (did you mean --replace?)`);
+  if (n > 0) return console.log(`combos already loaded (${n}); use "combos --replace" to swap them, or edit them from the admin page`);
+  await insert(sql);
   console.log(`loaded ${list.length} combos`);
 }
 
@@ -100,7 +118,7 @@ body{font-family:system-ui,sans-serif;margin:0;padding:12mm;background:#fff}
 
 try {
   if (cmd === "migrate") await migrate();
-  else if (cmd === "combos") await combos();
+  else if (cmd === "combos") await combos(arg);
   else if (cmd === "admin") await admin(arg);
   else if (cmd === "test-team") {
     const [t] = await createTeams([{ id: "TEST", name: "Organisers' test team", members: ["Admins"], isTest: true }]);

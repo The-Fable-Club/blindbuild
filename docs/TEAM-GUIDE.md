@@ -50,7 +50,7 @@ The site runs the Blind Build draw on 16 December. Teams spin for their brief on
 
 **View as team** opens the team pages as a test team. Use it to show volunteers the flow, or to check things. It never uses up a real brief, and the banner at the top resets it.
 
-**Briefs tab.** All 30 prepared briefs, and which team holds each. Click one to edit its text or add the dataset download link.
+**Briefs tab.** All 30 prepared briefs, and which team holds each. Every brief already has its dataset download link. Click one to edit its text or link.
 
 ## Good to know
 
