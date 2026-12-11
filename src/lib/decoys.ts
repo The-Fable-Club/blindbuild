@@ -10,12 +10,12 @@ export const DECOYS = {
     "Coach", "Fisherman", "Journalist", "Cafe owner", "New parent", "Student", "Cab driver", "Volunteer",
   ],
   mission: [
-    "Predict something", "Find patterns", "Decide faster", "Warn early", "Ask in plain words", "Compare & pick", "Make it a game",
-    "Teach something", "Save money", "Tell the story",
+    "Web app", "Mobile web app", "Chatbot", "Voice assistant", "WhatsApp bot", "Browser extension", "Dashboard", "Alerts service",
+    "Game or quiz", "Kiosk app",
   ],
   curveball: [
     "No screens", "Offline only", "For a 10-year-old", "One minute", "Regional language", "Zero tech", "One hand", "No notifications",
-    "Colour blind", "Low literacy", "2G only", "Multilingual",
+    "Colour blind", "Low literacy", "Slow internet only", "Multilingual",
   ],
 } as const;
 

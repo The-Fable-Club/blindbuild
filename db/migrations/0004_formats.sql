@@ -1,0 +1,43 @@
+-- Participant guide: Format is the kind of product (web app, chatbot, voice
+-- assistant...). Copies each brief's format from db/combos.json (stored in the
+-- mission columns), matched by dataset + user. Runs once; later edits on /admin stay.
+update blindbuild.combos set mission = 'Voice assistant', mission_desc = 'Your user talks to it and it talks back.' where dataset = 'Chennai rainfall & weather' and target_user = 'Coastal fisherman';
+update blindbuild.combos set mission = 'Mobile-first web app', mission_desc = 'Built for a phone screen first; installable is a bonus.' where dataset = 'Chennai rainfall & weather' and target_user = 'Freelance photographer';
+update blindbuild.combos set mission = 'Alerts service', mission_desc = 'Reaches out to your user at the right moment (SMS, email or push).' where dataset = 'Chennai rainfall & weather' and target_user = 'College club organiser';
+update blindbuild.combos set mission = 'WhatsApp or Telegram bot', mission_desc = 'Lives inside a messaging app your user already has.' where dataset = 'Indian railway delays' and target_user = 'Daily suburban train commuter';
+update blindbuild.combos set mission = 'Chatbot', mission_desc = 'Your user types questions and gets answers in a chat.' where dataset = 'Indian railway delays' and target_user = 'First-time traveller';
+update blindbuild.combos set mission = 'WhatsApp or Telegram bot', mission_desc = 'Lives inside a messaging app your user already has.' where dataset = 'Indian railway delays' and target_user = 'Migrant construction worker';
+update blindbuild.combos set mission = 'Chatbot', mission_desc = 'Your user types questions and gets answers in a chat.' where dataset = 'Food & nutrition facts' and target_user = 'Person with diabetes';
+update blindbuild.combos set mission = 'Game or quiz', mission_desc = 'A playable experience your user wants to come back to.' where dataset = 'Food & nutrition facts' and target_user = 'Gym beginner';
+update blindbuild.combos set mission = 'WhatsApp or Telegram bot', mission_desc = 'Lives inside a messaging app your user already has.' where dataset = 'Food & nutrition facts' and target_user = 'Home tiffin-service cook';
+update blindbuild.combos set mission = 'Browser extension', mission_desc = 'Adds help right inside the websites your user already visits.' where dataset = 'IPL ball-by-ball' and target_user = 'Fantasy cricket player';
+update blindbuild.combos set mission = 'Voice assistant', mission_desc = 'Your user talks to it and it talks back.' where dataset = 'IPL ball-by-ball' and target_user = 'Sports commentator';
+update blindbuild.combos set mission = 'Dashboard', mission_desc = 'One screen that shows your user what matters at a glance.' where dataset = 'IPL ball-by-ball' and target_user = 'College sports coach';
+update blindbuild.combos set mission = 'Web app', mission_desc = 'A website your user opens in a browser.' where dataset = 'Movie ratings & reviews' and target_user = 'First-year hosteller';
+update blindbuild.combos set mission = 'WhatsApp or Telegram bot', mission_desc = 'Lives inside a messaging app your user already has.' where dataset = 'Movie ratings & reviews' and target_user = 'Retired army officer';
+update blindbuild.combos set mission = 'Chatbot', mission_desc = 'Your user types questions and gets answers in a chat.' where dataset = 'Movie ratings & reviews' and target_user = 'Visually impaired student';
+update blindbuild.combos set mission = 'Mobile-first web app', mission_desc = 'Built for a phone screen first; installable is a bonus.' where dataset = 'City air quality' and target_user = 'Asthma patient';
+update blindbuild.combos set mission = 'Voice assistant', mission_desc = 'Your user talks to it and it talks back.' where dataset = 'City air quality' and target_user = '70-year-old grandparent';
+update blindbuild.combos set mission = 'Alerts service', mission_desc = 'Reaches out to your user at the right moment (SMS, email or push).' where dataset = 'City air quality' and target_user = 'School bus driver';
+update blindbuild.combos set mission = 'Voice assistant', mission_desc = 'Your user talks to it and it talks back.' where dataset = 'Crop market prices' and target_user = 'Small-scale farmer';
+update blindbuild.combos set mission = 'WhatsApp or Telegram bot', mission_desc = 'Lives inside a messaging app your user already has.' where dataset = 'Crop market prices' and target_user = 'Street food vendor';
+update blindbuild.combos set mission = 'Dashboard', mission_desc = 'One screen that shows your user what matters at a glance.' where dataset = 'Crop market prices' and target_user = 'Hostel mess manager';
+update blindbuild.combos set mission = 'Game or quiz', mission_desc = 'A playable experience your user wants to come back to.' where dataset = 'Personal expenses' and target_user = 'First-salary earner';
+update blindbuild.combos set mission = 'Mobile-first web app', mission_desc = 'Built for a phone screen first; installable is a bonus.' where dataset = 'Personal expenses' and target_user = 'Single working mother';
+update blindbuild.combos set mission = 'Mobile-first web app', mission_desc = 'Built for a phone screen first; installable is a bonus.' where dataset = 'Personal expenses' and target_user = 'Kirana shop owner';
+update blindbuild.combos set mission = 'Web app', mission_desc = 'A website your user opens in a browser.' where dataset = 'Road accident records' and target_user = 'Local journalist';
+update blindbuild.combos set mission = 'Dashboard', mission_desc = 'One screen that shows your user what matters at a glance.' where dataset = 'Road accident records' and target_user = 'Ward councillor';
+update blindbuild.combos set mission = 'Voice assistant', mission_desc = 'Your user talks to it and it talks back.' where dataset = 'Road accident records' and target_user = 'Delivery rider';
+update blindbuild.combos set mission = 'Dashboard', mission_desc = 'One screen that shows your user what matters at a glance.' where dataset = 'Household electricity use' and target_user = 'Apartment association secretary';
+update blindbuild.combos set mission = 'Web app', mission_desc = 'A website your user opens in a browser.' where dataset = 'Household electricity use' and target_user = 'Small cafe owner';
+update blindbuild.combos set mission = 'Alerts service', mission_desc = 'Reaches out to your user at the right moment (SMS, email or push).' where dataset = 'Household electricity use' and target_user = 'Night-shift nurse';
+update blindbuild.combos set mission = 'Mobile-first web app', mission_desc = 'Built for a phone screen first; installable is a bonus.' where dataset = 'City bus routes & timings' and target_user = 'Wheelchair user';
+update blindbuild.combos set mission = 'Kiosk app', mission_desc = 'A touch screen in a public place: big buttons, walk-up use.' where dataset = 'City bus routes & timings' and target_user = 'Tourist who doesn''t speak Tamil';
+update blindbuild.combos set mission = 'Alerts service', mission_desc = 'Reaches out to your user at the right moment (SMS, email or push).' where dataset = 'City bus routes & timings' and target_user = 'Auto-rickshaw driver';
+update blindbuild.combos set mission = 'Kiosk app', mission_desc = 'A touch screen in a public place: big buttons, walk-up use.' where dataset = 'Library catalogue & loans' and target_user = 'Library volunteer';
+update blindbuild.combos set mission = 'Game or quiz', mission_desc = 'A playable experience your user wants to come back to.' where dataset = 'Library catalogue & loans' and target_user = 'School teacher';
+update blindbuild.combos set mission = 'Browser extension', mission_desc = 'Adds help right inside the websites your user already visits.' where dataset = 'Library catalogue & loans' and target_user = 'Class 10 student';
+update blindbuild.combos set mission = 'Voice assistant', mission_desc = 'Your user talks to it and it talks back.' where dataset = 'Fuel prices' and target_user = 'Cab driver';
+update blindbuild.combos set mission = 'Browser extension', mission_desc = 'Adds help right inside the websites your user already visits.' where dataset = 'Fuel prices' and target_user = 'Wedding planner';
+update blindbuild.combos set mission = 'WhatsApp or Telegram bot', mission_desc = 'Lives inside a messaging app your user already has.' where dataset = 'Public health facilities' and target_user = 'New parent';
+update blindbuild.combos set mission = 'Kiosk app', mission_desc = 'A touch screen in a public place: big buttons, walk-up use.' where dataset = 'Public health facilities' and target_user = 'Pharmacy owner';
