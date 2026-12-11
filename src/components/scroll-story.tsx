@@ -296,7 +296,7 @@ export function ScrollStory() {
             <Kicker n="04" t="The curveball" />
             <h2 className="mt-3 font-display text-4xl font-extrabold md:text-5xl">At 1:30, everything shifts.</h2>
             <p className="mt-4 text-lg text-ink/70">
-              Right after lunch the organisers release the curveballs. A second lever appears on your brief page. One pull, no respin. It changes <i>how</i> you build, not <i>what</i>, and it&apos;s mandatory.
+              Right after lunch the organisers release the curveballs. The envelope on your brief page wakes up: break the seal and take the letter out. No swaps. It changes <i>how</i> you build, not <i>what</i>, and it&apos;s mandatory.
             </p>
           </div>
         </div>
