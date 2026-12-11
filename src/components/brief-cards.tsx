@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { Compass, Database, Download, UserRound } from "lucide-react";
+import { AppWindow, Database, Download, UserRound } from "lucide-react";
 import type { Brief } from "@/lib/game-types";
 import { SnowCap } from "./brand";
 
@@ -11,7 +11,7 @@ export function BriefCards({ brief, dim = false }: { brief: Brief; dim?: boolean
   const cards = [
     { k: "DATASET", icon: Database, title: brief.dataset.name, desc: brief.dataset.desc, url: brief.dataset.url, dark: true },
     { k: "TARGET USER", icon: UserRound, title: brief.user.name, desc: brief.user.desc },
-    { k: "FORMAT", icon: Compass, title: brief.mission.name, desc: brief.mission.desc },
+    { k: "FORMAT", icon: AppWindow, title: brief.mission.name, desc: brief.mission.desc },
   ];
   return (
     <div className={`grid gap-4 md:grid-cols-3 ${dim ? "opacity-60" : ""}`}>
