@@ -49,6 +49,14 @@ for src, name in (("only_road_accidents_data3.csv", "india_states_by_hour_2001_2
     t.to_csv(f"{out}/{name}", index=False)
     print(name, t.shape, list(t.columns))
 
+# 2b. deaths by mode of transport, 2001-2014 (if downloaded)
+import os
+if os.path.exists(f"{raw}/acc_mode.csv"):
+    a = pd.read_csv(f"{raw}/acc_mode.csv").rename(columns={"State/UT": "state", "Year": "year", "Mode": "mode", "Total": "deaths"})
+    a["state"] = a.state.map(fix)
+    a.to_csv(f"{out}/india_deaths_by_mode_2001_2014.csv", index=False)
+    print("by mode", a.shape)
+
 # 3. million-plus cities by junction type, 2019
 c = pd.read_csv(f"{raw}/accidents_2019.csv")
 c.columns = [fix(x) for x in c.columns]

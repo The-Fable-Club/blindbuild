@@ -29,6 +29,15 @@ keep = set(keep_ld) | set(first[first.kind == "Suburban EMU"].index)
 print("trains", len(first), "-> kept", len(keep), "(long distance starting/ending in Chennai + all EMUs)")
 d = d[d.train_no.isin(keep)]
 
+# The source leaves the delay blank when a reported stop was on time or early (<= 1 min late):
+# compute those from the actual and scheduled timestamps (negative = early).
+for kind in ("arrival", "departure"):
+    ts = lambda pre: pd.to_datetime(d[f"{pre}_{kind}_date"] + " " + d[f"{pre}_{kind}"], format="%d %b %Y %H:%M", errors="coerce")
+    calc = (ts("act") - ts("sch")).dt.total_seconds() / 60
+    given = pd.to_numeric(d[f"delay_{kind}_min"], errors="coerce")
+    both = given.notna() & calc.notna() & d.reported
+    print(kind, "computed vs given: share within 1 min =", round(((calc - given).abs() <= 1)[both].mean(), 3))
+    d[f"delay_{kind}_min"] = given.fillna(calc.where(calc <= 1))
 # unreported stops: the source fills actual = scheduled (delay 0); blank them so they are not read as on time
 for c in ("act_arrival", "act_departure", "delay_arrival_min", "delay_departure_min"):
     d.loc[~d.reported, c] = pd.NA
