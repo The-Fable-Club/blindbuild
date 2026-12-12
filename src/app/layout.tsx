@@ -5,9 +5,14 @@ import "./globals.css";
 const poppins = Poppins({ variable: "--font-poppins", subsets: ["latin"], weight: ["500", "600", "700", "800", "900"] });
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
+const description = "Spin a random brief, build an AI-powered product for it, and adapt to a Snowball twist. 16 December 2026, VIT Chennai.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://blindbuild.thefableclub.com"),
   title: "Blind Build · The Fable Club",
-  description: "Spin a random brief, build an AI-powered product for it, and adapt to a Snowball twist. 16 December 2026, VIT Chennai.",
+  description,
+  openGraph: { title: "Blind Build · The Fable Club", description, url: "/", siteName: "The Fable Club", type: "website", locale: "en_IN" },
+  twitter: { card: "summary_large_image", title: "Blind Build · The Fable Club", description },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
