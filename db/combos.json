@@ -254,7 +254,7 @@
   },
   {
     "dataset": "Electricity use",
-    "dataset_desc": "Real hourly smart-meter data: 38 homes in Mathura through 2020 (with power cuts), plus 17 shops and restaurants abroad.",
+    "dataset_desc": "Real hourly smart-meter data from 84 homes in Mathura and Bareilly, UP, 2019-2021: use, voltage and power cuts.",
     "dataset_url": "/datasets/bb-power-ae2f29.zip",
     "target_user": "Apartment association secretary",
     "user_desc": "Manages 120 flats, handles complaints, budgets and notices.",
@@ -265,10 +265,10 @@
   },
   {
     "dataset": "Electricity use",
-    "dataset_desc": "Real hourly smart-meter data: 38 homes in Mathura through 2020 (with power cuts), plus 17 shops and restaurants abroad.",
+    "dataset_desc": "Real hourly smart-meter data from 84 homes in Mathura and Bareilly, UP, 2019-2021: use, voltage and power cuts.",
     "dataset_url": "/datasets/bb-power-ae2f29.zip",
-    "target_user": "Small cafe owner",
-    "user_desc": "One cafe, 20 tables, decides menu, prices and staffing week to week.",
+    "target_user": "Retired army officer",
+    "user_desc": "Disciplined, curious, has free time and opinions, distrusts flashy apps.",
     "mission": "Save them time or money",
     "mission_desc": "Show your user a concrete saving hiding in the data.",
     "curveball": "One-minute experience",

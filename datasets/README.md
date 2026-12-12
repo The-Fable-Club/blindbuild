@@ -17,7 +17,7 @@ bank statements are public.
 | crop | Mandi prices | Agmarknet via data.gov.in, Kaggle mirror (GODL-India) |
 | roads | Road accidents in India | MoRTH *Road Accidents in India* and NCRB *Accidental Deaths & Suicides in India* tables, 1993–2023, via Kaggle mirrors (GODL-India) |
 | rail | Chennai train delays | Live running records, Kaggle yadavsaurabh5517 (GPL-3.0); stations rxydenxd (MIT); rain Open-Meteo |
-| power | Smart-meter readings | CEEW Mathura homes 2020 (CC0 mirror of Harvard Dataverse) + Building Data Genome 2 shops & restaurants (CC BY-SA 4.0) |
+| power | Home electricity use | CEEW smart meters, 84 homes in Mathura and Bareilly (UP), 2019–2021 (CC0 mirror of Harvard Dataverse) |
 | food | Indian food nutrition | IFCT 2017 by ICMR-NIN (npm @ifct2017, MIT) + Indian Nutrient Databank dishes (CC BY-SA 4.0) |
 | movies | Movies, ratings & plots | IMDb non-commercial datasets + Wikipedia plots (CC BY-SA 4.0); film list curated by us |
 | bus | Chennai transit network | ChennaiGTFS v0.2.0 (ODbL) + CMRL ridership, Kaggle (CC BY-SA 4.0) |
@@ -38,7 +38,7 @@ python3 scripts/openmeteo.py out                        # out/weather (+ modelle
 python3 scripts/ipl.py raw/ipl out/ipl                  # cricsheet ipl_csv2.zip unzipped
 python3 scripts/real_crop.py raw/crop out/crop
 python3 scripts/real_air.py raw/air keep/air_modelled out/air
-python3 scripts/real_power.py raw/power raw/bdg2 out/power
+python3 scripts/real_power.py raw/power out/power
 python3 scripts/real_food.py raw/food out/food
 python3 scripts/real_bus.py raw/gtfs raw/cmrl out/bus
 python3 scripts/real_roads_india.py raw/india_roads out/roads   # 2014-2023 tables in raw/india_roads/extra

@@ -14,7 +14,7 @@ const D = {
   crop: ["Crop market prices", "Real daily mandi prices from Chennai-region markets and six big Indian markets, 2023 to 2026.", "bb-crop-cfe4fb.zip"],
   spend: ["Personal expenses", "Synthetic (real bank data is private): 13 months of bank-statement transactions (UPI, card, cash) for 5 different households, with categories and balances.", "bb-spend-167cfd.zip"],
   roads: ["India road accidents", "Real: official Indian road-accident tables (MoRTH, NCRB) by state and city incl. Chennai: causes, road users, time, weather, road condition.", "bb-roads-8e18ae.zip"],
-  power: ["Electricity use", "Real hourly smart-meter data: 38 homes in Mathura through 2020 (with power cuts), plus 17 shops and restaurants abroad.", "bb-power-ae2f29.zip"],
+  power: ["Electricity use", "Real hourly smart-meter data from 84 homes in Mathura and Bareilly, UP, 2019-2021: use, voltage and power cuts.", "bb-power-ae2f29.zip"],
   bus: ["Chennai buses, metro & trains", "Real Chennai transit network: every MTC bus route, stop and timetable plus Metro and suburban rail, with Metro ridership.", "bb-bus-f27be7.zip"],
   books: ["Library books & borrowing", "Real: 220 Tamil, English and Hindi books, plus monthly borrowing of 2,800 children's and teen titles at a big public library.", "bb-books-36eaa1.zip"],
 };
@@ -104,7 +104,7 @@ const T = [
   ["crop", 3, 3, 5], ["crop", 24, 9, 2], ["crop", 12, 1, 10],
   ["spend", 39, 7, 3], ["spend", 34, 9, 7],
   ["roads", 21, 10, 11], ["roads", 31, 3, 6], ["roads", 5, 4, 1],
-  ["power", 25, 2, 8], ["power", 38, 9, 4],
+  ["power", 25, 2, 8], ["power", 15, 9, 4],
   ["bus", 20, 6, 7], ["bus", 29, 5, 5], ["bus", 9, 1, 11],
   ["books", 36, 7, 9], ["books", 6, 8, 12],
 ];
