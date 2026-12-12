@@ -86,6 +86,9 @@ export function ScrollStory() {
         });
         cards.forEach((c, i) => tl.to(c.querySelector(".b-inner"), { rotateY: 180, duration: 0.8, ease: "power2.inOut" }, 1.9 + i * 0.35));
         if (!wide) cards.forEach((c, i) => tl.to(c, { y: (i - 1) * 8, duration: 0.6 }, 1.9 + i * 0.35));
+        // the worked example appears once the cards have flipped, while the section is still pinned
+        tl.fromTo("#brief-example", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 2.7);
+        tl.to({}, { duration: 0.6 }); // hold so it can be read before the pin releases
       });
 
       /* 03 sideways timeline */
@@ -117,8 +120,6 @@ export function ScrollStory() {
         env.fromTo(chip, { opacity: 0, z: -400, y: 40 }, { opacity: 1, z: 0, y: 0, duration: 0.6, ease: "power2.out" }, 0.4 + i * 0.12);
       });
 
-      /* 02 example line, after the cards have flipped */
-      gsap.fromTo("#brief-example", { opacity: 0, y: 20 }, { opacity: 1, y: 0, ease: "power2.out", scrollTrigger: { trigger: "#s-brief", start: "top+=1500 top", end: "top+=1900 top", scrub: 1 } });
 
       /* 05 ground rules: each rule flakes in */
       gsap.utils.toArray<HTMLElement>(".r-item").forEach((el) => {
@@ -156,6 +157,8 @@ export function ScrollStory() {
           <svg viewBox="0 0 1440 200" preserveAspectRatio="none" className="absolute bottom-0 h-1/2 w-full">
             <path d="M0 120 C 360 60, 720 170, 1080 100 S 1400 90, 1440 110 V200 H0 Z" fill="#2c3a31" />
           </svg>
+          {/* solid ground under the hill, so the parallax never opens a gap above The Draw */}
+          <div className="absolute inset-x-0 top-full h-[80vh] bg-forest" />
         </div>
       </div>
 
@@ -253,7 +256,10 @@ export function ScrollStory() {
             >
               <div className="font-display text-sm font-bold tracking-label opacity-70">{String(i + 1).padStart(2, "0")}</div>
               <div>
-                <div className="font-display text-5xl font-extrabold tabular-nums">{fmt(t.at)}</div>
+                <div className="font-display text-5xl font-extrabold tabular-nums">
+                  {fmt(t.at).split(" ")[0]}
+                  <span className="ml-1.5 text-xl opacity-70">{fmt(t.at).split(" ")[1]}</span>
+                </div>
                 <div className="mt-3 font-display text-2xl font-bold">{t.title}</div>
                 <p className="mt-2 opacity-75">{t.desc}</p>
               </div>
@@ -270,7 +276,7 @@ export function ScrollStory() {
             <span
               key={c}
               className="cb-chip absolute inline-flex items-center gap-2 rounded-full border border-line bg-paper py-2 pr-4 pl-2.5 text-sm font-semibold text-ink/70 shadow-sm"
-              style={{ left: `${[6, 72, 14, 80, 4, 66, 22, 84][i]}%`, top: `${[14, 12, 72, 70, 42, 86, 88, 40][i]}%` }}
+              style={{ left: `min(${[6, 72, 14, 80, 4, 66, 22, 84][i]}%, calc(100% - 11rem))`, top: `${[14, 12, 72, 70, 42, 86, 88, 40][i]}%` }}
             >
               <KitIcon i={i} /> {c}
             </span>
@@ -422,5 +428,5 @@ function Kicker({ n, t, light }: { n: string; t: string; light?: boolean }) {
 
 const fmt = (hhmm: string) => {
   const [h, m] = hhmm.split(":").map(Number);
-  return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")}`;
+  return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
 };
