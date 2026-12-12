@@ -13,7 +13,7 @@ const D = {
   air: ["City air quality", "Real readings from 9 Chennai pollution-monitoring stations (hourly 2019 to 2023, daily from 2010), plus modelled data for 6 cities.", "bb-air-37ed75.zip"],
   crop: ["Crop market prices", "Real daily mandi prices from Chennai-region markets and six big Indian markets, 2023 to 2026.", "bb-crop-cfe4fb.zip"],
   spend: ["Personal expenses", "Synthetic (real bank data is private): 13 months of bank-statement transactions (UPI, card, cash) for 5 different households, with categories and balances.", "bb-spend-167cfd.zip"],
-  roads: ["Road accident records", "Real: India road-accident totals by state, hour, month and city junction, plus every UK collision in 2024 record by record.", "bb-roads-8e18ae.zip"],
+  roads: ["India road accidents", "Real: official Indian road-accident tables (MoRTH, NCRB) by state and city incl. Chennai: causes, road users, time, weather, road condition.", "bb-roads-8e18ae.zip"],
   power: ["Electricity use", "Real hourly smart-meter data: 38 homes in Mathura through 2020 (with power cuts), plus 17 shops and restaurants abroad.", "bb-power-ae2f29.zip"],
   bus: ["Chennai buses, metro & trains", "Real Chennai transit network: every MTC bus route, stop and timetable plus Metro and suburban rail, with Metro ridership.", "bb-bus-f27be7.zip"],
   books: ["Library books & borrowing", "Real: 220 Tamil, English and Hindi books, plus monthly borrowing of 2,800 children's and teen titles at a big public library.", "bb-books-36eaa1.zip"],

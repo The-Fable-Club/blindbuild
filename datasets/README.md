@@ -15,7 +15,7 @@ bank statements are public.
 | air | Air quality | CPCB monitoring stations in Chennai, via Kaggle (CC BY-NC-SA 4.0), plus Open-Meteo / CAMS modelled data for 6 cities (CC BY 4.0) |
 | ipl | IPL ball-by-ball 2008–2026 | Cricsheet (ODC-By 1.0) |
 | crop | Mandi prices | Agmarknet via data.gov.in, Kaggle mirror (GODL-India) |
-| roads | Road accidents | MoRTH *Road Accidents in India* tables (GODL-India / CC0 mirrors) + UK DfT STATS19 2024 (OGL v3) |
+| roads | Road accidents in India | MoRTH *Road Accidents in India* and NCRB *Accidental Deaths & Suicides in India* tables, 1993–2023, via Kaggle mirrors (GODL-India) |
 | rail | Chennai train delays | Live running records, Kaggle yadavsaurabh5517 (GPL-3.0); stations rxydenxd (MIT); rain Open-Meteo |
 | power | Smart-meter readings | CEEW Mathura homes 2020 (CC0 mirror of Harvard Dataverse) + Building Data Genome 2 shops & restaurants (CC BY-SA 4.0) |
 | food | Indian food nutrition | IFCT 2017 by ICMR-NIN (npm @ifct2017, MIT) + Indian Nutrient Databank dishes (CC BY-SA 4.0) |
@@ -41,8 +41,7 @@ python3 scripts/real_air.py raw/air keep/air_modelled out/air
 python3 scripts/real_power.py raw/power raw/bdg2 out/power
 python3 scripts/real_food.py raw/food out/food
 python3 scripts/real_bus.py raw/gtfs raw/cmrl out/bus
-python3 scripts/real_roads_uk.py raw/uk raw/uk/stats19/data-raw/stats19_schema.csv out/roads
-python3 scripts/real_roads_india.py raw/india_roads out/roads
+python3 scripts/real_roads_india.py raw/india_roads out/roads   # 2014-2023 tables in raw/india_roads/extra
 python3 scripts/real_rail.py raw/rail/f raw/rail raw/rail/chennai_weather.json out/rail
 python3 scripts/seattle_monthly.py raw/seattle/top.json raw/seattle/monthly.csv
 python3 scripts/seattle_catalogue.py scripts/books_catalogue.csv raw/seattle/catalogue_checkouts.csv

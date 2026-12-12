@@ -220,8 +220,8 @@
     "curveball_desc": "Usable with one hand, start to finish."
   },
   {
-    "dataset": "Road accident records",
-    "dataset_desc": "Real: India road-accident totals by state, hour, month and city junction, plus every UK collision in 2024 record by record.",
+    "dataset": "India road accidents",
+    "dataset_desc": "Real: official Indian road-accident tables (MoRTH, NCRB) by state and city incl. Chennai: causes, road users, time, weather, road condition.",
     "dataset_url": "/datasets/bb-roads-8e18ae.zip",
     "target_user": "Local journalist",
     "user_desc": "Covers the city beat, needs a story by evening, wants facts that hold up.",
@@ -231,8 +231,8 @@
     "curveball_desc": "Must work on 2G-level speeds."
   },
   {
-    "dataset": "Road accident records",
-    "dataset_desc": "Real: India road-accident totals by state, hour, month and city junction, plus every UK collision in 2024 record by record.",
+    "dataset": "India road accidents",
+    "dataset_desc": "Real: official Indian road-accident tables (MoRTH, NCRB) by state and city incl. Chennai: causes, road users, time, weather, road condition.",
     "dataset_url": "/datasets/bb-roads-8e18ae.zip",
     "target_user": "Ward councillor",
     "user_desc": "Answers to 30,000 residents, wants to fix the problems that matter most first.",
@@ -242,8 +242,8 @@
     "curveball_desc": "Anyone can use it with no setup or jargon."
   },
   {
-    "dataset": "Road accident records",
-    "dataset_desc": "Real: India road-accident totals by state, hour, month and city junction, plus every UK collision in 2024 record by record.",
+    "dataset": "India road accidents",
+    "dataset_desc": "Real: official Indian road-accident tables (MoRTH, NCRB) by state and city incl. Chennai: causes, road users, time, weather, road condition.",
     "dataset_url": "/datasets/bb-roads-8e18ae.zip",
     "target_user": "Delivery rider",
     "user_desc": "On the bike 10 hours a day, paid per order, phone mounted on the handlebar.",
