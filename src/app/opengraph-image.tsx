@@ -43,7 +43,7 @@ export default async function OpenGraphImage() {
             </span>
           </div>
           <div style={{ marginTop: 28, fontSize: 28, fontWeight: 500, color: C.cream, opacity: 0.85, lineHeight: 1.35 }}>A 6-hour AI build competition. Spin a dataset, a user and a format, then adapt to a Snowball twist.</div>
-          <div style={{ marginTop: 22, fontSize: 22, fontWeight: 500, color: C.peach }}>VIT Chennai · 16 December 2026</div>
+          <div style={{ marginTop: 22, fontSize: 22, fontWeight: 500, color: C.peach }}>The Fable Club · VIT Chennai</div>
         </div>
 
         {/* the slot machine */}
