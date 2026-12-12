@@ -6,17 +6,17 @@ import fs from "node:fs";
 // [name, description, download file in public/datasets/ (built from the datasets workspace)]
 const D = {
   rain: ["Chennai rainfall & weather", "Real daily Chennai weather since 2010 (rain, temperature, humidity, wind, cloud, sunshine) plus hourly data from 2023.", "bb-rain-b56ab5.zip"],
-  rail: ["Train delays", "Station-by-station delays and cancellations for Chennai suburban and long-distance trains, Aug to Nov 2025, with rain days.", "bb-rail-08a203.zip"],
-  food: ["Food & nutrition facts", "Nutrition, glycemic index and cost for 121 everyday Indian foods (with Tamil names), plus sample meal and glucose logs.", "bb-food-bdd9a6.zip"],
+  rail: ["Train delays", "Real stop-by-stop delays for Chennai long-distance and suburban trains, Sep 2025 to Feb 2026 (through the monsoon), with timetables and daily rain.", "bb-rail-08a203.zip"],
+  food: ["Food & nutrition facts", "Real: official nutrients for 542 raw Indian foods (with Tamil and Hindi names) and for 1,014 cooked Indian dishes.", "bb-food-bdd9a6.zip"],
   ipl: ["IPL ball-by-ball", "Real: every ball bowled in the IPL 2008-2026 (batter, bowler, runs, extras, wickets), plus results and playing XIs.", "bb-ipl-9b1f59.zip"],
-  movies: ["Movie ratings & reviews", "227 Indian and world films with genres, languages and directors, plus ratings and short reviews from 1,800 viewers.", "bb-movies-b058f0.zip"],
-  air: ["City air quality", "Real hourly PM2.5, PM10, NO2, ozone and AQI, with weather, for 6 Indian cities, 2023 to 2025.", "bb-air-37ed75.zip"],
-  crop: ["Crop market prices", "Daily mandi prices and arrivals for 18 vegetables, fruits and grains across 12 markets in 5 states, 2023 to 2025.", "bb-crop-cfe4fb.zip"],
-  spend: ["Personal expenses", "13 months of bank-statement transactions (UPI, card, cash) for 5 different households, with categories and balances.", "bb-spend-167cfd.zip"],
-  roads: ["Road accident records", "23,500 Chennai road accidents with time, place, weather, vehicles, cause and severity, 2022 to 2025.", "bb-roads-8e18ae.zip"],
-  power: ["Electricity use", "A year of hourly smart-meter readings split by appliance, for 20 flats, their common areas and 4 small shops.", "bb-power-ae2f29.zip"],
-  bus: ["City bus routes & timings", "Chennai bus routes and stops (step-free flags, Tamil and Hindi names), full timetables and hourly boardings.", "bb-bus-f27be7.zip"],
-  books: ["Library catalogue & loans", "A community library's 220 books (Tamil, English, Hindi), 950 members, and two years of loans and events.", "bb-books-36eaa1.zip"],
+  movies: ["Movie ratings & plots", "Real: 227 Indian and world films with IMDb ratings, votes, runtimes and Wikipedia plots, plus 50,000 more IMDb films.", "bb-movies-b058f0.zip"],
+  air: ["City air quality", "Real readings from 9 Chennai pollution-monitoring stations (hourly 2019 to 2023, daily from 2010), plus modelled data for 6 cities.", "bb-air-37ed75.zip"],
+  crop: ["Crop market prices", "Real daily mandi prices from Chennai-region markets and six big Indian markets, 2023 to 2026.", "bb-crop-cfe4fb.zip"],
+  spend: ["Personal expenses", "Synthetic (real bank data is private): 13 months of bank-statement transactions (UPI, card, cash) for 5 different households, with categories and balances.", "bb-spend-167cfd.zip"],
+  roads: ["Road accident records", "Real: India road-accident totals by state, hour, month and city junction, plus every UK collision in 2024 record by record.", "bb-roads-8e18ae.zip"],
+  power: ["Electricity use", "Real hourly smart-meter data: 38 homes in Mathura through 2020 (with power cuts), plus 17 shops and restaurants abroad.", "bb-power-ae2f29.zip"],
+  bus: ["Chennai buses, metro & trains", "Real Chennai transit network: every MTC bus route, stop and timetable plus Metro and suburban rail, with Metro ridership.", "bb-bus-f27be7.zip"],
+  books: ["Library books & borrowing", "Real: 220 Tamil, English and Hindi books, plus monthly borrowing of 2,800 children's and teen titles at a big public library.", "bb-books-36eaa1.zip"],
 };
 // Links are site-relative by default (served from public/datasets/). Set DATASET_BASE_URL
 // to serve them from somewhere else, e.g. a storage bucket: DATASET_BASE_URL=https://.../datasets/
