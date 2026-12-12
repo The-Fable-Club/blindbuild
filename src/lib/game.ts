@@ -210,6 +210,7 @@ export async function adminOverview() {
   const teams = await db.query<TeamRow>(`select * from blindbuild.teams order by is_test desc, id`);
   const combos = await db.query<ComboRow>(`select * from blindbuild.combos order by id`);
   const subs = await db.query<SubmissionRow>(`select * from blindbuild.submissions`);
+  const admins = await db.query<{ username: string }>(`select username from blindbuild.admins order by created_at`);
   const byId = new Map(combos.map((c) => [c.id, c]));
   const subBy = new Map(subs.map((s) => [s.team_id, s]));
   const holder = new Map(teams.filter((t) => t.combo_id && !t.is_test).map((t) => [t.combo_id!, t.id]));
@@ -236,6 +237,7 @@ export async function adminOverview() {
       };
     }),
     combos: combos.map((c) => ({ ...c, heldBy: holder.get(c.id) ?? null })),
+    admins: admins.map((a) => a.username),
   };
 }
 export type AdminOverview = Awaited<ReturnType<typeof adminOverview>>;
@@ -343,4 +345,23 @@ export function makePassword(len = 6) {
   const abc = "abcdefghjkmnpqrstuvwxyz23456789";
   const bytes = crypto.getRandomValues(new Uint8Array(len));
   return Array.from(bytes, (b) => abc[b % abc.length]).join("");
+}
+
+/** Create an admin, or set a new password if the username exists. */
+export async function setAdmin(username: string, password: string) {
+  const db = await getDb();
+  const name = username.trim();
+  const hash = await bcrypt.hash(password, 10);
+  const [existing] = await db.query<{ username: string }>(`select username from blindbuild.admins where lower(username) = lower($1)`, [name]);
+  if (existing) await db.query(`update blindbuild.admins set password_hash = $2 where username = $1`, [existing.username, hash]);
+  else await db.query(`insert into blindbuild.admins (username, password_hash) values ($1, $2)`, [name, hash]);
+  return { username: existing?.username ?? name, created: !existing };
+}
+
+/** Remove an admin. The last one can't be removed, so nobody gets locked out. */
+export async function removeAdmin(username: string) {
+  const db = await getDb();
+  const [{ n }] = await db.query<{ n: number }>(`select count(*)::int as n from blindbuild.admins`);
+  if (n <= 1) throw new GameError("That's the only admin left; add another first.");
+  await db.query(`delete from blindbuild.admins where lower(username) = lower($1)`, [username.trim()]);
 }

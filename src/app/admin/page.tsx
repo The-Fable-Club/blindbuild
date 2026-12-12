@@ -45,6 +45,7 @@ type Overview = {
   state: { drawOpen: boolean; drawClosed: boolean; submitDeadline: string };
   teams: TeamRow[];
   combos: Combo[];
+  admins: string[];
 };
 
 export default function AdminPage() {
@@ -58,7 +59,7 @@ export default function AdminPage() {
 function Admin() {
   const toast = useToast();
   const { data, refresh } = usePoll<Overview>("/api/admin/overview", 5000);
-  const [tab, setTab] = useState<"teams" | "submissions" | "combos" | "add">("teams");
+  const [tab, setTab] = useState<"teams" | "submissions" | "combos" | "add" | "admins">("teams");
   const [selected, setSelected] = useState<Set<string>>(new Set());
 
   const act = async (body: Record<string, unknown>, ok?: string) => {
@@ -185,6 +186,7 @@ function Admin() {
               ["submissions", `Submissions (${real.filter((t) => t.submission).length})`],
               ["combos", `Briefs (${data.combos.length})`],
               ["add", "Add team"],
+              ["admins", `Admins (${data.admins?.length ?? 0})`],
             ] as const
           ).map(([k, label]) => (
             <button key={k} onClick={() => setTab(k)} className={`relative rounded-full px-5 py-2 text-sm font-semibold transition-colors duration-500 ${tab === k ? "text-cream" : "text-ink/70 hover:text-ink"}`}>
@@ -200,6 +202,7 @@ function Admin() {
             {tab === "submissions" && <Submissions teams={real} />}
             {tab === "combos" && <Combos combos={data.combos} act={act} />}
             {tab === "add" && <AddTeam act={act} />}
+            {tab === "admins" && <Admins admins={data.admins ?? []} me={data.username} act={act} />}
           </motion.div>
         </AnimatePresence>
       </div>
@@ -565,6 +568,53 @@ function AddTeam({ act }: { act: (b: Record<string, unknown>, ok?: string) => Pr
           <p className="mt-3 text-xs text-cream/60">Shown once. Use “New password” on the team row if it gets lost.</p>
         </motion.div>
       )}
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------- admins */
+
+function Admins({ admins, me, act }: { admins: string[]; me: string; act: (b: Record<string, unknown>, ok?: string) => Promise<Record<string, unknown> | null> }) {
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  return (
+    <div className="grid gap-6 md:grid-cols-2">
+      <form
+        onSubmit={async (e) => {
+          e.preventDefault();
+          const r = await act({ action: "setAdmin", username, password }, "Saved");
+          if (r) {
+            setUsername("");
+            setPassword("");
+          }
+        }}
+        className="card space-y-3 p-6"
+      >
+        <h3 className="font-display text-lg font-bold">Add an admin or change a password</h3>
+        <p className="text-sm text-muted">Use an existing username to give it a new password.</p>
+        <input value={username} onChange={(e) => setUsername(e.target.value)} placeholder="Username" autoComplete="off" className="field text-sm" required />
+        <input value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password (4+ characters)" autoComplete="new-password" className="field text-sm" required minLength={4} />
+        <button className="inline-flex items-center gap-1.5 rounded-full bg-clay px-5 py-2.5 text-sm font-semibold text-white">
+          <KeyRound className="size-4" /> Save admin
+        </button>
+      </form>
+      <div className="card p-6">
+        <h3 className="font-display text-lg font-bold">Admins</h3>
+        <ul className="mt-3 divide-y divide-line">
+          {admins.map((a) => (
+            <li key={a} className="flex items-center justify-between py-2.5 text-sm">
+              <span className="font-semibold">
+                {a} {a.toLowerCase() === me.toLowerCase() && <span className="ml-1 text-xs font-normal text-muted">(you)</span>}
+              </span>
+              {admins.length > 1 && (
+                <button onClick={() => confirm(`Remove admin ${a}?`) && act({ action: "removeAdmin", username: a }, `Removed ${a}`)} className="text-xs font-semibold text-clay hover:underline">
+                  Remove
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

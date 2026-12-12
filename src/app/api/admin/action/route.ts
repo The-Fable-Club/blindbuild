@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { handle, requireAdmin } from "@/lib/api";
-import { addTeam, extendDeadline, releaseCurveballs, resetPassword, resetTeam, setDeadline, setDraw, spin, updateCombo } from "@/lib/game";
+import { addTeam, extendDeadline, releaseCurveballs, removeAdmin, resetPassword, resetTeam, setAdmin, setDeadline, setDraw, spin, updateCombo } from "@/lib/game";
 
 const ComboFields = z.object({
   dataset: z.string().trim().min(1),
@@ -24,6 +24,8 @@ const Action = z.discriminatedUnion("action", [
   z.object({ action: z.literal("addTeam"), id: z.string().trim().min(1).max(20), name: z.string().trim().min(1).max(60), members: z.array(z.string().trim().min(1)).max(3), isTest: z.boolean().optional() }),
   z.object({ action: z.literal("resetPassword"), teamId: z.string() }),
   z.object({ action: z.literal("combo"), id: z.number().int(), combo: ComboFields }),
+  z.object({ action: z.literal("setAdmin"), username: z.string().trim().min(2).max(40), password: z.string().min(4).max(100) }),
+  z.object({ action: z.literal("removeAdmin"), username: z.string().trim().min(1) }),
 ]);
 
 export async function POST(req: Request) {
@@ -31,6 +33,10 @@ export async function POST(req: Request) {
     await requireAdmin();
     const a = Action.parse(await req.json());
     switch (a.action) {
+      case "setAdmin":
+        return setAdmin(a.username, a.password);
+      case "removeAdmin":
+        return removeAdmin(a.username);
       case "draw":
         return setDraw(a.mode);
       case "release":
