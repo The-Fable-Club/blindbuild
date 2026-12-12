@@ -5,7 +5,7 @@ import "./globals.css";
 const poppins = Poppins({ variable: "--font-poppins", subsets: ["latin"], weight: ["500", "600", "700", "800", "900"] });
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
-const description = "Spin a random brief, build an AI-powered product for it, and adapt to a Snowball twist. 16 December 2026, VIT Chennai.";
+const description = "Spin a random brief, build an AI-powered product for it, and adapt to a Snowball twist. By The Fable Club, VIT Chennai.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://blindbuild.thefableclub.com"),
