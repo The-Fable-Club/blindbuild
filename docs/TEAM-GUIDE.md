@@ -2,7 +2,7 @@
 
 The site runs the Blind Build draw on 16 December. Teams spin for their brief on it, get their Snowball twist, and submit their project. Organisers run all of it from one admin page.
 
-**Site:** https://blindbuild-nine.vercel.app (later blindbuild.thefableclub.com)
+**Site:** https://blindbuild.thefableclub.com
 
 > **Right now it's in demo mode.** No real database is connected yet, so data can reset at any time. Try it freely:
 > - Admin: `admin` / `admin`
