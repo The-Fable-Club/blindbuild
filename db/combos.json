@@ -1,8 +1,8 @@
 [
   {
     "dataset": "Chennai rainfall & weather",
-    "dataset_desc": "Daily rainfall, temperature and humidity for Chennai over 10+ years.",
-    "dataset_url": null,
+    "dataset_desc": "Real daily Chennai weather since 2010 (rain, temperature, humidity, wind, cloud, sunshine) plus hourly data from 2023.",
+    "dataset_url": "/datasets/bb-rain-b56ab5.zip",
     "target_user": "Coastal fisherman",
     "user_desc": "Goes to sea before dawn, weather decides everything, limited signal at sea.",
     "mission": "Voice assistant",
@@ -12,8 +12,8 @@
   },
   {
     "dataset": "Chennai rainfall & weather",
-    "dataset_desc": "Daily rainfall, temperature and humidity for Chennai over 10+ years.",
-    "dataset_url": null,
+    "dataset_desc": "Real daily Chennai weather since 2010 (rain, temperature, humidity, wind, cloud, sunshine) plus hourly data from 2023.",
+    "dataset_url": "/datasets/bb-rain-b56ab5.zip",
     "target_user": "Freelance photographer",
     "user_desc": "Shoots outdoors, income depends on light, weather and bookings.",
     "mission": "Mobile-first web app",
@@ -23,8 +23,8 @@
   },
   {
     "dataset": "Chennai rainfall & weather",
-    "dataset_desc": "Daily rainfall, temperature and humidity for Chennai over 10+ years.",
-    "dataset_url": null,
+    "dataset_desc": "Real daily Chennai weather since 2010 (rain, temperature, humidity, wind, cloud, sunshine) plus hourly data from 2023.",
+    "dataset_url": "/datasets/bb-rain-b56ab5.zip",
     "target_user": "College club organiser",
     "user_desc": "Runs events on a tiny budget, needs footfall, always short on time.",
     "mission": "Alerts service",
@@ -33,9 +33,9 @@
     "curveball_desc": "Deliver the value within 60 seconds of opening it."
   },
   {
-    "dataset": "Indian railway delays",
-    "dataset_desc": "Train-wise arrival and departure delays across Indian Railways stations.",
-    "dataset_url": null,
+    "dataset": "Train delays",
+    "dataset_desc": "Real stop-by-stop delays for Chennai long-distance and suburban trains, Sep 2025 to Feb 2026 (through the monsoon), with timetables and daily rain.",
+    "dataset_url": "/datasets/bb-rail-08a203.zip",
     "target_user": "Daily suburban train commuter",
     "user_desc": "Two hours of travel a day, plans life around train timings.",
     "mission": "WhatsApp or Telegram bot",
@@ -44,9 +44,9 @@
     "curveball_desc": "Must work on 2G-level speeds."
   },
   {
-    "dataset": "Indian railway delays",
-    "dataset_desc": "Train-wise arrival and departure delays across Indian Railways stations.",
-    "dataset_url": null,
+    "dataset": "Train delays",
+    "dataset_desc": "Real stop-by-stop delays for Chennai long-distance and suburban trains, Sep 2025 to Feb 2026 (through the monsoon), with timetables and daily rain.",
+    "dataset_url": "/datasets/bb-rail-08a203.zip",
     "target_user": "First-time traveller",
     "user_desc": "Has never travelled alone, anxious about getting lost or overpaying.",
     "mission": "Chatbot",
@@ -55,20 +55,9 @@
     "curveball_desc": "Serve users in at least two languages."
   },
   {
-    "dataset": "Indian railway delays",
-    "dataset_desc": "Train-wise arrival and departure delays across Indian Railways stations.",
-    "dataset_url": null,
-    "target_user": "Migrant construction worker",
-    "user_desc": "New to the city, speaks a different language, sends money home monthly.",
-    "mission": "WhatsApp or Telegram bot",
-    "mission_desc": "Lives inside a messaging app your user already has.",
-    "curveball": "User has low literacy",
-    "curveball_desc": "Icons, audio and very simple words."
-  },
-  {
     "dataset": "Food & nutrition facts",
-    "dataset_desc": "Calories, macros and micronutrients for common Indian and global foods.",
-    "dataset_url": null,
+    "dataset_desc": "Real: official nutrients for 542 raw Indian foods (with Tamil and Hindi names) and for 1,014 cooked Indian dishes.",
+    "dataset_url": "/datasets/bb-food-bdd9a6.zip",
     "target_user": "Person with diabetes",
     "user_desc": "Recently diagnosed, must watch food and sugar, finds labels confusing.",
     "mission": "Chatbot",
@@ -78,8 +67,8 @@
   },
   {
     "dataset": "Food & nutrition facts",
-    "dataset_desc": "Calories, macros and micronutrients for common Indian and global foods.",
-    "dataset_url": null,
+    "dataset_desc": "Real: official nutrients for 542 raw Indian foods (with Tamil and Hindi names) and for 1,014 cooked Indian dishes.",
+    "dataset_url": "/datasets/bb-food-bdd9a6.zip",
     "target_user": "Gym beginner",
     "user_desc": "Just joined a gym, confused by diet advice, wants visible progress.",
     "mission": "Game or quiz",
@@ -89,8 +78,8 @@
   },
   {
     "dataset": "Food & nutrition facts",
-    "dataset_desc": "Calories, macros and micronutrients for common Indian and global foods.",
-    "dataset_url": null,
+    "dataset_desc": "Real: official nutrients for 542 raw Indian foods (with Tamil and Hindi names) and for 1,014 cooked Indian dishes.",
+    "dataset_url": "/datasets/bb-food-bdd9a6.zip",
     "target_user": "Home tiffin-service cook",
     "user_desc": "Cooks 30 lunches a day from home, plans menus and costs on paper.",
     "mission": "WhatsApp or Telegram bot",
@@ -100,8 +89,8 @@
   },
   {
     "dataset": "IPL ball-by-ball",
-    "dataset_desc": "Every ball bowled in the IPL: batter, bowler, runs, extras, wickets.",
-    "dataset_url": null,
+    "dataset_desc": "Real: every ball bowled in the IPL 2008-2026 (batter, bowler, runs, extras, wickets), plus results and playing XIs.",
+    "dataset_url": "/datasets/bb-ipl-9b1f59.zip",
     "target_user": "Fantasy cricket player",
     "user_desc": "Picks a team before every match, loves stats, hates losing to friends.",
     "mission": "Browser extension",
@@ -111,8 +100,8 @@
   },
   {
     "dataset": "IPL ball-by-ball",
-    "dataset_desc": "Every ball bowled in the IPL: batter, bowler, runs, extras, wickets.",
-    "dataset_url": null,
+    "dataset_desc": "Real: every ball bowled in the IPL 2008-2026 (batter, bowler, runs, extras, wickets), plus results and playing XIs.",
+    "dataset_url": "/datasets/bb-ipl-9b1f59.zip",
     "target_user": "Sports commentator",
     "user_desc": "Live on air, needs the right stat in five seconds, never wants dead air.",
     "mission": "Voice assistant",
@@ -122,8 +111,8 @@
   },
   {
     "dataset": "IPL ball-by-ball",
-    "dataset_desc": "Every ball bowled in the IPL: batter, bowler, runs, extras, wickets.",
-    "dataset_url": null,
+    "dataset_desc": "Real: every ball bowled in the IPL 2008-2026 (batter, bowler, runs, extras, wickets), plus results and playing XIs.",
+    "dataset_url": "/datasets/bb-ipl-9b1f59.zip",
     "target_user": "College sports coach",
     "user_desc": "Trains 25 students, wants to pick the right players and spot weaknesses.",
     "mission": "Dashboard",
@@ -132,9 +121,9 @@
     "curveball_desc": "No meaning carried by colour alone."
   },
   {
-    "dataset": "Movie ratings & reviews",
-    "dataset_desc": "Films with genres, ratings, languages and written audience reviews.",
-    "dataset_url": null,
+    "dataset": "Movie ratings & plots",
+    "dataset_desc": "Real: 227 Indian and world films with IMDb ratings, votes, runtimes and Wikipedia plots, plus 50,000 more IMDb films.",
+    "dataset_url": "/datasets/bb-movies-b058f0.zip",
     "target_user": "First-year hosteller",
     "user_desc": "Away from home for the first time, tight budget, figuring out food, travel and routine.",
     "mission": "Web app",
@@ -143,20 +132,9 @@
     "curveball_desc": "Must work on 2G-level speeds."
   },
   {
-    "dataset": "Movie ratings & reviews",
-    "dataset_desc": "Films with genres, ratings, languages and written audience reviews.",
-    "dataset_url": null,
-    "target_user": "Retired army officer",
-    "user_desc": "Disciplined, curious, has free time and opinions, distrusts flashy apps.",
-    "mission": "WhatsApp or Telegram bot",
-    "mission_desc": "Lives inside a messaging app your user already has.",
-    "curveball": "Zero technical knowledge",
-    "curveball_desc": "Anyone can use it with no setup or jargon."
-  },
-  {
-    "dataset": "Movie ratings & reviews",
-    "dataset_desc": "Films with genres, ratings, languages and written audience reviews.",
-    "dataset_url": null,
+    "dataset": "Movie ratings & plots",
+    "dataset_desc": "Real: 227 Indian and world films with IMDb ratings, votes, runtimes and Wikipedia plots, plus 50,000 more IMDb films.",
+    "dataset_url": "/datasets/bb-movies-b058f0.zip",
     "target_user": "Visually impaired student",
     "user_desc": "Uses a screen reader daily, independent, frustrated by apps that ignore accessibility.",
     "mission": "Chatbot",
@@ -166,8 +144,8 @@
   },
   {
     "dataset": "City air quality",
-    "dataset_desc": "Hourly AQI and pollutant readings (PM2.5, PM10, NO2) for Indian cities.",
-    "dataset_url": null,
+    "dataset_desc": "Real readings from 9 Chennai pollution-monitoring stations (hourly 2019 to 2023, daily from 2010), plus modelled data for 6 cities.",
+    "dataset_url": "/datasets/bb-air-37ed75.zip",
     "target_user": "Asthma patient",
     "user_desc": "Symptoms flare with pollution and weather, carries an inhaler everywhere.",
     "mission": "Mobile-first web app",
@@ -177,8 +155,8 @@
   },
   {
     "dataset": "City air quality",
-    "dataset_desc": "Hourly AQI and pollutant readings (PM2.5, PM10, NO2) for Indian cities.",
-    "dataset_url": null,
+    "dataset_desc": "Real readings from 9 Chennai pollution-monitoring stations (hourly 2019 to 2023, daily from 2010), plus modelled data for 6 cities.",
+    "dataset_url": "/datasets/bb-air-37ed75.zip",
     "target_user": "70-year-old grandparent",
     "user_desc": "Lives alone, uses a basic smartphone, prefers calls to apps, worried about health and money.",
     "mission": "Voice assistant",
@@ -187,31 +165,9 @@
     "curveball_desc": "Think voice-first. The user never looks at a display."
   },
   {
-    "dataset": "City air quality",
-    "dataset_desc": "Hourly AQI and pollutant readings (PM2.5, PM10, NO2) for Indian cities.",
-    "dataset_url": null,
-    "target_user": "School bus driver",
-    "user_desc": "Drives the same route twice a day with 40 kids, safety is everything.",
-    "mission": "Alerts service",
-    "mission_desc": "Reaches out to your user at the right moment (SMS, email or push).",
-    "curveball": "One-hand operation",
-    "curveball_desc": "Usable with one hand, start to finish."
-  },
-  {
     "dataset": "Crop market prices",
-    "dataset_desc": "Daily mandi prices for vegetables, fruits and grains across states.",
-    "dataset_url": null,
-    "target_user": "Small-scale farmer",
-    "user_desc": "Two acres, sells at the nearest mandi, decides what to sow and when to sell.",
-    "mission": "Voice assistant",
-    "mission_desc": "Your user talks to it and it talks back.",
-    "curveball": "User has low literacy",
-    "curveball_desc": "Icons, audio and very simple words."
-  },
-  {
-    "dataset": "Crop market prices",
-    "dataset_desc": "Daily mandi prices for vegetables, fruits and grains across states.",
-    "dataset_url": null,
+    "dataset_desc": "Real daily mandi prices from Chennai-region markets and six big Indian markets, 2023 to 2026.",
+    "dataset_url": "/datasets/bb-crop-cfe4fb.zip",
     "target_user": "Street food vendor",
     "user_desc": "Runs a cart six days a week, busy hands, decides stock every morning, cash-first.",
     "mission": "WhatsApp or Telegram bot",
@@ -221,8 +177,8 @@
   },
   {
     "dataset": "Crop market prices",
-    "dataset_desc": "Daily mandi prices for vegetables, fruits and grains across states.",
-    "dataset_url": null,
+    "dataset_desc": "Real daily mandi prices from Chennai-region markets and six big Indian markets, 2023 to 2026.",
+    "dataset_url": "/datasets/bb-crop-cfe4fb.zip",
     "target_user": "Hostel mess manager",
     "user_desc": "Feeds 800 students three times a day, fights food waste and complaints.",
     "mission": "Dashboard",
@@ -231,9 +187,20 @@
     "curveball_desc": "No internet dependency once it is on the device."
   },
   {
+    "dataset": "Crop market prices",
+    "dataset_desc": "Real daily mandi prices from Chennai-region markets and six big Indian markets, 2023 to 2026.",
+    "dataset_url": "/datasets/bb-crop-cfe4fb.zip",
+    "target_user": "Kirana shop owner",
+    "user_desc": "Runs a neighbourhood store, keeps credit accounts in a notebook, orders stock weekly.",
+    "mission": "Mobile-first web app",
+    "mission_desc": "Built for a phone screen first; installable is a bonus.",
+    "curveball": "User has low literacy",
+    "curveball_desc": "Icons, audio and very simple words."
+  },
+  {
     "dataset": "Personal expenses",
-    "dataset_desc": "A year of anonymised personal transactions with categories and amounts.",
-    "dataset_url": null,
+    "dataset_desc": "Synthetic (real bank data is private): 13 months of bank-statement transactions (UPI, card, cash) for 5 different households, with categories and balances.",
+    "dataset_url": "/datasets/bb-spend-167cfd.zip",
     "target_user": "First-salary earner",
     "user_desc": "Just got a first job, no idea where the money goes, wants to start saving.",
     "mission": "Game or quiz",
@@ -243,8 +210,8 @@
   },
   {
     "dataset": "Personal expenses",
-    "dataset_desc": "A year of anonymised personal transactions with categories and amounts.",
-    "dataset_url": null,
+    "dataset_desc": "Synthetic (real bank data is private): 13 months of bank-statement transactions (UPI, card, cash) for 5 different households, with categories and balances.",
+    "dataset_url": "/datasets/bb-spend-167cfd.zip",
     "target_user": "Single working mother",
     "user_desc": "Two kids, full-time job, every rupee and minute is planned.",
     "mission": "Mobile-first web app",
@@ -253,31 +220,20 @@
     "curveball_desc": "Usable with one hand, start to finish."
   },
   {
-    "dataset": "Personal expenses",
-    "dataset_desc": "A year of anonymised personal transactions with categories and amounts.",
-    "dataset_url": null,
-    "target_user": "Kirana shop owner",
-    "user_desc": "Runs a neighbourhood store, keeps credit accounts in a notebook, orders stock weekly.",
-    "mission": "Mobile-first web app",
-    "mission_desc": "Built for a phone screen first; installable is a bonus.",
-    "curveball": "Works offline",
-    "curveball_desc": "No internet dependency once it is on the device."
-  },
-  {
-    "dataset": "Road accident records",
-    "dataset_desc": "Road accidents with time, place, weather, vehicle type and severity.",
-    "dataset_url": null,
+    "dataset": "India road accidents",
+    "dataset_desc": "Real: official Indian road-accident tables (MoRTH, NCRB) by state and city incl. Chennai: causes, road users, time, weather, road condition.",
+    "dataset_url": "/datasets/bb-roads-8e18ae.zip",
     "target_user": "Local journalist",
     "user_desc": "Covers the city beat, needs a story by evening, wants facts that hold up.",
-    "mission": "Web app",
-    "mission_desc": "A website your user opens in a browser.",
+    "mission": "Browser extension",
+    "mission_desc": "Adds help right inside the websites your user already visits.",
     "curveball": "Slow internet only",
     "curveball_desc": "Must work on 2G-level speeds."
   },
   {
-    "dataset": "Road accident records",
-    "dataset_desc": "Road accidents with time, place, weather, vehicle type and severity.",
-    "dataset_url": null,
+    "dataset": "India road accidents",
+    "dataset_desc": "Real: official Indian road-accident tables (MoRTH, NCRB) by state and city incl. Chennai: causes, road users, time, weather, road condition.",
+    "dataset_url": "/datasets/bb-roads-8e18ae.zip",
     "target_user": "Ward councillor",
     "user_desc": "Answers to 30,000 residents, wants to fix the problems that matter most first.",
     "mission": "Dashboard",
@@ -286,9 +242,9 @@
     "curveball_desc": "Anyone can use it with no setup or jargon."
   },
   {
-    "dataset": "Road accident records",
-    "dataset_desc": "Road accidents with time, place, weather, vehicle type and severity.",
-    "dataset_url": null,
+    "dataset": "India road accidents",
+    "dataset_desc": "Real: official Indian road-accident tables (MoRTH, NCRB) by state and city incl. Chennai: causes, road users, time, weather, road condition.",
+    "dataset_url": "/datasets/bb-roads-8e18ae.zip",
     "target_user": "Delivery rider",
     "user_desc": "On the bike 10 hours a day, paid per order, phone mounted on the handlebar.",
     "mission": "Voice assistant",
@@ -297,9 +253,9 @@
     "curveball_desc": "Think voice-first. The user never looks at a display."
   },
   {
-    "dataset": "Household electricity use",
-    "dataset_desc": "Smart-meter readings: appliance-level power use by hour.",
-    "dataset_url": null,
+    "dataset": "Electricity use",
+    "dataset_desc": "Real hourly smart-meter data from 84 homes in Mathura and Bareilly, UP, 2019-2021: use, voltage and power cuts.",
+    "dataset_url": "/datasets/bb-power-ae2f29.zip",
     "target_user": "Apartment association secretary",
     "user_desc": "Manages 120 flats, handles complaints, budgets and notices.",
     "mission": "Dashboard",
@@ -308,42 +264,31 @@
     "curveball_desc": "Find another way to bring the user back."
   },
   {
-    "dataset": "Household electricity use",
-    "dataset_desc": "Smart-meter readings: appliance-level power use by hour.",
-    "dataset_url": null,
-    "target_user": "Small cafe owner",
-    "user_desc": "One cafe, 20 tables, decides menu, prices and staffing week to week.",
-    "mission": "Web app",
-    "mission_desc": "A website your user opens in a browser.",
+    "dataset": "Electricity use",
+    "dataset_desc": "Real hourly smart-meter data from 84 homes in Mathura and Bareilly, UP, 2019-2021: use, voltage and power cuts.",
+    "dataset_url": "/datasets/bb-power-ae2f29.zip",
+    "target_user": "Retired army officer",
+    "user_desc": "Disciplined, curious, has free time and opinions, distrusts flashy apps.",
+    "mission": "Alerts service",
+    "mission_desc": "Reaches out to your user at the right moment (SMS, email or push).",
     "curveball": "One-minute experience",
     "curveball_desc": "Deliver the value within 60 seconds of opening it."
   },
   {
-    "dataset": "Household electricity use",
-    "dataset_desc": "Smart-meter readings: appliance-level power use by hour.",
-    "dataset_url": null,
-    "target_user": "Night-shift nurse",
-    "user_desc": "Works 12-hour nights, eats at odd hours, commutes when the city is empty.",
-    "mission": "Alerts service",
-    "mission_desc": "Reaches out to your user at the right moment (SMS, email or push).",
-    "curveball": "Multilingual",
-    "curveball_desc": "Serve users in at least two languages."
-  },
-  {
-    "dataset": "City bus routes & timings",
-    "dataset_desc": "Bus routes, stops and scheduled timings for a metro bus network.",
-    "dataset_url": null,
+    "dataset": "Chennai buses, metro & trains",
+    "dataset_desc": "Real Chennai transit network: every MTC bus route, stop and timetable plus Metro and suburban rail, with Metro ridership.",
+    "dataset_url": "/datasets/bb-bus-f27be7.zip",
     "target_user": "Wheelchair user",
     "user_desc": "Commutes in the city daily, plans routes around ramps, lifts and crowds.",
     "mission": "Mobile-first web app",
     "mission_desc": "Built for a phone screen first; installable is a bonus.",
-    "curveball": "Explain it to a 10-year-old",
-    "curveball_desc": "Extreme simplicity in words, flow and output."
+    "curveball": "One-hand operation",
+    "curveball_desc": "Usable with one hand, start to finish."
   },
   {
-    "dataset": "City bus routes & timings",
-    "dataset_desc": "Bus routes, stops and scheduled timings for a metro bus network.",
-    "dataset_url": null,
+    "dataset": "Chennai buses, metro & trains",
+    "dataset_desc": "Real Chennai transit network: every MTC bus route, stop and timetable plus Metro and suburban rail, with Metro ridership.",
+    "dataset_url": "/datasets/bb-bus-f27be7.zip",
     "target_user": "Tourist who doesn't speak Tamil",
     "user_desc": "Visiting Chennai for a week, wants to see, eat and move around confidently.",
     "mission": "Kiosk app",
@@ -352,9 +297,9 @@
     "curveball_desc": "Must work in a regional language."
   },
   {
-    "dataset": "City bus routes & timings",
-    "dataset_desc": "Bus routes, stops and scheduled timings for a metro bus network.",
-    "dataset_url": null,
+    "dataset": "Chennai buses, metro & trains",
+    "dataset_desc": "Real Chennai transit network: every MTC bus route, stop and timetable plus Metro and suburban rail, with Metro ridership.",
+    "dataset_url": "/datasets/bb-bus-f27be7.zip",
     "target_user": "Auto-rickshaw driver",
     "user_desc": "Owns one auto, works long shifts, wants more rides and less waiting.",
     "mission": "Alerts service",
@@ -363,9 +308,9 @@
     "curveball_desc": "Must work on 2G-level speeds."
   },
   {
-    "dataset": "Library catalogue & loans",
-    "dataset_desc": "Books with genres and authors, plus who borrowed what and when.",
-    "dataset_url": null,
+    "dataset": "Library books & borrowing",
+    "dataset_desc": "Real: 220 Tamil, English and Hindi books, plus monthly borrowing of 2,800 children's and teen titles at a big public library.",
+    "dataset_url": "/datasets/bb-books-36eaa1.zip",
     "target_user": "Library volunteer",
     "user_desc": "Helps run a community library, wants more people reading, especially kids.",
     "mission": "Kiosk app",
@@ -374,69 +319,14 @@
     "curveball_desc": "No meaning carried by colour alone."
   },
   {
-    "dataset": "Library catalogue & loans",
-    "dataset_desc": "Books with genres and authors, plus who borrowed what and when.",
-    "dataset_url": null,
+    "dataset": "Library books & borrowing",
+    "dataset_desc": "Real: 220 Tamil, English and Hindi books, plus monthly borrowing of 2,800 children's and teen titles at a big public library.",
+    "dataset_url": "/datasets/bb-books-36eaa1.zip",
     "target_user": "School teacher",
     "user_desc": "Teaches 40 kids per class, little prep time, wants to make lessons stick.",
     "mission": "Game or quiz",
     "mission_desc": "A playable experience your user wants to come back to.",
     "curveball": "Multilingual",
     "curveball_desc": "Serve users in at least two languages."
-  },
-  {
-    "dataset": "Library catalogue & loans",
-    "dataset_desc": "Books with genres and authors, plus who borrowed what and when.",
-    "dataset_url": null,
-    "target_user": "Class 10 student",
-    "user_desc": "Board exams in three months, easily distracted, parents watching closely.",
-    "mission": "Browser extension",
-    "mission_desc": "Adds help right inside the websites your user already visits.",
-    "curveball": "No notifications",
-    "curveball_desc": "Find another way to bring the user back."
-  },
-  {
-    "dataset": "Fuel prices",
-    "dataset_desc": "Daily petrol, diesel and CNG prices across Indian cities.",
-    "dataset_url": null,
-    "target_user": "Cab driver",
-    "user_desc": "Works with ride apps, pays for fuel himself, chooses where to wait for rides.",
-    "mission": "Voice assistant",
-    "mission_desc": "Your user talks to it and it talks back.",
-    "curveball": "No screens allowed",
-    "curveball_desc": "Think voice-first. The user never looks at a display."
-  },
-  {
-    "dataset": "Fuel prices",
-    "dataset_desc": "Daily petrol, diesel and CNG prices across Indian cities.",
-    "dataset_url": null,
-    "target_user": "Wedding planner",
-    "user_desc": "Plans 3 weddings a month, juggles vendors, dates and families' moods.",
-    "mission": "Browser extension",
-    "mission_desc": "Adds help right inside the websites your user already visits.",
-    "curveball": "Works offline",
-    "curveball_desc": "No internet dependency once it is on the device."
-  },
-  {
-    "dataset": "Public health facilities",
-    "dataset_desc": "Hospitals and clinics with services, beds, timings and location.",
-    "dataset_url": null,
-    "target_user": "New parent",
-    "user_desc": "Sleep-deprived, juggling a baby and a job, wants quick reassurance not lectures.",
-    "mission": "WhatsApp or Telegram bot",
-    "mission_desc": "Lives inside a messaging app your user already has.",
-    "curveball": "User has low literacy",
-    "curveball_desc": "Icons, audio and very simple words."
-  },
-  {
-    "dataset": "Public health facilities",
-    "dataset_desc": "Hospitals and clinics with services, beds, timings and location.",
-    "dataset_url": null,
-    "target_user": "Pharmacy owner",
-    "user_desc": "Runs a medical shop, stocks hundreds of items, customers ask for advice.",
-    "mission": "Kiosk app",
-    "mission_desc": "A touch screen in a public place: big buttons, walk-up use.",
-    "curveball": "User is colour blind",
-    "curveball_desc": "No meaning carried by colour alone."
   }
 ]
