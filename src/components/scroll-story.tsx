@@ -9,6 +9,7 @@
  *  03 Six hours      vertical scroll drives a sideways timeline; cards tilt as they pass
  *  04 Snowball twist an envelope turns, opens and lets its card rise out
  *  05 Ground rules   the rules tick in one by one; what to submit and what to bring
+ *  06 Prizes        sponsor prizes and logos
  *  End               words light up, then the lever (= login) button
  */
 
@@ -19,6 +20,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { AppWindow, ArrowRight, Database, FolderGit2, Laptop, Link2, NotebookPen, UserRound } from "lucide-react";
 import { SnowCap } from "./brand";
+import { PrizesSection } from "./sponsors";
 import { Tree } from "./scenery";
 import { DECOYS } from "@/lib/decoys";
 import { RULES, TIMELINE } from "@/lib/event";
@@ -357,6 +359,9 @@ export function ScrollStory() {
           </div>
         </div>
       </section>
+
+      {/* 06 prizes and sponsors */}
+      <PrizesSection />
 
       {/* end */}
       <section id="s-end" className="relative flex min-h-dvh flex-col items-center justify-center bg-forest px-6 py-24 text-cream">

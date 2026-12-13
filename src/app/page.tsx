@@ -9,6 +9,7 @@ import { Header } from "@/components/header";
 import { SlotMachine } from "@/components/slot-machine";
 import { BRIEF_REELS } from "@/components/reels";
 import { ScrollStory } from "@/components/scroll-story";
+import { SponsorFooter } from "@/components/sponsors";
 import { Moon, Stars, Village } from "@/components/night";
 import { SmoothScroll } from "@/components/smooth-scroll";
 
@@ -89,6 +90,7 @@ export default function Home() {
       </div>
 
       <ScrollStory />
+      <SponsorFooter />
     </main>
   );
 }
