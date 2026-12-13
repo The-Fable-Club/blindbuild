@@ -19,7 +19,8 @@ Admins clicking **View as team** see the team pages as the `TEST` team. Its spin
 
 ## How the draw works
 
-- `db/combos.json` holds 40 pre-made briefs (dataset, user, format, twist; the twist is stored as `curveball`, the format as `mission`). Each user appears only once. Edit `scripts/make-combos.mjs` and rerun it, or edit briefs on `/admin` on the day.
+- `db/combos.json` holds 30 pre-made briefs across 12 datasets (dataset, user, format, twist; the twist is stored as `curveball`, the format as `mission`). Each user appears only once.
+- The 12 dataset zips are in `public/datasets/`, and each brief links to its zip. See `datasets/README.md` for what each one contains and how to rebuild them. Edit `scripts/make-combos.mjs` and rerun it, or edit briefs on `/admin` on the day.
 - A spin hands the team a random brief that no other team holds. Spins run one at a time behind a Postgres advisory lock, and a unique index backs this up, so two teams can't get the same brief.
 - On a respin, the first brief goes back into the pool for other teams, but never back to the same team.
 - **Close draw** locks every team on whatever it currently holds.
@@ -56,7 +57,8 @@ To start fresh, stop the server and delete `.data/`.
 2. Run:
    ```bash
    node scripts/setup.mjs migrate          # creates schema blindbuild (RLS on, no public access)
-   node scripts/setup.mjs combos           # loads the 40 briefs
+   node scripts/setup.mjs combos           # loads the 30 briefs (into an empty table)
+   node scripts/setup.mjs combos --replace # swaps out briefs already loaded (refused once a real team has spun)
    node scripts/setup.mjs formats          # later: copy edited formats from db/combos.json into the database
    node scripts/setup.mjs admin <name>     # one per organiser; prints the password
    node scripts/setup.mjs test-team

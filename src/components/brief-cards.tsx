@@ -33,7 +33,7 @@ export function BriefCards({ brief, dim = false }: { brief: Brief; dim?: boolean
           {c.k === "DATASET" && (
             <div className="mt-auto pt-5">
               {c.url ? (
-                <a href={c.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-clay px-4 py-2 text-sm font-semibold text-white transition-colors duration-500 hover:bg-clay-2">
+                <a href={c.url} download target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-clay px-4 py-2 text-sm font-semibold text-white transition-colors duration-500 hover:bg-clay-2">
                   <Download className="size-4" /> Download dataset
                 </a>
               ) : (
