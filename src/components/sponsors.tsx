@@ -22,13 +22,33 @@ export function SponsorLogo({ s, dark, height = 22 }: { s: Sponsor; dark?: boole
   );
 }
 
+/** "Powered by" bar: both sponsors, same logo height, near the top of every page. */
+export function PoweredBy({ dark = true, className = "" }: { dark?: boolean; className?: string }) {
+  return (
+    <div className={`relative z-20 mx-auto flex w-full max-w-6xl flex-wrap items-center justify-center gap-x-1 gap-y-1 px-4 md:justify-start md:gap-x-2 md:px-8 ${className}`}>
+      <span className={`mr-1 hidden text-[10px] font-bold tracking-label min-[380px]:inline ${dark ? "text-cream/60" : "text-muted"}`}>POWERED BY</span>
+      {SPONSORS.map((s) => (
+        <span key={s.id} className="contents">
+          {/* smaller on phones so both fit on one line; clear space still equals the logo height */}
+          <span className="md:hidden">
+            <SponsorLogo s={s} dark={dark} height={12} />
+          </span>
+          <span className="hidden md:inline">
+            <SponsorLogo s={s} dark={dark} height={18} />
+          </span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
 /** Landing page: what the sponsors give, and who they are. */
-export function PrizesSection() {
+export function PrizesSection({ n = "02" }: { n?: string }) {
   return (
     <section id="prizes" className="relative overflow-hidden bg-forest px-5 py-28 text-cream">
       <div className="mx-auto max-w-6xl">
         <div className="flex items-center gap-3 text-xs font-bold tracking-label text-peach">
-          <span>06</span>
+          <span>{n}</span>
           <span className="h-px w-8 bg-peach/60" />
           <span>PRIZES AND SPONSORS</span>
         </div>
@@ -124,7 +144,9 @@ export function SponsorPerks() {
       </div>
       <div className="mt-6 grid gap-6 lg:grid-cols-[1.2fr_1fr]">
         <div className="card p-6">
-          <SponsorLogo s={el} height={18} />
+          <div className="-mx-4 -mt-4">
+            <SponsorLogo s={el} height={18} />
+          </div>
           <h3 className="mt-1 font-display text-xl font-bold">A free month of ElevenLabs Creator</h3>
           <p className="mt-1 text-sm text-muted">For everyone taking part. Codes should be ready around the start of the event.</p>
           <ol className="mt-4 list-decimal space-y-1.5 pl-5 text-sm">
@@ -149,7 +171,12 @@ export function SponsorPerks() {
           </div>
         </div>
         <div className="card p-6">
-          <h3 className="font-display text-xl font-bold">Prizes</h3>
+          <div className="-mx-4 -mt-4 flex flex-wrap">
+            {SPONSORS.map((s) => (
+              <SponsorLogo key={s.id} s={s} height={18} />
+            ))}
+          </div>
+          <h3 className="mt-1 font-display text-xl font-bold">Prizes</h3>
           <ul className="mt-3 divide-y divide-line text-sm">
             {PRIZES.filter((p) => p.who !== "Everyone who takes part").map((p) => (
               <li key={p.who} className="py-2.5">
