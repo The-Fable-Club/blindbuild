@@ -192,7 +192,7 @@ function Spin() {
         ) : (
           <>
             <div className="mt-12 flex justify-center">
-              <motion.div ref={machine} animate={{ scale: focus ? 1.04 : 1 }} transition={{ type: "spring", stiffness: 180, damping: 16 }} className={`relative ${focus ? "z-50" : ""}`}>
+              <motion.div ref={machine} animate={{ scale: focus ? 1.04 : 1 }} transition={{ type: "spring", stiffness: 180, damping: 16 }} className={`relative md:pl-16 ${focus ? "z-50" : ""}`}>
                 <motion.div
                   aria-hidden
                   animate={{ opacity: focus ? 1 : 0 }}
