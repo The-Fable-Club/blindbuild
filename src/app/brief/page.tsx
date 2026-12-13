@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Check, CheckCircle2, FolderGit2, Link2, Loader2, Send, Zap } from "lucide-react";
+import { Check, CheckCircle2, Users, FolderGit2, Link2, Loader2, Send, Zap } from "lucide-react";
 import { Snow } from "@/components/snow";
 import { Scenery } from "@/components/scenery";
 import { AdminBanner, Header } from "@/components/header";
@@ -11,6 +11,7 @@ import { BriefCards } from "@/components/brief-cards";
 import { Burst } from "@/components/burst";
 import { Loading } from "@/components/loading";
 import { Candle } from "@/components/candle";
+import { SponsorFooter, SponsorPerks } from "@/components/sponsors";
 import { Stocking } from "@/components/stocking";
 import { CurveballLetter, type LetterState } from "@/components/curveball-letter";
 import { preloadBells, sleighBells } from "@/lib/sfx";
@@ -96,9 +97,12 @@ function BriefView() {
           <Timeline />
         </div>
 
+        <SponsorPerks />
+
         <Judging />
       </section>
       <Scenery className="mt-10" />
+      <SponsorFooter dark={false} />
     </main>
   );
 }
@@ -238,6 +242,7 @@ function Submission({ data, onSaved }: { data: TeamView; onSaved: () => Promise<
   const [repoUrl, setRepo] = useState(data.submission?.repoUrl ?? "");
   const [demoUrl, setDemo] = useState(data.submission?.demoUrl ?? "");
   const [note, setNote] = useState(data.submission?.note ?? "");
+  const [github, setGithub] = useState(data.submission?.githubUsernames ?? "");
   const [busy, setBusy] = useState(false);
   const [drop, setDrop] = useState(0);
   const words = note.trim().split(/\s+/).filter(Boolean).length;
@@ -247,7 +252,7 @@ function Submission({ data, onSaved }: { data: TeamView; onSaved: () => Promise<
     e.preventDefault();
     setBusy(true);
     try {
-      await api("/api/team/submit", { repoUrl: repoUrl.trim(), demoUrl: demoUrl.trim(), note });
+      await api("/api/team/submit", { repoUrl: repoUrl.trim(), demoUrl: demoUrl.trim(), note, githubUsernames: github });
       setDrop((d) => d + 1);
       setTimeout(() => sleighBells(1500), 900);
       toast(data.submission ? "Submission updated" : "Submitted! You can still edit until the deadline.", "good");
@@ -287,6 +292,11 @@ function Submission({ data, onSaved }: { data: TeamView; onSaved: () => Promise<
           <span className="flex items-center gap-2 text-sm font-semibold"><Link2 className="size-4" /> Deployment link</span>
           <span className="text-xs text-muted">A live, working URL of your product.</span>
           <input value={demoUrl} onChange={(e) => setDemo(e.target.value)} placeholder="https://…" className="field mt-1.5" required />
+        </label>
+        <label className="block">
+          <span className="flex items-center gap-2 text-sm font-semibold"><Users className="size-4" /> GitHub usernames of every member</span>
+          <span className="text-xs text-muted">Separated by commas. Sponsor prizes are sent to these accounts.</span>
+          <input value={github} onChange={(e) => setGithub(e.target.value)} placeholder="e.g. asha-dev, ravi07" autoComplete="off" className="field mt-1.5" required />
         </label>
         <label className="block">
           <span className="text-sm font-semibold">What it does and how AI is used</span>
