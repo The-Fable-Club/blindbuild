@@ -37,7 +37,7 @@ type TeamRow = {
   spunAt: string | null;
   submitExtension: string | null;
   combo: Combo | null;
-  submission: { repoUrl: string; demoUrl: string; note: string; submittedAt: string | null; updatedAt: string | null } | null;
+  submission: { repoUrl: string; demoUrl: string; note: string; githubUsernames: string; submittedAt: string | null; updatedAt: string | null } | null;
 };
 type Overview = {
   username: string;
@@ -355,6 +355,7 @@ function TeamDetail({ t, act }: { t: TeamRow; act: (b: Record<string, unknown>, 
             <a className="block truncate text-clay underline" href={t.submission.repoUrl} target="_blank" rel="noreferrer">{t.submission.repoUrl}</a>
             <a className="block truncate text-clay underline" href={t.submission.demoUrl} target="_blank" rel="noreferrer">{t.submission.demoUrl}</a>
             <p className="mt-1 text-muted">{t.submission.note}</p>
+            {t.submission.githubUsernames && <p className="mt-1 text-xs text-muted">GitHub: {t.submission.githubUsernames}</p>}
           </div>
         )}
         <div className="text-xs text-muted">
@@ -418,8 +419,8 @@ function SmallBtn({ children, onClick, danger }: { children: React.ReactNode; on
 function Submissions({ teams }: { teams: TeamRow[] }) {
   const done = teams.filter((t) => t.submission);
   const exportCsv = () => {
-    const head = ["team_id", "team", "members", "dataset", "user", "format", "twist", "repo", "demo", "note", "submitted_at"];
-    const rows = teams.map((t) => [t.id, t.name, t.members.join("; "), t.combo?.dataset, t.combo?.target_user, t.combo?.mission, t.combo?.curveball, t.submission?.repoUrl, t.submission?.demoUrl, t.submission?.note, t.submission?.updatedAt]);
+    const head = ["team_id", "team", "members", "github_usernames", "dataset", "user", "format", "twist", "repo", "demo", "note", "submitted_at"];
+    const rows = teams.map((t) => [t.id, t.name, t.members.join("; "), t.submission?.githubUsernames, t.combo?.dataset, t.combo?.target_user, t.combo?.mission, t.combo?.curveball, t.submission?.repoUrl, t.submission?.demoUrl, t.submission?.note, t.submission?.updatedAt]);
     const csv = [head, ...rows].map((r) => r.map((c) => `"${String(c ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));

@@ -37,7 +37,7 @@ type ComboRow = {
   curveball_desc: string;
 };
 type StateRow = { draw_open: boolean; draw_closed: boolean; submit_deadline: string | Date };
-type SubmissionRow = { team_id: string; repo_url: string; demo_url: string; note: string; submitted_at: string | Date; updated_at: string | Date };
+type SubmissionRow = { team_id: string; repo_url: string; demo_url: string; note: string; github_usernames: string; submitted_at: string | Date; updated_at: string | Date };
 
 const iso = (d: string | Date | null) => (d == null ? null : new Date(d).toISOString());
 
@@ -83,10 +83,10 @@ export async function getTestTeamId() {
 export async function getTeamView(teamId: string) {
   const db = await getDb();
   // One round trip: team + brief + state + submission. This is what every team polls.
-  const [r] = await db.query<TeamRow & StateRow & Partial<ComboRow> & { s_repo: string | null; s_demo: string | null; s_note: string | null; s_at: string | Date | null; s_up: string | Date | null }>(
+  const [r] = await db.query<TeamRow & StateRow & Partial<ComboRow> & { s_repo: string | null; s_demo: string | null; s_note: string | null; s_gh: string | null; s_at: string | Date | null; s_up: string | Date | null }>(
     `select t.*, st.draw_open, st.draw_closed, st.submit_deadline,
             c.dataset, c.dataset_desc, c.dataset_url, c.target_user, c.user_desc, c.mission, c.mission_desc, c.curveball, c.curveball_desc,
-            s.repo_url as s_repo, s.demo_url as s_demo, s.note as s_note, s.submitted_at as s_at, s.updated_at as s_up
+            s.repo_url as s_repo, s.demo_url as s_demo, s.note as s_note, s.github_usernames as s_gh, s.submitted_at as s_at, s.updated_at as s_up
        from blindbuild.teams t
        cross join blindbuild.state st
        left join blindbuild.combos c on c.id = t.combo_id
@@ -98,7 +98,7 @@ export async function getTeamView(teamId: string) {
   const t = r;
   const state = r;
   const c = r.combo_id ? (r as unknown as ComboRow) : null;
-  const sub = r.s_repo ? { repo_url: r.s_repo, demo_url: r.s_demo!, note: r.s_note!, submitted_at: r.s_at!, updated_at: r.s_up! } : null;
+  const sub = r.s_repo ? { repo_url: r.s_repo, demo_url: r.s_demo!, note: r.s_note!, github_usernames: r.s_gh ?? "", submitted_at: r.s_at!, updated_at: r.s_up! } : null;
   const deadline = iso(t.submit_extension ?? state.submit_deadline)!;
   return {
     team: {
@@ -115,7 +115,7 @@ export async function getTeamView(teamId: string) {
     brief: c ? brief(c) : null,
     // The curveball text only leaves the server once the team pulls its lever.
     curveball: c && t.curveball_revealed ? { name: c.curveball, desc: c.curveball_desc } : null,
-    submission: sub ? { repoUrl: sub.repo_url, demoUrl: sub.demo_url, note: sub.note, submittedAt: iso(sub.submitted_at), updatedAt: iso(sub.updated_at) } : null,
+    submission: sub ? { repoUrl: sub.repo_url, demoUrl: sub.demo_url, note: sub.note, githubUsernames: sub.github_usernames, submittedAt: iso(sub.submitted_at), updatedAt: iso(sub.updated_at) } : null,
     state: { drawOpen: state.draw_open, drawClosed: state.draw_closed },
     deadline,
     now: new Date().toISOString(),
@@ -188,7 +188,7 @@ export async function revealCurveball(teamId: string) {
   return { name: r.curveball, desc: r.curveball_desc };
 }
 
-export async function submit(teamId: string, data: { repoUrl: string; demoUrl: string; note: string }) {
+export async function submit(teamId: string, data: { repoUrl: string; demoUrl: string; note: string; githubUsernames: string }) {
   const db = await getDb();
   const [t] = await db.query<TeamRow>(`select * from blindbuild.teams where id = $1`, [teamId]);
   if (!t?.combo_id) throw new GameError("Spin for your brief first.");
@@ -196,9 +196,10 @@ export async function submit(teamId: string, data: { repoUrl: string; demoUrl: s
   const deadline = new Date(t.submit_extension ?? s.submit_deadline);
   if (Date.now() > deadline.getTime()) throw new GameError("Submissions are closed.");
   await db.query(
-    `insert into blindbuild.submissions (team_id, repo_url, demo_url, note) values ($1,$2,$3,$4)
-     on conflict (team_id) do update set repo_url = excluded.repo_url, demo_url = excluded.demo_url, note = excluded.note, updated_at = now()`,
-    [teamId, data.repoUrl, data.demoUrl, data.note],
+    `insert into blindbuild.submissions (team_id, repo_url, demo_url, note, github_usernames) values ($1,$2,$3,$4,$5)
+     on conflict (team_id) do update set repo_url = excluded.repo_url, demo_url = excluded.demo_url, note = excluded.note,
+       github_usernames = excluded.github_usernames, updated_at = now()`,
+    [teamId, data.repoUrl, data.demoUrl, data.note, data.githubUsernames],
   );
 }
 
@@ -233,7 +234,7 @@ export async function adminOverview() {
         spunAt: iso(t.spun_at),
         submitExtension: iso(t.submit_extension),
         combo: c ?? null,
-        submission: s ? { repoUrl: s.repo_url, demoUrl: s.demo_url, note: s.note, submittedAt: iso(s.submitted_at), updatedAt: iso(s.updated_at) } : null,
+        submission: s ? { repoUrl: s.repo_url, demoUrl: s.demo_url, note: s.note, githubUsernames: s.github_usernames ?? "", submittedAt: iso(s.submitted_at), updatedAt: iso(s.updated_at) } : null,
       };
     }),
     combos: combos.map((c) => ({ ...c, heldBy: holder.get(c.id) ?? null })),
