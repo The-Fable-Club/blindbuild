@@ -44,21 +44,50 @@ async function execMulti(q: Q, sql: string) {
 
 async function makePostgres(url: string): Promise<Db> {
   const { default: postgres } = await import("postgres");
-  // Supabase transaction pooler (port 6543): connections go back to the pool after every
-  // transaction, so paused serverless instances can't hold them. It needs prepare:false and
-  // no pipelining (max_pipeline:1), otherwise parallel queries hang.
-  const sql = postgres(url, { prepare: false, max: 2, max_pipeline: 1, idle_timeout: 10, connect_timeout: 15 });
+  type Sql = ReturnType<typeof postgres>;
   type Unsafe = { unsafe: (t: string, p?: never[]) => Promise<unknown> & { simple: () => Promise<unknown> } };
+
+  // Serverless instances get paused between requests and can't run timers while
+  // paused, so a pooled connection would stay open (and count against Supabase's
+  // pooler limit) until the instance dies. Instead: open a client when work
+  // starts, and close it as soon as nothing is running.
+  // Transaction pooler (port 6543) needs prepare:false and no pipelining.
+  let client: Sql | null = null;
+  let inFlight = 0;
+  const acquire = () => {
+    inFlight++;
+    client ??= postgres(url, { prepare: false, max: 2, max_pipeline: 1, idle_timeout: 5, connect_timeout: 15 });
+    return client;
+  };
+  const release = () => {
+    if (--inFlight > 0) return;
+    // Wait one tick so a request's next query (after an await) reuses the
+    // client; then close before the response is sent and the instance pauses.
+    setImmediate(() => {
+      if (inFlight > 0 || !client) return;
+      const done = client;
+      client = null;
+      void done.end({ timeout: 2 }).catch(() => {});
+    });
+  };
+  const run = async <T,>(fn: (sql: Sql) => Promise<T>) => {
+    const sql = acquire();
+    try {
+      return await fn(sql);
+    } finally {
+      release();
+    }
+  };
+
   const wrap = (s: Unsafe): Q & { __multi: (t: string) => Promise<void> } => ({
     query: async <T,>(text: string, params: unknown[] = []) => (await s.unsafe(text, params as never[])) as unknown as T[],
     __multi: async (text: string) => {
       await s.unsafe(text).simple();
     },
   });
-  const base = wrap(sql as unknown as Unsafe);
   return {
-    ...base,
-    tx: <T,>(fn: (q: Q) => Promise<T>) => sql.begin((t) => fn(wrap(t as unknown as Unsafe))) as Promise<T>,
+    query: <T,>(text: string, params: unknown[] = []) => run((sql) => wrap(sql as unknown as Unsafe).query<T>(text, params)),
+    tx: <T,>(fn: (q: Q) => Promise<T>) => run((sql) => sql.begin((t) => fn(wrap(t as unknown as Unsafe))) as Promise<T>),
   };
 }
 
