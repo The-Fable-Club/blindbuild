@@ -8,6 +8,7 @@ import { Snow } from "@/components/snow";
 import { Moon, Stars, Village } from "@/components/night";
 import { SleighLayer, type SleighHandle } from "@/components/sleigh";
 import { SoundToggle } from "@/components/sound-toggle";
+import { PoweredBy } from "@/components/sponsors";
 import { preloadBells, sleighBells } from "@/lib/sfx";
 import { AdminBanner, Header } from "@/components/header";
 import { SlotMachine } from "@/components/slot-machine";
@@ -161,7 +162,7 @@ function Spin() {
     <main className="relative min-h-dvh overflow-hidden bg-forest text-cream">
       <Snow dark density={0.8} />
       <Stars count={60} />
-      <Moon ref={moon} className={`absolute top-36 right-[5%] size-14 md:top-28 md:right-[9%] md:size-24 ${focus ? "z-50" : "z-0"}`} />
+      <Moon ref={moon} className={`absolute top-48 right-[5%] size-14 md:top-28 md:right-[9%] md:size-24 ${focus ? "z-50" : "z-0"}`} />
       <Burst fire={burst} />
       <SleighLayer ref={sleigh} />
       <AnimatePresence>
@@ -169,6 +170,7 @@ function Spin() {
       </AnimatePresence>
       {data.viewingAsAdmin && <AdminBanner onReset={resetTest} />}
       <Header dark team={team} right={<SoundToggle className="border-cream/20 bg-cream/5 text-cream/70 hover:text-peach" />} />
+      <PoweredBy className="-mt-3 mb-2" />
 
       <section className={`relative mx-auto max-w-6xl px-5 pb-10 md:px-8 ${focus ? "" : "z-10"}`}>
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }} className="text-center">
