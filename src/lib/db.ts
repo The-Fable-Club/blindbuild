@@ -44,8 +44,11 @@ async function execMulti(q: Q, sql: string) {
 
 async function makePostgres(url: string): Promise<Db> {
   const { default: postgres } = await import("postgres");
-  // prepare:false keeps it working behind Supabase's transaction pooler.
-  const sql = postgres(url, { prepare: false, max: 5, idle_timeout: 20, connect_timeout: 15 });
+  // prepare:false: safe behind any Supabase pooler.
+  // Supabase session pooler (port 5432) has a pool of 15 on the free plan, shared by every
+  // running copy of the site, so each copy keeps at most 2. (Transaction mode, port 6543,
+  // hangs with postgres.js pipelining, so stay on session mode.)
+  const sql = postgres(url, { prepare: false, max: 2, idle_timeout: 10, connect_timeout: 15 });
   type Unsafe = { unsafe: (t: string, p?: never[]) => Promise<unknown> & { simple: () => Promise<unknown> } };
   const wrap = (s: Unsafe): Q & { __multi: (t: string) => Promise<void> } => ({
     query: async <T,>(text: string, params: unknown[] = []) => (await s.unsafe(text, params as never[])) as unknown as T[],
