@@ -115,7 +115,14 @@ export function ScrollStory() {
         .fromTo("#env", { rotateY: -70, rotateX: 20, scale: 0.7, y: 80 }, { rotateY: 0, rotateX: 0, scale: 1, y: 0, duration: 1, ease: "power2.out" }, 0)
         .to("#env", { rotateZ: -4, duration: 0.15, yoyo: true, repeat: 3, ease: "sine.inOut" }, 1)
         .to("#env-seal", { scale: 0, opacity: 0, duration: 0.3 }, 1.6)
+        // #env is 3D, so pieces stack by depth: card behind the pocket, flap in
+        // front while closed, then behind the card once it opens.
+        .set("#env-card", { z: 1 }, 0)
+        .set("#env-pocket", { z: 2 }, 0)
+        .set("#env-flap", { z: 3 }, 0)
+        .set("#env-seal", { z: 4 }, 0)
         .to("#env-flap", { rotateX: 180, duration: 0.7, ease: "power2.inOut" }, 1.8)
+        .set("#env-flap", { z: -1 }, 2.15)
         .fromTo("#env-card", { y: 0 }, { y: -170, duration: 0.9, ease: "power3.out" }, 2.3)
         .fromTo("#curve-copy", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.6 }, 2.5);
       gsap.utils.toArray<HTMLElement>(".cb-chip").forEach((chip, i) => {
@@ -294,7 +301,7 @@ export function ScrollStory() {
                 <span className="text-[10px] font-bold tracking-label text-peach">YOUR SNOWBALL TWIST</span>
                 <span className="font-display text-2xl font-bold">Slow internet only</span>
               </div>
-              <div className="absolute inset-0 rounded-2xl bg-paper shadow-[0_24px_50px_-20px_rgba(30,38,33,0.5)]" style={{ background: "linear-gradient(155deg, #fbf8f4 49.5%, #efe5d9 50%), #fbf8f4" }} />
+              <div id="env-pocket" className="absolute inset-0 rounded-2xl bg-paper shadow-[0_24px_50px_-20px_rgba(30,38,33,0.5)]" style={{ background: "linear-gradient(155deg, #fbf8f4 49.5%, #efe5d9 50%), #fbf8f4" }} />
               <div id="env-flap" className="absolute inset-x-0 top-0 h-1/2 origin-top" style={{ transformStyle: "preserve-3d" }}>
                 <div className="h-full w-full bg-cream-2" style={{ clipPath: "polygon(0 0, 100% 0, 50% 100%)" }} />
               </div>
