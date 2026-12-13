@@ -1,0 +1,227 @@
+Nayakan|1987|Tamil|Crime;Drama|Mani Ratnam
+Mouna Ragam|1986|Tamil|Romance;Drama|Mani Ratnam
+Roja|1992|Tamil|Romance;Thriller|Mani Ratnam
+Thevar Magan|1992|Tamil|Drama|Bharathan
+Bombay|1995|Tamil|Romance;Drama|Mani Ratnam
+Baasha|1995|Tamil|Action;Drama|Suresh Krissna
+Indian|1996|Tamil|Action;Drama|S. Shankar
+Padayappa|1999|Tamil|Action;Drama|K. S. Ravikumar
+Mudhalvan|1999|Tamil|Political;Drama|S. Shankar
+Michael Madana Kama Rajan|1990|Tamil|Comedy|Singeetam Srinivasa Rao
+Alaipayuthey|2000|Tamil|Romance;Drama|Mani Ratnam
+Minnale|2001|Tamil|Romance|Gautham Vasudev Menon
+Kannathil Muthamittal|2002|Tamil|Drama|Mani Ratnam
+Panchathanthiram|2002|Tamil|Comedy|K. S. Ravikumar
+Anbe Sivam|2003|Tamil|Drama;Comedy|Sundar C.
+Pithamagan|2003|Tamil|Drama|Bala
+Kaadhal|2004|Tamil|Romance;Drama|Balaji Sakthivel
+Ghajini|2005|Tamil|Action;Thriller|A. R. Murugadoss
+Pudhupettai|2006|Tamil|Crime;Action|Selvaraghavan
+Vettaiyaadu Vilaiyaadu|2006|Tamil|Crime;Thriller|Gautham Vasudev Menon
+Paruthiveeran|2007|Tamil|Drama|Ameer
+Subramaniapuram|2008|Tamil|Crime;Drama|Sasikumar
+Vaaranam Aayiram|2008|Tamil|Drama;Romance|Gautham Vasudev Menon
+Enthiran|2010|Tamil|Science Fiction;Action|S. Shankar
+Vinnaithaandi Varuvaayaa|2010|Tamil|Romance|Gautham Vasudev Menon
+Angadi Theru|2010|Tamil|Drama;Romance|Vasanthabalan
+Aadukalam|2011|Tamil|Drama|Vetrimaaran
+Mankatha|2011|Tamil|Action;Thriller|Venkat Prabhu
+Thuppakki|2012|Tamil|Action;Thriller|A. R. Murugadoss
+Pizza|2012|Tamil|Horror;Thriller|Karthik Subbaraj
+Naduvula Konjam Pakkatha Kaanom|2012|Tamil|Comedy|Balaji Tharaneetharan
+Soodhu Kavvum|2013|Tamil|Comedy;Crime|Nalan Kumarasamy
+Jigarthanda|2014|Tamil|Crime;Comedy|Karthik Subbaraj
+Madras|2014|Tamil|Drama;Action|Pa. Ranjith
+Kaaka Muttai|2015|Tamil|Drama;Family|M. Manikandan
+Visaranai|2015|Tamil|Crime;Drama|Vetrimaaran
+Theri|2016|Tamil|Action|Atlee
+Kabali|2016|Tamil|Action;Crime|Pa. Ranjith
+Aruvi|2017|Tamil|Drama|Arun Prabu Purushothaman
+Vikram Vedha|2017|Tamil|Crime;Thriller|Pushkar-Gayathri
+Theeran Adhigaaram Ondru|2017|Tamil|Action;Thriller|H. Vinoth
+Mersal|2017|Tamil|Action|Atlee
+Pariyerum Perumal|2018|Tamil|Drama|Mari Selvaraj
+Ratsasan|2018|Tamil|Thriller;Crime|Ram Kumar
+96|2018|Tamil|Romance;Drama|C. Prem Kumar
+Vada Chennai|2018|Tamil|Crime;Drama|Vetrimaaran
+Kaithi|2019|Tamil|Action;Thriller|Lokesh Kanagaraj
+Asuran|2019|Tamil|Action;Drama|Vetrimaaran
+Super Deluxe|2019|Tamil|Drama;Comedy|Thiagarajan Kumararaja
+Petta|2019|Tamil|Action|Karthik Subbaraj
+Sillu Karuppatti|2019|Tamil|Romance;Anthology|Halitha Shameem
+Oh My Kadavule|2020|Tamil|Romance;Fantasy|Ashwath Marimuthu
+Soorarai Pottru|2020|Tamil|Drama;Biography|Sudha Kongara
+Master|2021|Tamil|Action|Lokesh Kanagaraj
+Jai Bhim|2021|Tamil|Drama;Legal|T. J. Gnanavel
+Karnan|2021|Tamil|Drama;Action|Mari Selvaraj
+Sarpatta Parambarai|2021|Tamil|Sports;Drama|Pa. Ranjith
+Doctor|2021|Tamil|Comedy;Action|Nelson Dilipkumar
+Mandela|2021|Tamil|Comedy;Political|Madonne Ashwin
+Vikram|2022|Tamil|Action;Thriller|Lokesh Kanagaraj
+Ponniyin Selvan: I|2022|Tamil|Historical;Drama|Mani Ratnam
+Love Today|2022|Tamil|Romance;Comedy|Pradeep Ranganathan
+Gargi|2022|Tamil|Drama;Legal|Gautham Ramachandran
+Jailer|2023|Tamil|Action;Comedy|Nelson Dilipkumar
+Maaveeran|2023|Tamil|Action;Fantasy|Madonne Ashwin
+Viduthalai Part 1|2023|Tamil|Crime;Drama|Vetrimaaran
+Good Night|2023|Tamil|Comedy;Drama|Vinayak Chandrasekaran
+Parking|2023|Tamil|Thriller;Drama|Ramkumar Balakrishnan
+Leo|2023|Tamil|Action;Thriller|Lokesh Kanagaraj
+Maharaja|2024|Tamil|Thriller;Crime|Nithilan Saminathan
+Amaran|2024|Tamil|Biography;War|Rajkumar Periasamy
+Lubber Pandhu|2024|Tamil|Sports;Comedy|Tamizharasan Pachamuthu
+Meiyazhagan|2024|Tamil|Drama|C. Prem Kumar
+Dragon|2025|Tamil|Comedy;Drama|Ashwath Marimuthu
+Tourist Family|2025|Tamil|Comedy;Family|Abishan Jeevinth
+Magadheera|2009|Telugu|Fantasy;Romance|S. S. Rajamouli
+Eega|2012|Telugu|Fantasy;Action|S. S. Rajamouli
+Baahubali: The Beginning|2015|Telugu|Action;Fantasy|S. S. Rajamouli
+Baahubali 2: The Conclusion|2017|Telugu|Action;Fantasy|S. S. Rajamouli
+RRR|2022|Telugu|Action;Historical|S. S. Rajamouli
+Athadu|2005|Telugu|Action;Thriller|Trivikram Srinivas
+Pokiri|2006|Telugu|Action;Crime|Puri Jagannadh
+Pelli Choopulu|2016|Telugu|Romance;Comedy|Tharun Bhascker
+Arjun Reddy|2017|Telugu|Romance;Drama|Sandeep Reddy Vanga
+Rangasthalam|2018|Telugu|Drama;Action|Sukumar
+Mahanati|2018|Telugu|Biography;Drama|Nag Ashwin
+Ee Nagaraniki Emaindi|2018|Telugu|Comedy;Drama|Tharun Bhascker
+C/o Kancharapalem|2018|Telugu|Drama;Anthology|Venkatesh Maha
+Jersey|2019|Telugu|Sports;Drama|Gowtam Tinnanuri
+Agent Sai Srinivasa Athreya|2019|Telugu|Comedy;Mystery|Swaroop RSJ
+Ala Vaikunthapurramuloo|2020|Telugu|Comedy;Drama|Trivikram Srinivas
+Pushpa: The Rise|2021|Telugu|Action;Crime|Sukumar
+Sita Ramam|2022|Telugu|Romance;Period|Hanu Raghavapudi
+Balagam|2023|Telugu|Drama;Family|Venu Yeldandi
+Hanu-Man|2024|Telugu|Superhero;Fantasy|Prasanth Varma
+Kalki 2898 AD|2024|Telugu|Science Fiction;Action|Nag Ashwin
+Lucky Baskhar|2024|Telugu|Crime;Drama|Venky Atluri
+Kireedam|1989|Malayalam|Drama|Sibi Malayil
+Manichitrathazhu|1993|Malayalam|Horror;Thriller|Fazil
+Ustad Hotel|2012|Malayalam|Drama;Family|Anwar Rasheed
+Drishyam|2013|Malayalam|Thriller;Crime|Jeethu Joseph
+Bangalore Days|2014|Malayalam|Comedy;Drama|Anjali Menon
+Premam|2015|Malayalam|Romance;Comedy|Alphonse Puthren
+Charlie|2015|Malayalam|Romance;Drama|Martin Prakkat
+Maheshinte Prathikaaram|2016|Malayalam|Comedy;Drama|Dileesh Pothan
+Thondimuthalum Driksakshiyum|2017|Malayalam|Crime;Comedy|Dileesh Pothan
+Kumbalangi Nights|2019|Malayalam|Drama;Family|Madhu C. Narayanan
+Lucifer|2019|Malayalam|Action;Political|Prithviraj Sukumaran
+Android Kunjappan Version 5.25|2019|Malayalam|Science Fiction;Comedy|Ratheesh Balakrishnan Poduval
+The Great Indian Kitchen|2021|Malayalam|Drama|Jeo Baby
+Joji|2021|Malayalam|Crime;Drama|Dileesh Pothan
+Minnal Murali|2021|Malayalam|Superhero;Comedy|Basil Joseph
+Home|2021|Malayalam|Family;Drama|Rojin Thomas
+Jaya Jaya Jaya Jaya Hey|2022|Malayalam|Comedy;Drama|Vipin Das
+Romancham|2023|Malayalam|Horror;Comedy|Jithu Madhavan
+2018|2023|Malayalam|Drama;Disaster|Jude Anthany Joseph
+Manjummel Boys|2024|Malayalam|Survival;Thriller|Chidambaram
+Premalu|2024|Malayalam|Romance;Comedy|Girish A. D.
+Aavesham|2024|Malayalam|Action;Comedy|Jithu Madhavan
+Bramayugam|2024|Malayalam|Horror;Period|Rahul Sadasivan
+Lucia|2013|Kannada|Thriller;Science Fiction|Pawan Kumar
+Ulidavaru Kandanthe|2014|Kannada|Crime;Drama|Rakshit Shetty
+U Turn|2016|Kannada|Thriller;Mystery|Pawan Kumar
+Kirik Party|2016|Kannada|Comedy;Romance|Rishab Shetty
+KGF: Chapter 1|2018|Kannada|Action;Crime|Prashanth Neel
+Garuda Gamana Vrishabha Vahana|2021|Kannada|Crime;Drama|Raj B. Shetty
+KGF: Chapter 2|2022|Kannada|Action;Crime|Prashanth Neel
+Kantara|2022|Kannada|Action;Thriller|Rishab Shetty
+777 Charlie|2022|Kannada|Drama;Adventure|Kiranraj K.
+Sholay|1975|Hindi|Action;Adventure|Ramesh Sippy
+Dilwale Dulhania Le Jayenge|1995|Hindi|Romance|Aditya Chopra
+Lagaan|2001|Hindi|Sports;Drama|Ashutosh Gowariker
+Dil Chahta Hai|2001|Hindi|Comedy;Drama|Farhan Akhtar
+Munna Bhai M.B.B.S.|2003|Hindi|Comedy|Rajkumar Hirani
+Kal Ho Naa Ho|2003|Hindi|Romance;Drama|Nikkhil Advani
+Swades|2004|Hindi|Drama|Ashutosh Gowariker
+Rang De Basanti|2006|Hindi|Drama|Rakeysh Omprakash Mehra
+Taare Zameen Par|2007|Hindi|Drama;Family|Aamir Khan
+Chak De! India|2007|Hindi|Sports;Drama|Shimit Amin
+Jab We Met|2007|Hindi|Romance;Comedy|Imtiaz Ali
+3 Idiots|2009|Hindi|Comedy;Drama|Rajkumar Hirani
+Wake Up Sid|2009|Hindi|Comedy;Drama|Ayan Mukerji
+Udaan|2010|Hindi|Drama|Vikramaditya Motwane
+Zindagi Na Milegi Dobara|2011|Hindi|Comedy;Drama|Zoya Akhtar
+Gangs of Wasseypur|2012|Hindi|Crime;Action|Anurag Kashyap
+Kahaani|2012|Hindi|Thriller;Mystery|Sujoy Ghosh
+Barfi!|2012|Hindi|Romance;Comedy|Anurag Basu
+English Vinglish|2012|Hindi|Drama;Comedy|Gauri Shinde
+Kai Po Che!|2013|Hindi|Drama|Abhishek Kapoor
+The Lunchbox|2013|Hindi|Romance;Drama|Ritesh Batra
+Queen|2014|Hindi|Comedy;Drama|Vikas Bahl
+PK|2014|Hindi|Comedy;Science Fiction|Rajkumar Hirani
+Piku|2015|Hindi|Comedy;Drama|Shoojit Sircar
+Masaan|2015|Hindi|Drama|Neeraj Ghaywan
+Bajrangi Bhaijaan|2015|Hindi|Drama;Comedy|Kabir Khan
+Dangal|2016|Hindi|Sports;Biography|Nitesh Tiwari
+Pink|2016|Hindi|Legal;Drama|Aniruddha Roy Chowdhury
+Newton|2017|Hindi|Comedy;Drama|Amit V. Masurkar
+Andhadhun|2018|Hindi|Thriller;Crime|Sriram Raghavan
+Stree|2018|Hindi|Horror;Comedy|Amar Kaushik
+Badhaai Ho|2018|Hindi|Comedy;Family|Amit Ravindernath Sharma
+Tumbbad|2018|Hindi|Horror;Fantasy|Rahi Anil Barve
+Gully Boy|2019|Hindi|Drama;Music|Zoya Akhtar
+Article 15|2019|Hindi|Crime;Drama|Anubhav Sinha
+Uri: The Surgical Strike|2019|Hindi|Action;War|Aditya Dhar
+Chhichhore|2019|Hindi|Comedy;Drama|Nitesh Tiwari
+Shershaah|2021|Hindi|Biography;War|Vishnuvardhan
+Sardar Udham|2021|Hindi|Biography;Historical|Shoojit Sircar
+12th Fail|2023|Hindi|Drama;Biography|Vidhu Vinod Chopra
+Jawan|2023|Hindi|Action;Thriller|Atlee
+Laapataa Ladies|2024|Hindi|Comedy;Drama|Kiran Rao
+Stree 2|2024|Hindi|Horror;Comedy|Amar Kaushik
+The Godfather|1972|English|Crime;Drama|Francis Ford Coppola
+Back to the Future|1985|English|Science Fiction;Comedy|Robert Zemeckis
+Jurassic Park|1993|English|Science Fiction;Adventure|Steven Spielberg
+The Shawshank Redemption|1994|English|Drama|Frank Darabont
+Forrest Gump|1994|English|Drama;Romance|Robert Zemeckis
+Pulp Fiction|1994|English|Crime|Quentin Tarantino
+The Lion King|1994|English|Animation;Family|Roger Allers; Rob Minkoff
+Toy Story|1995|English|Animation;Family|John Lasseter
+Titanic|1997|English|Romance;Drama|James Cameron
+The Matrix|1999|English|Science Fiction;Action|Lana Wachowski; Lilly Wachowski
+Fight Club|1999|English|Drama|David Fincher
+Gladiator|2000|English|Action;Historical|Ridley Scott
+The Lord of the Rings: The Fellowship of the Ring|2001|English|Fantasy;Adventure|Peter Jackson
+Harry Potter and the Philosopher's Stone|2001|English|Fantasy;Family|Chris Columbus
+Finding Nemo|2003|English|Animation;Family|Andrew Stanton
+The Prestige|2006|English|Mystery;Drama|Christopher Nolan
+The Dark Knight|2008|English|Action;Crime|Christopher Nolan
+WALL-E|2008|English|Animation;Science Fiction|Andrew Stanton
+Up|2009|English|Animation;Adventure|Pete Docter
+Inception|2010|English|Science Fiction;Thriller|Christopher Nolan
+The Social Network|2010|English|Drama;Biography|David Fincher
+Gravity|2013|English|Science Fiction;Thriller|Alfonso Cuaron
+Interstellar|2014|English|Science Fiction;Drama|Christopher Nolan
+Whiplash|2014|English|Drama;Music|Damien Chazelle
+The Grand Budapest Hotel|2014|English|Comedy|Wes Anderson
+Inside Out|2015|English|Animation;Family|Pete Docter
+Mad Max: Fury Road|2015|English|Action;Adventure|George Miller
+The Martian|2015|English|Science Fiction;Adventure|Ridley Scott
+La La Land|2016|English|Romance;Music|Damien Chazelle
+Hidden Figures|2016|English|Biography;Drama|Theodore Melfi
+Zootopia|2016|English|Animation;Comedy|Byron Howard; Rich Moore
+Coco|2017|English|Animation;Family|Lee Unkrich
+Get Out|2017|English|Horror;Thriller|Jordan Peele
+A Quiet Place|2018|English|Horror;Thriller|John Krasinski
+Spider-Man: Into the Spider-Verse|2018|English|Animation;Superhero|Bob Persichetti; Peter Ramsey; Rodney Rothman
+Avengers: Endgame|2019|English|Superhero;Action|Anthony Russo; Joe Russo
+Knives Out|2019|English|Mystery;Comedy|Rian Johnson
+Soul|2020|English|Animation;Family|Pete Docter
+Dune|2021|English|Science Fiction;Adventure|Denis Villeneuve
+Everything Everywhere All at Once|2022|English|Science Fiction;Comedy|Daniel Kwan; Daniel Scheinert
+Top Gun: Maverick|2022|English|Action;Drama|Joseph Kosinski
+Oppenheimer|2023|English|Biography;Historical|Christopher Nolan
+Barbie|2023|English|Comedy;Fantasy|Greta Gerwig
+Inside Out 2|2024|English|Animation;Family|Kelsey Mann
+Oldboy|2003|Korean|Thriller;Mystery|Park Chan-wook
+Memories of Murder|2003|Korean|Crime;Mystery|Bong Joon-ho
+Train to Busan|2016|Korean|Horror;Action|Yeon Sang-ho
+The Handmaiden|2016|Korean|Thriller;Romance|Park Chan-wook
+Parasite|2019|Korean|Thriller;Drama|Bong Joon-ho
+My Neighbor Totoro|1988|Japanese|Animation;Family|Hayao Miyazaki
+Grave of the Fireflies|1988|Japanese|Animation;War|Isao Takahata
+Princess Mononoke|1997|Japanese|Animation;Fantasy|Hayao Miyazaki
+Spirited Away|2001|Japanese|Animation;Fantasy|Hayao Miyazaki
+Your Name|2016|Japanese|Animation;Romance|Makoto Shinkai
+Shoplifters|2018|Japanese|Drama|Hirokazu Kore-eda

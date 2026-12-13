@@ -44,3 +44,8 @@ next-env.d.ts
 # local dev database + generated credentials
 /.data/
 /credentials/
+
+# dataset build outputs
+/datasets/out/
+/datasets/dist/
+/datasets/raw/
