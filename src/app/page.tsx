@@ -9,7 +9,7 @@ import { Header } from "@/components/header";
 import { SlotMachine } from "@/components/slot-machine";
 import { BRIEF_REELS } from "@/components/reels";
 import { ScrollStory } from "@/components/scroll-story";
-import { SponsorFooter } from "@/components/sponsors";
+import { PoweredBy, SponsorFooter } from "@/components/sponsors";
 import { Moon, Stars, Village } from "@/components/night";
 import { SmoothScroll } from "@/components/smooth-scroll";
 
@@ -27,7 +27,7 @@ export default function Home() {
       <div className="relative overflow-hidden bg-forest text-cream">
         <Snow dark contained density={0.7} />
         <Stars count={70} />
-        <Moon className="absolute top-24 right-[6%] size-16 md:top-40 md:right-[4%] md:size-24" />
+        <Moon className="absolute top-48 right-[5%] size-14 md:top-40 md:right-[4%] md:size-24" />
         <Header
           dark
           right={
@@ -37,7 +37,9 @@ export default function Home() {
           }
         />
 
-        <section className="relative z-10 mx-auto max-w-6xl px-5 pt-6 md:px-8 md:pt-10">
+        <PoweredBy className="-mt-2" />
+
+        <section className="relative z-10 mx-auto max-w-6xl px-5 pt-4 md:px-8 md:pt-6">
           <motion.div {...rise(0.05)} className="flex items-center gap-5">
             <span className="text-xs font-semibold tracking-label text-peach">PRESENTS</span>
             <span className="h-px flex-1 bg-cream/30" />

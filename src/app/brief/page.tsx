@@ -11,7 +11,7 @@ import { BriefCards } from "@/components/brief-cards";
 import { Burst } from "@/components/burst";
 import { Loading } from "@/components/loading";
 import { Candle } from "@/components/candle";
-import { SponsorFooter, SponsorPerks } from "@/components/sponsors";
+import { PoweredBy, SponsorFooter, SponsorPerks } from "@/components/sponsors";
 import { Stocking } from "@/components/stocking";
 import { CurveballLetter, type LetterState } from "@/components/curveball-letter";
 import { preloadBells, sleighBells } from "@/lib/sfx";
@@ -68,6 +68,7 @@ function BriefView() {
         />
       )}
       <Header team={team} />
+      <PoweredBy dark={false} className="-mt-3 mb-4" />
 
       <section className="relative z-10 mx-auto max-w-6xl px-5 md:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6">

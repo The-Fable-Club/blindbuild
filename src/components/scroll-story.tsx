@@ -5,11 +5,11 @@
  * Smooth scrolling comes from <SmoothScroll> (Lenis) on the page.
  *
  *  01 The draw       pinned machine in 3D; scroll pulls the lever and rolls the reels
- *  02 Your brief     three cards fly in from depth and flip over to explain themselves
+ *  02 Prizes        sponsor prizes and logos (plain section, no pin)
+ *  03 Your brief     three cards fly in from depth and flip over to explain themselves
  *  03 Six hours      vertical scroll drives a sideways timeline; cards tilt as they pass
  *  04 Snowball twist an envelope turns, opens and lets its card rise out
  *  05 Ground rules   the rules tick in one by one; what to submit and what to bring
- *  06 Prizes        sponsor prizes and logos
  *  End               words light up, then the lever (= login) button
  */
 
@@ -206,9 +206,12 @@ export function ScrollStory() {
         </div>
       </section>
 
-      {/* 02 the brief */}
+      {/* 02 prizes and sponsors: high up so sponsors are seen early */}
+      <PrizesSection n="02" />
+
+      {/* 03 the brief */}
       <section id="s-brief" className="relative flex h-dvh flex-col items-center justify-center overflow-hidden bg-blush px-5">
-        <Kicker n="02" t="Your brief" />
+        <Kicker n="03" t="Your brief" />
         <h2 className="mt-3 max-w-2xl text-center font-display text-3xl font-bold md:text-5xl">Three cards. One product.</h2>
         <div className="relative mt-14 h-80 w-60 md:mt-16" style={{ perspective: 1400 }}>
           {CARDS.map(({ k, I, front, back, tone }) => (
@@ -237,7 +240,7 @@ export function ScrollStory() {
       {/* 03 the day */}
       <section id="s-day" className="relative h-dvh overflow-hidden bg-forest text-cream">
         <div className="absolute top-24 left-8 md:left-12">
-          <Kicker n="03" t="Six hours" light />
+          <Kicker n="04" t="Six hours" light />
         </div>
         <div className="absolute inset-x-8 bottom-10 h-1 origin-left rounded-full bg-cream/15 md:inset-x-12">
           <div id="track-progress" className="h-full origin-left scale-x-0 rounded-full bg-clay" />
@@ -301,7 +304,7 @@ export function ScrollStory() {
             </div>
           </div>
           <div id="curve-copy" className="max-w-md">
-            <Kicker n="04" t="The Snowball twist" />
+            <Kicker n="05" t="The Snowball twist" />
             <h2 className="mt-3 font-display text-4xl font-extrabold md:text-5xl">Then things might shift.</h2>
             <p className="mt-4 text-lg text-ink/70">
               Some time after Round 1 evaluation the organisers should release the Snowball twists. The envelope on your brief page wakes up: break the seal and take the letter out. No swaps. You adapt to it <i>without starting over</i>, and ignoring it will be penalised.
@@ -314,7 +317,7 @@ export function ScrollStory() {
       <section className="relative bg-paper px-5 py-28">
         <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-[1.15fr_1fr]">
           <div style={{ perspective: 900 }}>
-            <Kicker n="05" t="Ground rules" />
+            <Kicker n="06" t="Ground rules" />
             <h2 className="mt-3 font-display text-4xl font-extrabold md:text-5xl">Fair, fast and from scratch.</h2>
             <ol className="mt-10 space-y-3">
               {RULES.map((r, i) => (
@@ -359,9 +362,6 @@ export function ScrollStory() {
           </div>
         </div>
       </section>
-
-      {/* 06 prizes and sponsors */}
-      <PrizesSection />
 
       {/* end */}
       <section id="s-end" className="relative flex min-h-dvh flex-col items-center justify-center bg-forest px-6 py-24 text-cream">
