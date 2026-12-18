@@ -1,8 +1,8 @@
 # Blind Build spin portal
 
-The spin portal for **Blind Build**, The Fable Club's 6-hour AI build competition (16 December 2026, VIT Chennai). Planned home: `blindbuild.thefableclub.com`.
+The spin portal for **Blind Build**, The Fable Club's 6-hour AI build competition (20 December 2026, online, VIT Chennai). Planned home: `blindbuild.thefableclub.com`.
 
-Teams log in, pull a lever and get a random brief (**dataset + target user + format**). After Round 1 evaluation, organisers release a **Snowball twist**, and each team opens an envelope to reveal it. Teams submit on the site. Admins see everything on `/admin`.
+Teams log in, pull a lever and get a random brief (**dataset + target user + format**). After the Round 1 submission deadline (12:00 PM), organisers release a **Snowball twist** at 12:30 PM, and each team opens an envelope to reveal it. Teams submit on the site. Admins see everything on `/admin`.
 
 ## Pages
 
@@ -11,7 +11,7 @@ Teams log in, pull a lever and get a random brief (**dataset + target user + for
 | `/` | everyone | Landing page: night hero with a static slot machine, buttons to spin / brief, then a scroll-driven explainer (GSAP ScrollTrigger + Lenis): draw, brief, day, Snowball twist, rules and submission, ending in the login button |
 | `/login` | everyone | Team login (Team ID + password from the check-in card) or admin login |
 | `/spin` | team | Short rules, then the slot machine at night. Pulling the lever plays the sleigh sequence (focus, the sleigh shrinks away behind the moon, comes back and drops one present into the machine, then the reels settle; a Christmas bells clip, see public/sounds/CREDITS.md, which you can mute). 2 tries; a respin throws the first brief away and is final |
-| `/brief` | team | Brief cards, build clock with a burning candle (runs in the browser, 9:00 AM to the deadline), Snowball twist envelope (seal, flap, the letter slides out), Christmas art on the brief cards, submission form with the stocking, timeline, judging |
+| `/brief` | team | Brief cards, build clock with a burning candle (runs in the browser, 9:30 AM to the deadline), Snowball twist envelope (seal, flap, the letter slides out), Christmas art on the brief cards, submission form with the stocking, timeline, judging |
 | `/admin` | admin | Open/pause/close the draw, release Snowball twists (all or selected), team list with actions, submissions + CSV, brief editor, add walk-in teams |
 | `/stage` | admin | Projector view: each spin lands live on the big screen |
 
@@ -72,9 +72,10 @@ All data goes through the Next.js server with the database connection string. Th
 
 ## Day-of checklist
 
-- 8:00: teams log in at check-in and accept the rules (the lever stays locked).
-- 8:45: **Open spinning** on `/admin`. Put `/stage` on the projector.
-- About 9:00: **Close draw** (locks unused respins). The build clock needs no start: it counts to the deadline (3:30 PM, changeable on `/admin`).
-- About 12:40 PM, after Round 1 evaluation: **Release to all** (or by selected rows).
-- 3:30 PM: submissions close automatically (change the deadline on `/admin`; **+10 min** per team for emergencies).
+- 9:00: teams log in and accept the rules (the lever stays locked).
+- 9:00–9:30: **Open spinning** on `/admin`. Keep `/stage` ready for the live draw view.
+- About 9:30: **Close draw** (locks unused respins). The build clock needs no start: it counts to the deadline (3:30 PM, changeable on `/admin`).
+- 12:00 PM: Round 1 GitHub submission deadline.
+- 12:30 PM: **Release to all** (or by selected rows) to reveal the Snowball twists.
+- 3:30 PM: submissions close automatically (change the deadline on `/admin`; **+10 min** per team for emergencies), followed by Round 2 final evaluations (3:30–4:30 PM) and results (5:00 PM).
 - Fallback: **Spin for team** on a team row if someone can't log in.

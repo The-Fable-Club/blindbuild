@@ -37,7 +37,7 @@ export function BriefCards({ brief, dim = false }: { brief: Brief; dim?: boolean
                   <Download className="size-4" /> Download dataset
                 </a>
               ) : (
-                <span className="text-xs text-cream/60">Download link coming from the organisers (USB backup at the desk).</span>
+                <span className="text-xs text-cream/60">Download link coming from the organisers.</span>
               )}
             </div>
           )}

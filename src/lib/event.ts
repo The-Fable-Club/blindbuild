@@ -1,23 +1,22 @@
 // Event facts shown on the site (from the organiser's documentation).
 export const EVENT = {
-  date: "16 December 2026",
-  dateShort: "Wed, 16 Dec",
-  time: "9:00 AM – 4:30 PM",
-  venue: "AB3 – 401",
-  drawAt: "2026-12-16T08:45:00+05:30",
+  date: "20 December 2026",
+  dateShort: "Sun, 20 Dec",
+  time: "9:00 AM – 5:00 PM",
+  venue: "Online",
+  drawAt: "2026-12-20T09:00:00+05:30",
   teamSize: "1–3 members",
 };
 
 // From the participant guide. Descriptions hedge: times can move on the day.
 export const TIMELINE: { at: string; end?: string; title: string; desc: string; key?: boolean }[] = [
-  { at: "08:45", end: "09:00", title: "Registration and the spin", desc: "Check in, a quick introduction, then every team spins", key: true },
-  { at: "09:00", end: "12:00", title: "Build Round 1", desc: "About three hours on your drawn brief", key: true },
-  { at: "12:00", end: "12:40", title: "Round 1 evaluation", desc: "Judges should come round to see your idea and prototype" },
-  { at: "12:40", end: "13:20", title: "Build Round 2: the Snowball twist", desc: "Your twist may arrive around now; keep an eye on your envelope", key: true },
-  { at: "13:20", end: "14:00", title: "Lunch break", desc: "Eat, then back to building" },
-  { at: "14:00", end: "15:30", title: "Build Round 2 (continued)", desc: "Fold the twist in, finish and submit before the deadline" },
-  { at: "15:30", end: "16:10", title: "Final evaluation", desc: "Demo your product and answer the judges' questions", key: true },
-  { at: "16:10", end: "16:30", title: "Results and prizes", desc: "Results, prizes and the wrap-up" },
+  { at: "09:00", end: "09:30", title: "Starting, teams login", desc: "30 min", key: true },
+  { at: "09:30", end: "12:00", title: "Build Session #1", desc: "2 hr 30 min", key: true },
+  { at: "12:00", title: "Round 1: GitHub submission", desc: "Deadline" },
+  { at: "12:30", title: "Snowball twist revealed", desc: "Adapt without starting over", key: true },
+  { at: "12:30", end: "15:30", title: "Build Session #2", desc: "3 hours", key: true },
+  { at: "15:30", end: "16:30", title: "Round 2: final evaluations", desc: "One-to-one judging", key: true },
+  { at: "17:00", title: "Results announced", desc: "Winners and prizes" },
 ];
 
 export const RULES = [
@@ -27,7 +26,7 @@ export const RULES = [
   "It must include at least one real AI component (LLM, ML model, vision or speech model, etc.).",
   "You must handle the Snowball twist. Ignoring it will be penalised.",
   "AI coding assistants are allowed, but you must be able to explain everything you built.",
-  "Bring your own laptop, charger and API keys. Wi-Fi and power points are provided.",
+  "Use your own laptop, API keys and a stable internet connection.",
   "No sharing code or getting help from other teams. Plagiarism or misuse of the dataset means disqualification.",
   "Organisers' decisions are final.",
 ];
@@ -37,7 +36,7 @@ export const JUDGING: JudgingRound[] = [
   {
     title: "Round 1 evaluation",
     when: "around 12:00 PM",
-    intro: "Judges come to your table to see what you have built on your brief so far, before the twist. Show your idea, your data and a working prototype.",
+    intro: "Judges review what you have built on your brief so far, before the twist. Show your idea, your data and a working prototype.",
     items: [
       { name: "User fit", pts: 25, q: "Does the idea truly solve a need for the drawn user?" },
       { name: "Use of the dataset", pts: 20, q: "Is the data central, not a token add-on?" },
@@ -64,4 +63,4 @@ export const JUDGING: JudgingRound[] = [
 export const JUDGING_TIES = "Ties are broken by User fit, then Twist handling.";
 
 /** "13:30" on event day -> Date (IST). */
-export const eventTime = (hhmm: string) => new Date(`2026-12-16T${hhmm}:00+05:30`);
+export const eventTime = (hhmm: string) => new Date(`2026-12-20T${hhmm}:00+05:30`);

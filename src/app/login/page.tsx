@@ -31,7 +31,7 @@ export default function Login() {
           ? { text: "Checking the list…", tone: "plain" as const }
           : mood === "peek"
             ? { text: "Not looking, promise!", tone: "plain" as const }
-            : { text: kind === "team" ? "Hi there! Your Team ID and password are on your check-in card." : "Organisers, this way.", tone: "plain" as const };
+            : { text: kind === "team" ? "Hi there! Enter the Team ID and password shared by the organisers." : "Organisers, this way.", tone: "plain" as const };
   const react = (m: SnowmanMood) => {
     setMood(m);
     setBump((b) => b + 1);
@@ -80,7 +80,7 @@ export default function Login() {
                 <h1 className="font-display text-2xl font-bold">{kind === "team" ? "Team login" : "Organiser login"}</h1>
               </div>
               <p className="mt-2 text-sm text-cream/70">
-                {kind === "team" ? "Your Team ID and password are on the card from check-in." : "Admins get the organiser dashboard."}
+                {kind === "team" ? "Use the Team ID and password shared by the organisers." : "Admins get the organiser dashboard."}
               </p>
 
               <div className="relative mt-6 grid grid-cols-2 rounded-full bg-forest-2 p-1 text-sm font-semibold">
