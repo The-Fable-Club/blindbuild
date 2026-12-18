@@ -23,7 +23,7 @@ import type { TeamView } from "@/lib/game-types";
 const ease = [0.65, 0, 0.35, 1] as const;
 const SLOW_POLL = 5 * 60_000;
 const CURVEBALL_WATCH_FROM = eventTime("12:30").getTime();
-const BUILD_START = eventTime("09:00").getTime();
+const BUILD_START = eventTime("09:30").getTime();
 
 export default function BriefPage() {
   return (
@@ -117,7 +117,7 @@ const sameTimeToday = (t: number, now: number) => Math.floor((now + IST) / DAY) 
 
 function Countdown({ deadline }: { deadline: string }) {
   // Runs entirely in the browser, on the visitor's own clock. It counts from
-  // 9:15 to the deadline's time today, so it is right on event day and still
+  // 9:30 to the deadline's time today, so it is right on event day and still
   // runs when someone opens the page on any other day.
   const now = useNow(250);
   const start = sameTimeToday(BUILD_START, now);
@@ -137,7 +137,7 @@ function Countdown({ deadline }: { deadline: string }) {
       <div className="flex-1 pt-1">
       <div className="flex items-center gap-2 text-[10px] font-bold tracking-label opacity-85">
         {!started && <span className="size-1.5 animate-pulse-soft rounded-full bg-peach" />}
-        {done ? "TIME'S UP" : started ? "BUILD CLOCK · TIME LEFT" : "BUILD CLOCK · STARTS AT 9:00"}
+        {done ? "TIME'S UP" : started ? "BUILD CLOCK · TIME LEFT" : "BUILD CLOCK · STARTS AT 9:30"}
       </div>
       <div className="mt-1 font-display text-4xl font-bold tabular-nums">
         {pad(h)}:{pad(m)}
@@ -200,7 +200,7 @@ function Curveball({ data, onReveal, toastError }: { data: TeamView; onReveal: (
               <>
                 <h2 className="font-display text-3xl font-bold">Sealed for now.</h2>
                 <p className="mt-3 max-w-lg text-ink/70">
-                  Your Snowball twist should arrive some time after Round 1 evaluation. When it does, this envelope wakes up: open it to see what changes. You
+                  Your Snowball twist is revealed at 12:30 PM, after the Round 1 submission deadline. When it is, this envelope wakes up: open it to see what changes. You
                   adapt to it without starting over.
                 </p>
               </>

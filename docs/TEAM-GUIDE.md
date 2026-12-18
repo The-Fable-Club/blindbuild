@@ -1,6 +1,6 @@
 # Blind Build site: guide for the organising team
 
-The site runs the Blind Build draw on 16 December. Teams spin for their brief on it, get their Snowball twist, and submit their project. Organisers run all of it from one admin page.
+The site runs the Blind Build draw on 20 December (online). Teams spin for their brief on it, get their Snowball twist, and submit their project. Organisers run all of it from one admin page.
 
 **Site:** https://blindbuild.thefableclub.com
 
@@ -15,7 +15,7 @@ The site runs the Blind Build draw on 16 December. Teams spin for their brief on
 ## What a team sees
 
 1. **Home page.** A night-time hero with the slot machine, then a scroll-through explainer: the draw, the brief, the day, the Snowball twist, the rules and what to submit. "Spin for your brief" and "Pull the lever" both lead to login.
-2. **Login.** The Team ID and password are printed on the card each team gets at check-in. Several laptops can be logged in to the same team. A snowman beside the form shuts its eyes while you type the password and shakes its head at a wrong one.
+2. **Login.** The Team ID and password are shared with each team by the organisers. Several laptops can be logged in to the same team. A snowman beside the form shuts its eyes while you type the password and shakes its head at a wrong one.
 3. **Rules.** Seven short rules. The team taps "We're in".
 4. **Spin.** The lever stays locked until an organiser opens spinning. Pulling it dims the page and a sleigh flies off to the moon with bells ringing, then comes back over the machine and drops a present in. The three reels show the brief once it lands:
    - **Dataset**: the data they must build on
@@ -25,7 +25,7 @@ The site runs the Blind Build draw on 16 December. Teams spin for their brief on
    They can **keep** the brief or use their **one respin**. Respinning throws the first brief away for good, and the second one is final. The speaker button in the header mutes the sound.
 5. **Brief page.** This is the team's home for the day:
    - their dataset, user and format, with the dataset download link
-   - a **build clock** that counts down from 9:00 AM to the 3:30 PM deadline on its own, with a candle that burns down beside it
+   - a **build clock** that counts down from 9:30 AM to the 3:30 PM deadline on its own, with a candle that burns down beside it
    - the **Snowball twist** envelope, sealed until we release it; then it starts to glow and wiggle, and they break the seal to slide the letter out
    - the **submission form**: public GitHub link, a live deployment link, and a note under 100 words. They can edit it until the deadline, and it locks at 3:30 PM. Submitting drops a tag into the stocking
    - the day's timeline and the judging criteria
@@ -34,12 +34,13 @@ The site runs the Blind Build draw on 16 December. Teams spin for their brief on
 
 | When | Do this |
 |---|---|
-| Before the draw | Check every team appears in the list. Add walk-in teams under **Add team**; the password is shown once, so write it on their card |
-| 8:45 | **Open spinning**. Put **Stage view** on the projector, where each spin lands live on the big screen |
-| About 9:00 | **Close draw**. Anyone who hasn't used their respin is locked on their first brief |
-| 9:00 | Nothing to press: every team's clock starts on its own. If the day runs late, change the deadline on `/admin` |
-| About 12:40 PM, after Round 1 evaluation | **Release to all** sends out the Snowball twists. To release to only some teams, tick their rows and use **Release to selected** |
-| 3:30 PM | Submissions close by themselves. **Submissions** tab → **Export CSV** for the judges |
+| Before the draw | Check every team appears in the list. Add extra teams under **Add team**; the password is shown once, so share it with the team |
+| 9:00 | **Open spinning**. Share **Stage view** on screen if you want each spin shown live |
+| About 9:30 | **Close draw**. Anyone who hasn't used their respin is locked on their first brief |
+| 9:30 | Nothing to press: every team's clock starts on its own. If the day runs late, change the deadline on `/admin` |
+| 12:00 PM | Round 1 GitHub submission deadline |
+| 12:30 PM | **Release to all** sends out the Snowball twists. To release to only some teams, tick their rows and use **Release to selected** |
+| 3:30 PM | Submissions close by themselves. **Submissions** tab → **Export CSV** for the judges (final evaluations 3:30–4:30 PM, results 5:00 PM) |
 
 **Clicking a team row** shows its brief, twist and submission, plus these buttons:
 - **Spin for team**: when a team can't log in, or a laptop dies

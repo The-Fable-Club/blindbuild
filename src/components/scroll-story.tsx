@@ -259,7 +259,7 @@ export function ScrollStory() {
               <br />
               <span className="text-peach">hour by hour.</span>
             </h2>
-            <p className="mt-4 max-w-sm text-cream/70">Building runs from about 9:00 AM, with judging after Round 1 and a twist after that. Your brief page has a clock that counts down to the deadline. Times may shift a little on the day.</p>
+            <p className="mt-4 max-w-sm text-cream/70">Building runs from 9:30 AM, with Round 1 submission at 12:00 PM, the twist at 12:30 PM, and final evaluations after Round 2. Your brief page has a clock that counts down to the deadline. Times may shift a little on the day.</p>
           </div>
           {TIMELINE.map((t, i) => (
             <div
@@ -314,7 +314,7 @@ export function ScrollStory() {
             <Kicker n="05" t="The Snowball twist" />
             <h2 className="mt-3 font-display text-4xl font-extrabold md:text-5xl">Then things might shift.</h2>
             <p className="mt-4 text-lg text-ink/70">
-              Some time after Round 1 evaluation the organisers should release the Snowball twists. The envelope on your brief page wakes up: break the seal and take the letter out. No swaps. You adapt to it <i>without starting over</i>, and ignoring it will be penalised.
+              At 12:30 PM, after the Round 1 submission deadline, the organisers release the Snowball twists. The envelope on your brief page wakes up: break the seal and take the letter out. No swaps. You adapt to it <i>without starting over</i>, and ignoring it will be penalised.
             </p>
           </div>
         </div>
@@ -363,7 +363,7 @@ export function ScrollStory() {
                 <li>Your laptop and charger</li>
                 <li>Your own API keys</li>
                 <li>A GitHub account you can push from</li>
-                <li>A team of 1 to 3. Wi-Fi and power points are provided</li>
+                <li>A team of 1 to 3 and a stable internet connection</li>
               </ul>
             </div>
           </div>
@@ -386,7 +386,7 @@ export function ScrollStory() {
         >
           Pull the lever <ArrowRight className="size-5 transition-transform duration-500 group-hover:translate-x-1.5" />
         </Link>
-        <p className="mt-4 text-sm text-cream/60">You&apos;ll log in with the Team ID from your check-in card.</p>
+        <p className="mt-4 text-sm text-cream/60">You&apos;ll log in with the Team ID shared by the organisers.</p>
       </section>
     </div>
   );

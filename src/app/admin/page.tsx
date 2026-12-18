@@ -253,7 +253,7 @@ function DeadlineCard({ deadline, onSet }: { deadline: string; onSet: (iso: stri
           </button>
         </div>
       )}
-      <p className="mt-3 border-t border-line pt-3 text-xs text-muted">Build runs 9:15 AM to this time. Team clocks count down to it on their own, no start needed.</p>
+      <p className="mt-3 border-t border-line pt-3 text-xs text-muted">Build runs 9:30 AM to this time. Team clocks count down to it on their own, no start needed.</p>
     </div>
   );
 }
@@ -553,7 +553,7 @@ function AddTeam({ act }: { act: (b: Record<string, unknown>, ok?: string) => Pr
         }}
         className="card space-y-3 p-6"
       >
-        <h3 className="font-display text-lg font-bold">Add a walk-in team</h3>
+        <h3 className="font-display text-lg font-bold">Add a team</h3>
         <input value={id} onChange={(e) => setId(e.target.value)} placeholder="Team ID, e.g. BB-26" className="field text-sm" required />
         <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Team name" className="field text-sm" required />
         <input value={members} onChange={(e) => setMembers(e.target.value)} placeholder="Members, comma separated (max 3)" className="field text-sm" />
@@ -563,7 +563,7 @@ function AddTeam({ act }: { act: (b: Record<string, unknown>, ok?: string) => Pr
       </form>
       {made && (
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5, ease }} className="rounded-[1.25rem] bg-forest p-6 text-cream">
-          <div className="text-[10px] font-bold tracking-label text-peach">WRITE THIS ON THEIR CARD</div>
+          <div className="text-[10px] font-bold tracking-label text-peach">SHARE WITH THE TEAM</div>
           <div className="mt-3 font-mono text-lg">Team ID: <b>{made.id}</b></div>
           <div className="font-mono text-lg">Password: <b>{made.password}</b></div>
           <p className="mt-3 text-xs text-cream/60">Shown once. Use “New password” on the team row if it gets lost.</p>
