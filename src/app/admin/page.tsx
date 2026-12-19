@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ChevronDown, Download, Eye, KeyRound, LogOut, MonitorPlay, Pause, Play, Plus, RotateCcw, Search, Square, Timer, Zap } from "lucide-react";
+import { ChevronDown, Download, Eye, KeyRound, LogOut, Pause, Play, Plus, RotateCcw, Search, Square, Timer, Zap } from "lucide-react";
 import { Wordmark } from "@/components/brand";
 import { Loading } from "@/components/loading";
 import { ToastProvider, useToast } from "@/components/toast";
@@ -99,9 +99,6 @@ function Admin() {
           <div className="flex flex-wrap items-center gap-2 text-sm">
             <Link href="/spin" className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-4 py-2 font-semibold transition-colors duration-500 hover:text-clay">
               <Eye className="size-4" /> View as team
-            </Link>
-            <Link href="/stage" target="_blank" className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-4 py-2 font-semibold transition-colors duration-500 hover:text-clay">
-              <MonitorPlay className="size-4" /> Stage view
             </Link>
             <span className="hidden px-2 text-muted md:inline">@{data.username}</span>
             <button onClick={logout} className="grid size-9 place-items-center rounded-full border border-line bg-paper text-muted hover:text-clay" aria-label="Log out">

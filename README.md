@@ -13,7 +13,6 @@ Teams log in, pull a lever and get a random brief (**dataset + target user + for
 | `/spin` | team | Short rules, then the slot machine at night. Pulling the lever plays the sleigh sequence (focus, the sleigh shrinks away behind the moon, comes back and drops one present into the machine, then the reels settle; a Christmas bells clip, see public/sounds/CREDITS.md, which you can mute). 2 tries; a respin throws the first brief away and is final |
 | `/brief` | team | Brief cards, build clock with a burning candle (runs in the browser, 9:30 AM to the deadline), Snowball twist envelope (seal, flap, the letter slides out), Christmas art on the brief cards, submission form with the stocking, timeline, judging |
 | `/admin` | admin | Open/pause/close the draw, release Snowball twists (all or selected), team list with actions, submissions + CSV, brief editor, add walk-in teams |
-| `/stage` | admin | Projector view: each spin lands live on the big screen |
 
 Admins clicking **View as team** see the team pages as the `TEST` team. Its spins never take a brief away from real teams, and it can be reset.
 
@@ -28,7 +27,7 @@ Admins clicking **View as team** see the team pages as the `TEST` team. Its spin
 
 ## Polling (database load)
 
-Pages poll one cheap endpoint (`/api/me` is a single query). The build clock runs in the browser, so `/brief` checks the server only every 5 min, or every 20 s from 12:30 PM until that team's twist is released. `/spin` polls every 3 s only while waiting for the draw to open, and not at all once locked. Hidden tabs don't poll; focus triggers one refetch. Admin polls every 5 s, stage every 3 s. Search and filters on `/admin` are client-side.
+Pages poll one cheap endpoint (`/api/me` is a single query). The build clock runs in the browser, so `/brief` checks the server only every 5 min, or every 20 s from 12:30 PM until that team's twist is released. `/spin` polls every 3 s only while waiting for the draw to open, and not at all once locked. Hidden tabs don't poll; focus triggers one refetch. Admin polls every 5 s. Search and filters on `/admin` are client-side.
 
 ## Demo mode
 
@@ -73,7 +72,7 @@ All data goes through the Next.js server with the database connection string. Th
 ## Day-of checklist
 
 - 9:00: teams log in and accept the rules (the lever stays locked).
-- 9:00–9:30: **Open spinning** on `/admin`. Keep `/stage` ready for the live draw view.
+- 9:00–9:30: **Open spinning** on `/admin`.
 - About 9:30: **Close draw** (locks unused respins). The build clock needs no start: it counts to the deadline (3:30 PM, changeable on `/admin`).
 - 12:00 PM: Round 1 GitHub submission deadline.
 - 12:30 PM: **Release to all** (or by selected rows) to reveal the Snowball twists.
