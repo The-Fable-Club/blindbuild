@@ -5,6 +5,27 @@ export type Brief = {
   mission: { name: string; desc: string };
 };
 
+export type SubmissionData = {
+  repoUrl: string;
+  demoUrl: string;
+  note: string;
+  githubUsernames: string;
+  projectTitle: string;
+  r1Concept: string;
+  r1Novelty: string;
+  r1Challenge: string;
+  r1SubmittedAt: string | null;
+  r1UpdatedAt: string | null;
+  r2Twist: string;
+  r2DataFormat: string;
+  r2Tech: string;
+  r2Limits: string;
+  r2SubmittedAt: string | null;
+  r2UpdatedAt: string | null;
+  submittedAt: string | null;
+  updatedAt: string | null;
+};
+
 export type TeamView = {
   team: {
     id: string;
@@ -19,8 +40,9 @@ export type TeamView = {
   };
   brief: Brief | null;
   curveball: { name: string; desc: string } | null;
-  submission: { repoUrl: string; demoUrl: string; note: string; githubUsernames: string; submittedAt: string | null; updatedAt: string | null } | null;
+  submission: SubmissionData | null;
   state: { drawOpen: boolean; drawClosed: boolean };
+  round1Deadline: string;
   deadline: string;
   now: string;
   viewingAsAdmin: boolean;

@@ -20,7 +20,7 @@ const Action = z.discriminatedUnion("action", [
   z.object({ action: z.literal("spinFor"), teamId: z.string() }),
   z.object({ action: z.literal("reset"), teamId: z.string() }),
   z.object({ action: z.literal("extend"), teamId: z.string(), minutes: z.number().int().min(1).max(180) }),
-  z.object({ action: z.literal("deadline"), when: z.iso.datetime({ offset: true }) }),
+  z.object({ action: z.literal("deadline"), when: z.iso.datetime({ offset: true }), round: z.enum(["r1", "final"]).optional() }),
   z.object({ action: z.literal("addTeam"), id: z.string().trim().min(1).max(20), name: z.string().trim().min(1).max(60), members: z.array(z.string().trim().min(1)).max(3), isTest: z.boolean().optional() }),
   z.object({ action: z.literal("resetPassword"), teamId: z.string() }),
   z.object({ action: z.literal("combo"), id: z.number().int(), combo: ComboFields }),
@@ -48,7 +48,7 @@ export async function POST(req: Request) {
       case "extend":
         return extendDeadline(a.teamId, a.minutes);
       case "deadline":
-        return setDeadline(a.when);
+        return setDeadline(a.when, a.round);
       case "addTeam":
         return addTeam(a);
       case "resetPassword":
