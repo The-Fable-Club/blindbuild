@@ -74,6 +74,14 @@ function Admin() {
     }
   };
 
+  // Say how many teams actually got the twist; 0 is a warning, not a success.
+  const release = async (teams: "all" | string[]) => {
+    const r = await act({ action: "release", teams });
+    if (!r) return;
+    const n = Number(r.released ?? 0);
+    toast(n ? `Twist released to ${n} team${n === 1 ? "" : "s"}` : "Released to 0 teams. Nobody has a brief yet, or they already have the twist (test teams are skipped by 'all').", n ? "good" : "error");
+  };
+
   if (!data) return <Loading />;
   const real = data.teams.filter((t) => !t.isTest);
   const stats = [
@@ -155,12 +163,12 @@ function Admin() {
           <div className="rounded-[1.25rem] bg-clay p-5 text-white">
             <div className="text-[10px] font-bold tracking-label text-white/80">SNOWBALL TWISTS</div>
             <div className="mt-4 flex flex-wrap gap-2">
-              <CtlButton onClick={() => confirm("Release the Snowball twist to every team that has a brief?") && act({ action: "release", teams: "all" }, "Twists released")} icon={<Zap className="size-4" />} strong light>
+              <CtlButton onClick={() => confirm("Release the Snowball twist to every team that has a brief?") && release("all")} icon={<Zap className="size-4" />} strong light>
                 Release to all
               </CtlButton>
               <CtlButton
                 disabled={!selected.size}
-                onClick={() => act({ action: "release", teams: [...selected] }, `Released to ${selected.size} team(s)`).then(() => setSelected(new Set()))}
+                onClick={() => release([...selected]).then(() => setSelected(new Set()))}
                 icon={<Zap className="size-4" />}
                 light
               >
