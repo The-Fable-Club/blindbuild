@@ -92,6 +92,46 @@ export function usePoll<T>(url: string, ms: number | null = 5000, onAuthFail = "
   return { data, error, refresh };
 }
 
+/**
+ * While `active`, ask the cached /api/draw switch (not the team's own data)
+ * every `ms`; call `onChange` with the answer when it differs from `last`.
+ * Many laptops waiting for the draw therefore share one cached answer.
+ */
+export function useDrawWatch(active: boolean, onOpen: () => void, ms = 10_000) {
+  const cb = useRef(onOpen);
+  useEffect(() => {
+    cb.current = onOpen;
+  });
+  useEffect(() => {
+    if (!active) return;
+    let id: ReturnType<typeof setTimeout>;
+    let stopped = false;
+    const check = async () => {
+      if (document.hidden) return;
+      try {
+        const r = await fetch("/api/draw");
+        if (!r.ok) return;
+        const d = (await r.json()) as { drawOpen: boolean; drawClosed: boolean };
+        if (d.drawOpen && !d.drawClosed && !stopped) cb.current();
+      } catch {}
+    };
+    const tick = () => {
+      id = setTimeout(async () => {
+        await check();
+        if (!stopped) tick();
+      }, ms * (0.75 + Math.random() * 0.5));
+    };
+    tick();
+    const onVis = () => !document.hidden && check();
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      stopped = true;
+      clearTimeout(id);
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, [active, ms]);
+}
+
 export function useNow(ms = 1000) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {

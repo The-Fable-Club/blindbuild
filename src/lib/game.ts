@@ -80,6 +80,13 @@ export async function getTestTeamId() {
 
 /* ------------------------------------------------------------ team view */
 
+/** The draw switch alone: tiny, identical for everyone, safe to cache for seconds. */
+export async function getDrawState() {
+  const db = await getDb();
+  const s = await getState(db);
+  return { drawOpen: s.draw_open, drawClosed: s.draw_closed };
+}
+
 export async function getTeamView(teamId: string) {
   const db = await getDb();
   // One round trip: team + brief + state + submission. This is what every team polls.
