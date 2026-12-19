@@ -27,6 +27,8 @@ export const RULES = [
   "You must handle the Snowball twist. Ignoring it will be penalised.",
   "AI coding assistants are allowed, but you must be able to explain everything you built.",
   "Use your own laptop, API keys and a stable internet connection.",
+  "Spin from one device per team. If two teammates spin at the same moment, the second spin counts as your respin and locks the brief.",
+  "Try to use ElevenLabs or CodeCrafters in your project where it fits. It is encouraged, not required, and ElevenLabs has a prize for the best project built with it.",
   "No sharing code or getting help from other teams. Plagiarism or misuse of the dataset means disqualification.",
   "Organisers' decisions are final.",
 ];
