@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Download, FileText } from "lucide-react";
+import { ArrowRight, ChevronDown, Download, FileText } from "lucide-react";
 import { Snow } from "@/components/snow";
 import { Header } from "@/components/header";
 import { SlotMachine } from "@/components/slot-machine";
@@ -88,7 +88,18 @@ export default function Home() {
 
         </section>
 
-        <Village className="relative z-[1] mt-16 h-28 md:h-40" snow="#f6efe7" />
+        {/* The page keeps going: a nudge so nobody stops at the hero. */}
+        <motion.a
+          {...rise(1.1)}
+          href="#s-draw"
+          aria-label="Scroll down to see how it works"
+          className="relative z-10 mx-auto mt-10 flex w-fit flex-col items-center gap-1 text-[11px] font-bold tracking-label text-peach"
+        >
+          SCROLL TO SEE HOW IT WORKS
+          <ChevronDown className="size-6 animate-bounce" />
+        </motion.a>
+
+        <Village className="relative z-[1] mt-6 h-28 md:h-40" snow="#f6efe7" />
       </div>
 
       <ScrollStory />
