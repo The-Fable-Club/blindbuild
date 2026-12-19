@@ -7,6 +7,7 @@ import { ChevronDown, Download, Eye, KeyRound, LogOut, Pause, Play, Plus, Rotate
 import { Wordmark } from "@/components/brand";
 import { Loading } from "@/components/loading";
 import { ToastProvider, useToast } from "@/components/toast";
+import { Contingency } from "@/components/contingency";
 import { api, logout, usePoll } from "@/lib/client";
 
 const ease = [0.65, 0, 0.35, 1] as const;
@@ -59,7 +60,7 @@ export default function AdminPage() {
 function Admin() {
   const toast = useToast();
   const { data, refresh } = usePoll<Overview>("/api/admin/overview", 10_000);
-  const [tab, setTab] = useState<"teams" | "submissions" | "combos" | "add" | "admins">("teams");
+  const [tab, setTab] = useState<"teams" | "submissions" | "combos" | "add" | "admins" | "help">("teams");
   const [selected, setSelected] = useState<Set<string>>(new Set());
 
   const act = async (body: Record<string, unknown>, ok?: string) => {
@@ -192,6 +193,7 @@ function Admin() {
               ["combos", `Briefs (${data.combos.length})`],
               ["add", "Add team"],
               ["admins", `Admins (${data.admins?.length ?? 0})`],
+              ["help", "Contingency"],
             ] as const
           ).map(([k, label]) => (
             <button key={k} onClick={() => setTab(k)} className={`relative rounded-full px-5 py-2 text-sm font-semibold transition-colors duration-500 ${tab === k ? "text-cream" : "text-ink/70 hover:text-ink"}`}>
@@ -208,6 +210,7 @@ function Admin() {
             {tab === "combos" && <Combos combos={data.combos} act={act} />}
             {tab === "add" && <AddTeam act={act} />}
             {tab === "admins" && <Admins admins={data.admins ?? []} me={data.username} act={act} />}
+            {tab === "help" && <Contingency />}
           </motion.div>
         </AnimatePresence>
       </div>

@@ -12,7 +12,7 @@ Teams log in, pull a lever and get a random brief (**dataset + target user + for
 | `/login` | everyone | Team login (Team ID + password from the check-in card) or admin login |
 | `/spin` | team | Short rules, then the slot machine at night. Pulling the lever plays the sleigh sequence (focus, the sleigh shrinks away behind the moon, comes back and drops one present into the machine, then the reels settle; a Christmas bells clip, see public/sounds/CREDITS.md, which you can mute). 2 tries; a respin throws the first brief away and is final |
 | `/brief` | team | Brief cards, build clock with a burning candle (runs in the browser, 9:30 AM to the deadline), Snowball twist envelope (seal, flap, the letter slides out), Christmas art on the brief cards, submission form with the stocking, timeline, judging |
-| `/admin` | admin | Open/pause/close the draw, release Snowball twists (all or selected), team list with actions, submissions + CSV, brief editor, add walk-in teams |
+| `/admin` | admin | Open/pause/close the draw, release Snowball twists (all or selected), team list with actions, submissions + CSV, brief editor, add walk-in teams, Contingency tab (troubleshooting steps) |
 
 Admins clicking **View as team** see the team pages as the `TEST` team. Its spins never take a brief away from real teams, and it can be reset.
 
