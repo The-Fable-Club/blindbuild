@@ -30,9 +30,11 @@ export function usePoll<T>(url: string, ms: number | null = 5000, onAuthFail = "
   const [error, setError] = useState<string | null>(null);
   const alive = useRef(true);
   const inFlight = useRef<Promise<T | null> | null>(null);
+  const lastAt = useRef(0);
 
   const refresh = useCallback(() => {
     if (inFlight.current) return inFlight.current;
+    lastAt.current = Date.now();
     const run = (async () => {
       try {
         const d = await api<T>(url);
@@ -60,7 +62,8 @@ export function usePoll<T>(url: string, ms: number | null = 5000, onAuthFail = "
   useEffect(() => {
     alive.current = true;
     refresh();
-    const onVis = () => !document.hidden && refresh();
+    // Many tabs regaining focus at once is a burst; skip if we just fetched.
+    const onVis = () => !document.hidden && Date.now() - lastAt.current > 10_000 && refresh();
     document.addEventListener("visibilitychange", onVis);
     window.addEventListener("focus", onVis);
     return () => {
@@ -73,8 +76,17 @@ export function usePoll<T>(url: string, ms: number | null = 5000, onAuthFail = "
   // Timer; the interval can change (or stop) as the page's needs change.
   useEffect(() => {
     if (ms == null) return;
-    const id = setInterval(() => !document.hidden && refresh(), ms);
-    return () => clearInterval(id);
+    // Each tick lands +/-25% off the base, so hundreds of laptops that loaded
+    // together (the draw opening) drift apart instead of hitting in lockstep.
+    let id: ReturnType<typeof setTimeout>;
+    const tick = () => {
+      id = setTimeout(() => {
+        if (!document.hidden) refresh();
+        tick();
+      }, ms * (0.75 + Math.random() * 0.5));
+    };
+    tick();
+    return () => clearTimeout(id);
   }, [refresh, ms]);
 
   return { data, error, refresh };
