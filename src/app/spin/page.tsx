@@ -17,7 +17,7 @@ import { BriefCards } from "@/components/brief-cards";
 import { RulesCard } from "@/components/rules-card";
 import { Burst } from "@/components/burst";
 import { ToastProvider, useToast } from "@/components/toast";
-import { api, usePoll } from "@/lib/client";
+import { api, useDrawWatch, usePoll } from "@/lib/client";
 import { Loading } from "@/components/loading";
 import type { Brief, TeamView } from "@/lib/game-types";
 
@@ -56,8 +56,11 @@ function Spin() {
   // Poll only while waiting on the organisers (draw opening). Everything else
   // this page changes itself, and a tab switch refetches anyway.
   const waitingForDraw = !!data && data.team.rulesAccepted && !data.brief && !data.team.isTest && (!data.state.drawOpen || data.state.drawClosed);
-  const wantMs = !data ? 8000 : waitingForDraw ? 10_000 : data.team.locked ? null : 60_000;
+  // While waiting for the draw, don't poll the team's own data at all: watch the cached
+  // draw switch instead and fetch the team view once, when it opens.
+  const wantMs = !data ? 8000 : waitingForDraw ? null : data.team.locked ? null : 60_000;
   if (wantMs !== pollMs) setPollMs(wantMs);
+  useDrawWatch(waitingForDraw, refresh);
 
   useEffect(() => preloadBells(), []);
 

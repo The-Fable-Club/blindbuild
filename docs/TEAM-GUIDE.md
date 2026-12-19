@@ -59,4 +59,4 @@ The site runs the Blind Build draw on 20 December (online). Teams spin for their
 - **No two teams get the same brief.** Each brief is a pre-made set of dataset, user, format and Snowball twist, handed out at random. Each target user appears only once.
 - **Twists are already set inside each brief**, so a clash like "colour blind" for a visually impaired user can't happen. Keep the paper bowl as a backup only.
 - If the site goes down, run the doc's fallback: organisers spin on the team's behalf from the admin page, or use paper.
-- The site checks for updates every few seconds only while a team waits for the draw to open, and every 20 s from 12:30 PM until their twist is out. Otherwise it checks every 5 minutes.
+- The site checks a small shared "is the draw open?" answer about every 10 s while a team waits for the draw, and every 30 s from 12:30 PM until their twist is out. Otherwise it checks every 5 minutes.
