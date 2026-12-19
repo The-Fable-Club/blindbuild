@@ -88,7 +88,7 @@ const GROUPS: Group[] = [
         steps: [
           "Teams tab: a 'twist out' chip means it was sent, 'twist seen' means they opened it.",
           "Tick the rows without a chip → Release to selected, or open a row → Release twist.",
-          "Ask them to reload the Brief page. It checks every 30 seconds from 12:45 PM, so wait up to a minute.",
+          "Ask them to reload the Brief page. It checks every 30 seconds from 12:30 PM, so wait up to a minute.",
         ],
       },
       {

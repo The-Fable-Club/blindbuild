@@ -27,7 +27,7 @@ Admins clicking **View as team** see the team pages as the `TEST` team. Its spin
 
 ## Polling (database load)
 
-Pages poll one cheap endpoint (`/api/me` is a single query). The build clock runs in the browser, so `/brief` checks the server only every 5 min, or every 30 s from 12:45 PM until that team's twist is released. While waiting for the draw to open, `/spin` doesn't poll `/api/me` at all: it asks `/api/draw` (two booleans, public, cached by the CDN for a few seconds) about every 10 s, and fetches the team view once when the draw opens. Once spun it checks every 60 s, and not at all once locked. Admin polls every 10 s. Every timer is jittered (±25%) so laptops that loaded together drift apart. Hidden tabs don't poll; focus refetches at most once per 10 s. Search and filters on `/admin` are client-side.
+Pages poll one cheap endpoint (`/api/me` is a single query). The build clock runs in the browser, so `/brief` checks the server only every 5 min, or every 30 s from 12:30 PM until that team's twist is released. While waiting for the draw to open, `/spin` doesn't poll `/api/me` at all: it asks `/api/draw` (two booleans, public, cached by the CDN for a few seconds) about every 10 s, and fetches the team view once when the draw opens. Once spun it checks every 60 s, and not at all once locked. Admin polls every 10 s. Every timer is jittered (±25%) so laptops that loaded together drift apart. Hidden tabs don't poll; focus refetches at most once per 10 s. Search and filters on `/admin` are client-side.
 
 ## Demo mode
 
