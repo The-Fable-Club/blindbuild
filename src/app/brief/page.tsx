@@ -22,7 +22,7 @@ import type { TeamView } from "@/lib/game-types";
 
 const ease = [0.65, 0, 0.35, 1] as const;
 const SLOW_POLL = 5 * 60_000;
-const CURVEBALL_WATCH_FROM = eventTime("12:30").getTime();
+const CURVEBALL_WATCH_FROM = eventTime("12:45").getTime();
 const BUILD_START = eventTime("09:30").getTime();
 
 export default function BriefPage() {
@@ -40,7 +40,7 @@ function BriefView() {
   const { data, refresh } = usePoll<TeamView>("/api/me", pollMs);
   const minute = useNow(60_000);
   // The clock runs in the browser, so the server is only asked every few
-  // minutes (deadline changes). Exception: from 12:30 until the twist is
+  // minutes (deadline changes). Exception: from 12:45 until the twist is
   // out, check every 20s so the lever lights up soon after release.
   const awaitingCurveball = !!data && !data.team.curveballReleased && minute >= CURVEBALL_WATCH_FROM;
   const wantMs = awaitingCurveball ? 20_000 : SLOW_POLL;
@@ -200,7 +200,7 @@ function Curveball({ data, onReveal, toastError }: { data: TeamView; onReveal: (
               <>
                 <h2 className="font-display text-3xl font-bold">Sealed for now.</h2>
                 <p className="mt-3 max-w-lg text-ink/70">
-                  Your Snowball twist is revealed at 12:30 PM, after the Round 1 submission deadline. When it is, this envelope wakes up: open it to see what changes. You
+                  Your Snowball twist is revealed at 12:45 PM, after the Round 1 submission deadline. When it is, this envelope wakes up: open it to see what changes. You
                   adapt to it without starting over.
                 </p>
               </>

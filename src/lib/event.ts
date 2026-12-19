@@ -2,7 +2,7 @@
 export const EVENT = {
   date: "20 December 2026",
   dateShort: "Sun, 20 Dec",
-  time: "9:00 AM – 5:00 PM",
+  time: "9:00 AM – 6:00 PM+",
   venue: "Online",
   drawAt: "2026-12-20T09:00:00+05:30",
   teamSize: "1–3 members",
@@ -11,12 +11,12 @@ export const EVENT = {
 // From the participant guide. Descriptions hedge: times can move on the day.
 export const TIMELINE: { at: string; end?: string; title: string; desc: string; key?: boolean }[] = [
   { at: "09:00", end: "09:30", title: "Starting, teams login", desc: "30 min", key: true },
-  { at: "09:30", end: "12:00", title: "Build Session #1", desc: "2 hr 30 min", key: true },
-  { at: "12:00", title: "Round 1: GitHub submission", desc: "Deadline" },
-  { at: "12:30", title: "Snowball twist revealed", desc: "Adapt without starting over", key: true },
-  { at: "12:30", end: "15:30", title: "Build Session #2", desc: "3 hours", key: true },
-  { at: "15:30", end: "16:30", title: "Round 2: final evaluations", desc: "One-to-one judging", key: true },
-  { at: "17:00", title: "Results announced", desc: "Winners and prizes" },
+  { at: "09:30", end: "12:30", title: "Build Session #1", desc: "3 hours", key: true },
+  { at: "12:30", title: "Round 1: GitHub submission", desc: "Deadline" },
+  { at: "12:45", title: "Snowball twist revealed", desc: "Adapt without starting over", key: true },
+  { at: "12:45", end: "15:30", title: "Build Session #2", desc: "2 hr 45 min", key: true },
+  { at: "16:00", end: "17:00", title: "Round 2: final evaluations", desc: "One-to-one judging", key: true },
+  { at: "18:00", title: "Results announced", desc: "Expected after 6 PM · Winners and prizes" },
 ];
 
 export const RULES = [
@@ -35,7 +35,7 @@ export type JudgingRound = { title: string; when: string; intro: string; items: 
 export const JUDGING: JudgingRound[] = [
   {
     title: "Round 1 evaluation",
-    when: "around 12:00 PM",
+    when: "around 12:30 PM",
     intro: "Judges review what you have built on your brief so far, before the twist. Show your idea, your data and a working prototype.",
     items: [
       { name: "User fit", pts: 25, q: "Does the idea truly solve a need for the drawn user?" },
@@ -48,7 +48,7 @@ export const JUDGING: JudgingRound[] = [
   },
   {
     title: "Final evaluation",
-    when: "around 3:30 PM",
+    when: "4:00 – 5:00 PM",
     intro: "Demo your finished product, including how it handles the twist, then answer the judges' questions. Slides are optional; show the working product.",
     items: [
       { name: "User fit", pts: 25, q: "Would the drawn user actually use this?" },
