@@ -16,7 +16,7 @@ The site runs the Blind Build draw on 20 December (online). Teams spin for their
 
 1. **Home page.** A night-time hero with the slot machine, then a scroll-through explainer: the draw, the brief, the day, the Snowball twist, the rules and what to submit. "Spin for your brief" and "Pull the lever" both lead to login.
 2. **Login.** The Team ID and password are shared with each team by the organisers. Several laptops can be logged in to the same team. A snowman beside the form shuts its eyes while you type the password and shakes its head at a wrong one.
-3. **Rules.** Seven short rules. The team taps "We're in".
+3. **Rules.** Eleven short rules, including: one device spins per team. The team taps "We're in".
 4. **Spin.** The lever stays locked until an organiser opens spinning. Pulling it dims the page and a sleigh flies off to the moon with bells ringing, then comes back over the machine and drops a present in. The three reels show the brief once it lands:
    - **Dataset**: the data they must build on
    - **User**: who they build for
@@ -60,3 +60,4 @@ The site runs the Blind Build draw on 20 December (online). Teams spin for their
 - **Twists are already set inside each brief**, so a clash like "colour blind" for a visually impaired user can't happen. Keep the paper bowl as a backup only.
 - If the site goes down, run the doc's fallback: organisers spin on the team's behalf from the admin page, or use paper.
 - The site checks a small shared "is the draw open?" answer about every 10 s while a team waits for the draw, and every 30 s from 12:30 PM until their twist is out. Otherwise it checks every 5 minutes.
+- **Something went wrong?** The **Contingency** tab on `/admin` lists the fix for each problem.
