@@ -58,7 +58,7 @@ export default function AdminPage() {
 
 function Admin() {
   const toast = useToast();
-  const { data, refresh } = usePoll<Overview>("/api/admin/overview", 5000);
+  const { data, refresh } = usePoll<Overview>("/api/admin/overview", 10_000);
   const [tab, setTab] = useState<"teams" | "submissions" | "combos" | "add" | "admins">("teams");
   const [selected, setSelected] = useState<Set<string>>(new Set());
 

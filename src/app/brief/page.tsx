@@ -41,9 +41,9 @@ function BriefView() {
   const minute = useNow(60_000);
   // The clock runs in the browser, so the server is only asked every few
   // minutes (deadline changes). Exception: from 12:30 until the twist is
-  // out, check every 20s so the lever lights up soon after release.
+  // out, check every 30s so the lever lights up soon after release.
   const awaitingCurveball = !!data && !data.team.curveballReleased && minute >= CURVEBALL_WATCH_FROM;
-  const wantMs = awaitingCurveball ? 20_000 : SLOW_POLL;
+  const wantMs = awaitingCurveball ? 30_000 : SLOW_POLL;
   if (wantMs !== pollMs) setPollMs(wantMs);
   const [burst, setBurst] = useState(0);
   useEffect(() => preloadBells(), []);

@@ -16,7 +16,7 @@ type StageData = { state: { drawOpen: boolean; drawClosed: boolean }; teams: Sta
 
 /** Projector view: the latest spin lands big, every team's brief fills the grid. */
 export default function Stage() {
-  const { data } = usePoll<StageData>("/api/stage", 3000, "/login");
+  const { data } = usePoll<StageData>("/api/stage", 6000, "/login");
   const seen = useRef<Map<string, string | null> | null>(null);
   const [spot, setSpot] = useState<{ team: StageTeam; id: number } | null>(null);
   const now = useNow(1000);

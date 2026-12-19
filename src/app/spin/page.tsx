@@ -34,7 +34,7 @@ export default function SpinPage() {
 function Spin() {
   const router = useRouter();
   const toast = useToast();
-  const [pollMs, setPollMs] = useState<number | null>(4000);
+  const [pollMs, setPollMs] = useState<number | null>(8000);
   const { data, refresh } = usePoll<TeamView>("/api/me", pollMs);
   const [spinId, setSpinId] = useState(0);
   const [values, setValues] = useState<string[] | null>(null);
@@ -56,7 +56,7 @@ function Spin() {
   // Poll only while waiting on the organisers (draw opening). Everything else
   // this page changes itself, and a tab switch refetches anyway.
   const waitingForDraw = !!data && data.team.rulesAccepted && !data.brief && !data.team.isTest && (!data.state.drawOpen || data.state.drawClosed);
-  const wantMs = !data ? 4000 : waitingForDraw ? 3000 : data.team.locked ? null : 20000;
+  const wantMs = !data ? 8000 : waitingForDraw ? 10_000 : data.team.locked ? null : 60_000;
   if (wantMs !== pollMs) setPollMs(wantMs);
 
   useEffect(() => preloadBells(), []);
