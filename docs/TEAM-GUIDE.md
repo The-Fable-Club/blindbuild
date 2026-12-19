@@ -35,7 +35,7 @@ The site runs the Blind Build draw on 20 December (online). Teams spin for their
 | When | Do this |
 |---|---|
 | Before the draw | Check every team appears in the list. Add extra teams under **Add team**; the password is shown once, so share it with the team |
-| 9:00 | **Open spinning**. Share **Stage view** on screen if you want each spin shown live |
+| 9:00 | **Open spinning** |
 | About 9:30 | **Close draw**. Anyone who hasn't used their respin is locked on their first brief |
 | 9:30 | Nothing to press: every team's clock starts on its own. If the day runs late, change the deadline on `/admin` |
 | 12:00 PM | Round 1 GitHub submission deadline |

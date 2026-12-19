@@ -11,4 +11,4 @@ export function proxy(req: NextRequest) {
   return NextResponse.next();
 }
 
-export const config = { matcher: ["/spin", "/brief", "/admin/:path*", "/stage"] };
+export const config = { matcher: ["/spin", "/brief", "/admin/:path*"] };

@@ -323,24 +323,6 @@ export async function updateCombo(id: number, c: Omit<ComboRow, "id">) {
   );
 }
 
-export async function stageView() {
-  const o = await adminOverview();
-  return {
-    state: o.state,
-    teams: o.teams
-      .filter((t) => !t.isTest)
-      .map((t) => ({
-        id: t.id,
-        name: t.name,
-        tries: t.tries,
-        locked: t.locked,
-        spunAt: t.spunAt,
-        brief: t.combo ? brief(t.combo) : null,
-        curveball: t.combo && t.curveballRevealed ? t.combo.curveball : null,
-      })),
-  };
-}
-
 // Easy to read aloud and type: no 0/O/1/l/I.
 export function makePassword(len = 6) {
   const abc = "abcdefghjkmnpqrstuvwxyz23456789";
