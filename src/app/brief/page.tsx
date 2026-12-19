@@ -17,12 +17,12 @@ import { CurveballLetter, type LetterState } from "@/components/curveball-letter
 import { preloadBells, sleighBells } from "@/lib/sfx";
 import { ToastProvider, useToast } from "@/components/toast";
 import { api, useNow, usePoll } from "@/lib/client";
-import { eventTime, JUDGING, JUDGING_TIES, TIMELINE } from "@/lib/event";
+import { eventTime, JUDGING, JUDGING_TIES, REPO_HYGIENE, TIMELINE } from "@/lib/event";
 import type { TeamView } from "@/lib/game-types";
 
 const ease = [0.65, 0, 0.35, 1] as const;
 const SLOW_POLL = 5 * 60_000;
-const CURVEBALL_WATCH_FROM = eventTime("12:30").getTime();
+const CURVEBALL_WATCH_FROM = eventTime("12:45").getTime();
 const BUILD_START = eventTime("09:30").getTime();
 
 export default function BriefPage() {
@@ -40,7 +40,7 @@ function BriefView() {
   const { data, refresh } = usePoll<TeamView>("/api/me", pollMs);
   const minute = useNow(60_000);
   // The clock runs in the browser, so the server is only asked every few
-  // minutes (deadline changes). Exception: from 12:30 until the twist is
+  // minutes (deadline changes). Exception: from 12:45 until the twist is
   // out, check every 30s so the lever lights up soon after release.
   const awaitingCurveball = !!data && !data.team.curveballReleased && minute >= CURVEBALL_WATCH_FROM;
   const wantMs = awaitingCurveball ? 30_000 : SLOW_POLL;
@@ -94,7 +94,7 @@ function BriefView() {
         />
 
         <div className="mt-16 grid gap-10 lg:grid-cols-[1.1fr_1fr]">
-          <Submission data={data} onSaved={refresh} />
+          <Submission key={team.id} data={data} onSaved={refresh} />
           <Timeline />
         </div>
 
@@ -200,7 +200,7 @@ function Curveball({ data, onReveal, toastError }: { data: TeamView; onReveal: (
               <>
                 <h2 className="font-display text-3xl font-bold">Sealed for now.</h2>
                 <p className="mt-3 max-w-lg text-ink/70">
-                  Your Snowball twist is revealed at 12:30 PM, after the Round 1 submission deadline. When it is, this envelope wakes up: open it to see what changes. You
+                  Your Snowball twist is revealed at 12:45 PM, after the Round 1 submission deadline. When it is, this envelope wakes up: open it to see what changes. You
                   adapt to it without starting over.
                 </p>
               </>
@@ -238,25 +238,76 @@ function Curveball({ data, onReveal, toastError }: { data: TeamView; onReveal: (
 
 /* ----------------------------------------------------------- submission */
 
+function WordField({ label, hint, maxWords, value, onChange, rows = 4 }: { label: string; hint?: string; maxWords: number; value: string; onChange: (v: string) => void; rows?: number }) {
+  const words = value.trim().split(/\s+/).filter(Boolean).length;
+  return (
+    <label className="block">
+      <span className="text-sm font-semibold">{label}</span>
+      {hint && <span className="mt-0.5 block text-xs text-muted">{hint}</span>}
+      <textarea value={value} onChange={(e) => onChange(e.target.value)} rows={rows} className="field mt-1.5 resize-none" required />
+      <span className={`mt-1 block text-right text-xs ${words > maxWords ? "font-semibold text-clay" : "text-muted"}`}>
+        {words} / {maxWords} words
+      </span>
+    </label>
+  );
+}
+
+const fmtIstTime = (iso: string) => new Date(iso).toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit" });
+
 function Submission({ data, onSaved }: { data: TeamView; onSaved: () => Promise<unknown> }) {
   const toast = useToast();
-  const [repoUrl, setRepo] = useState(data.submission?.repoUrl ?? "");
-  const [demoUrl, setDemo] = useState(data.submission?.demoUrl ?? "");
-  const [note, setNote] = useState(data.submission?.note ?? "");
-  const [github, setGithub] = useState(data.submission?.githubUsernames ?? "");
+  const sub = data.submission;
+  const nowMs = useNow(15_000);
+  const r1Locked = nowMs > new Date(data.round1Deadline).getTime();
+  const finalClosed = nowMs > new Date(data.deadline).getTime();
+  const [previewRound, setPreviewRound] = useState<"r1" | "r2" | null>(null);
+  const round: "r1" | "r2" = data.viewingAsAdmin && previewRound ? previewRound : r1Locked ? "r2" : "r1";
+
+  const [repoUrl, setRepo] = useState(sub?.repoUrl ?? "");
+  const [demoUrl, setDemo] = useState(sub?.demoUrl ?? "");
+  const [github, setGithub] = useState(sub?.githubUsernames ?? "");
+  const [projectTitle, setProjectTitle] = useState(sub?.projectTitle ?? "");
+  const [r1Concept, setR1Concept] = useState(sub?.r1Concept ?? "");
+  const [r1Novelty, setR1Novelty] = useState(sub?.r1Novelty ?? "");
+  const [r1Challenge, setR1Challenge] = useState(sub?.r1Challenge ?? "");
+  const [r2Twist, setR2Twist] = useState(sub?.r2Twist ?? "");
+  const [r2DataFormat, setR2DataFormat] = useState(sub?.r2DataFormat ?? "");
+  const [r2Tech, setR2Tech] = useState(sub?.r2Tech ?? "");
+  const [r2Limits, setR2Limits] = useState(sub?.r2Limits ?? "");
   const [busy, setBusy] = useState(false);
   const [drop, setDrop] = useState(0);
-  const words = note.trim().split(/\s+/).filter(Boolean).length;
-  const closed = new Date(data.deadline).getTime() < new Date(data.now).getTime();
+
+  const isR1 = round === "r1";
+  const roundDone = isR1 ? !!sub?.r1SubmittedAt : !!sub?.r2SubmittedAt;
+  const closed = isR1 ? r1Locked && !data.viewingAsAdmin : finalClosed;
 
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
     setBusy(true);
     try {
-      await api("/api/team/submit", { repoUrl: repoUrl.trim(), demoUrl: demoUrl.trim(), note, githubUsernames: github });
+      if (isR1) {
+        await api("/api/team/submit-r1", {
+          repoUrl: repoUrl.trim(),
+          githubUsernames: github,
+          projectTitle,
+          concept: r1Concept,
+          novelty: r1Novelty,
+          challenge: r1Challenge,
+        });
+      } else {
+        await api("/api/team/submit-r2", {
+          repoUrl: repoUrl.trim(),
+          demoUrl: demoUrl.trim(),
+          githubUsernames: github,
+          twist: r2Twist,
+          dataFormat: r2DataFormat,
+          tech: r2Tech,
+          limits: r2Limits,
+        });
+      }
       setDrop((d) => d + 1);
       setTimeout(() => sleighBells(1500), 900);
-      toast(data.submission ? "Submission updated" : "Submitted! You can still edit until the deadline.", "good");
+      toast(roundDone ? "Submission updated" : isR1 ? "Round 1 submitted! Editable until the Round 1 deadline." : "Final project submitted! You can still edit until the deadline.", "good");
       await onSaved();
     } catch (err) {
       toast((err as Error).message, "error");
@@ -269,48 +320,149 @@ function Submission({ data, onSaved }: { data: TeamView; onSaved: () => Promise<
     <form onSubmit={save} className="card p-6 md:p-8">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <div className="text-[10px] font-bold tracking-label text-clay">SUBMISSION</div>
-          <h2 className="mt-1 font-display text-2xl font-bold">Ship it by {new Date(data.deadline).toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit" })}</h2>
+          <div className="text-[10px] font-bold tracking-label text-clay">{isR1 ? "ROUND 1 SUBMISSION" : "FINAL ROUND SUBMISSION"}</div>
+          <h2 className="mt-1 font-display text-2xl font-bold">Ship by {fmtIstTime(isR1 ? data.round1Deadline : data.deadline)}</h2>
         </div>
         <div className="flex items-center gap-3">
-          {data.submission && (
+          {roundDone && (
             <span className="inline-flex items-center gap-1.5 rounded-full bg-forest px-3 py-1 text-xs font-semibold text-cream">
-              <CheckCircle2 className="size-3.5" /> Submitted
+              <CheckCircle2 className="size-3.5" /> {isR1 ? "R1 submitted" : "Submitted"}
             </span>
           )}
-          <Stocking filled={!!data.submission} drop={drop} className="w-12 shrink-0" />
+          <Stocking filled={roundDone} drop={drop} className="w-12 shrink-0" />
         </div>
       </div>
-      <p className="mt-2 text-sm text-muted">Your team, members, brief and twist are attached automatically.</p>
+
+      {data.viewingAsAdmin && (
+        <div className="mt-3 inline-flex rounded-full border border-line bg-cream p-0.5 text-xs font-semibold">
+          {(["r1", "r2"] as const).map((r) => (
+            <button
+              key={r}
+              type="button"
+              onClick={() => setPreviewRound(r)}
+              className={`rounded-full px-3 py-1 transition-colors ${round === r ? "bg-ink text-cream" : "text-muted hover:text-ink"}`}
+            >
+              {r === "r1" ? "Round 1" : "Final round"}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <p className="mt-2 text-sm text-muted">
+        {isR1 ? "Locks at the Round 1 deadline, then the Final Round form opens here." : "Your team, members, brief, twist and Round 1 notes are attached automatically."}
+      </p>
 
       <fieldset disabled={closed || busy} className="mt-5 space-y-4 disabled:opacity-60">
         <label className="block">
-          <span className="flex items-center gap-2 text-sm font-semibold"><FolderGit2 className="size-4" /> GitHub repository</span>
-          <span className="text-xs text-muted">Must be <b className="text-clay">public</b>, with commit history from the event day.</span>
+          <span className="flex items-center gap-2 text-sm font-semibold">
+            <FolderGit2 className="size-4" /> GitHub repository
+          </span>
+          <span className="text-xs text-muted">
+            Must be <b className="text-clay">public</b>, with regular commits from the event day.
+          </span>
           <input value={repoUrl} onChange={(e) => setRepo(e.target.value)} placeholder="https://github.com/your-team/project" className="field mt-1.5" required />
         </label>
+
+        {!isR1 && (
+          <label className="block">
+            <span className="flex items-center gap-2 text-sm font-semibold">
+              <Link2 className="size-4" /> Deployment link <span className="text-xs font-normal text-muted">(optional, preferred)</span>
+            </span>
+            <span className="text-xs text-muted">A live, working URL of your product if hosted.</span>
+            <input value={demoUrl} onChange={(e) => setDemo(e.target.value)} placeholder="https://…" className="field mt-1.5" />
+          </label>
+        )}
+
         <label className="block">
-          <span className="flex items-center gap-2 text-sm font-semibold"><Link2 className="size-4" /> Deployment link</span>
-          <span className="text-xs text-muted">A live, working URL of your product.</span>
-          <input value={demoUrl} onChange={(e) => setDemo(e.target.value)} placeholder="https://…" className="field mt-1.5" required />
-        </label>
-        <label className="block">
-          <span className="flex items-center gap-2 text-sm font-semibold"><Users className="size-4" /> GitHub usernames of every member</span>
-          <span className="text-xs text-muted">Separated by commas. Sponsor prizes are sent to these accounts.</span>
+          <span className="flex items-center gap-2 text-sm font-semibold">
+            <Users className="size-4" /> GitHub usernames of every member
+          </span>
+          <span className="text-xs text-muted">Separated by commas. Used for repo commit checks and sponsor prizes.</span>
           <input value={github} onChange={(e) => setGithub(e.target.value)} placeholder="e.g. asha-dev, ravi07" autoComplete="off" className="field mt-1.5" required />
         </label>
-        <label className="block">
-          <span className="text-sm font-semibold">What it does and how AI is used</span>
-          <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={5} className="field mt-1.5 resize-none" required />
-          <span className={`mt-1 block text-right text-xs ${words > 100 ? "font-semibold text-clay" : "text-muted"}`}>{words} / 100 words</span>
-        </label>
+
+        {isR1 ? (
+          <>
+            <label className="block">
+              <span className="text-sm font-semibold">Project title and one-line pitch</span>
+              <input value={projectTitle} onChange={(e) => setProjectTitle(e.target.value)} placeholder="e.g. MandiVoice — spoken price alerts for small farmers" maxLength={200} className="field mt-1.5" required />
+            </label>
+            <WordField
+              label="What you're building"
+              hint="What does your project do, and how does your user go from opening it to getting value? Mention how it uses your assigned dataset and format."
+              maxWords={150}
+              value={r1Concept}
+              onChange={setR1Concept}
+            />
+            <WordField
+              label="What exists & what's new"
+              hint="What websites, apps or tools already exist for this user, dataset or format? Where do they fall short, and what makes yours unique?"
+              maxWords={120}
+              value={r1Novelty}
+              onChange={setR1Novelty}
+            />
+            <WordField
+              label="Hardest challenge with this combo"
+              hint="What is the hardest challenge in combining your dataset, user and format, and how will you solve it?"
+              maxWords={100}
+              value={r1Challenge}
+              onChange={setR1Challenge}
+              rows={3}
+            />
+          </>
+        ) : (
+          <>
+            <WordField
+              label="How you handled the twist (and what changed since Round 1)"
+              hint="How does your design meet the twist? Explain what you changed or decided because of it, and what changed since Round 1."
+              maxWords={150}
+              value={r2Twist}
+              onChange={setR2Twist}
+            />
+            <WordField
+              label="Data & format in practice"
+              hint="Which tables and columns you used, what you computed from them, one insight you found, and why your assigned format is right for your user."
+              maxWords={150}
+              value={r2DataFormat}
+              onChange={setR2DataFormat}
+            />
+            <WordField
+              label="Tech & AI approach"
+              hint="Your tech stack, architecture, and any AI or ML used."
+              maxWords={120}
+              value={r2Tech}
+              onChange={setR2Tech}
+              rows={3}
+            />
+            <WordField
+              label="What's rough & what's next"
+              hint="What doesn't work yet, what the data can't tell you, and what you would build next."
+              maxWords={80}
+              value={r2Limits}
+              onChange={setR2Limits}
+              rows={3}
+            />
+          </>
+        )}
+
         <div className="rounded-2xl bg-clay/10 px-4 py-3 text-sm text-clay-2">
-          <b>Your GitHub repo must be public.</b> Open the link in a private or incognito window before you submit. If it asks you to log in, judges can&apos;t see it.
+          <b>Keep your GitHub repo public and clean.</b> Regular commits from all members, clear branch names, a runnable README with dataset credit &amp; licence, and no committed secrets.
         </div>
         <button className="flex w-full items-center justify-center gap-2 rounded-full bg-clay py-3.5 font-semibold text-white transition-colors duration-500 hover:bg-clay-2">
-          {busy ? <Loader2 className="size-5 animate-spin" /> : <><Send className="size-4" /> {closed ? "Submissions closed" : data.submission ? "Update submission" : "Submit"}</>}
+          {busy ? <Loader2 className="size-5 animate-spin" /> : <><Send className="size-4" /> {closed ? (isR1 ? "Round 1 closed" : "Submissions closed") : roundDone ? "Update submission" : isR1 ? "Submit Round 1" : "Submit final project"}</>}
         </button>
       </fieldset>
+
+      {!isR1 && sub?.r1SubmittedAt && (
+        <details className="mt-5 rounded-2xl border border-line bg-cream/60 px-4 py-3 text-xs text-muted">
+          <summary className="cursor-pointer font-semibold text-ink">View locked Round 1 submission ({sub.projectTitle || "Saved"})</summary>
+          <div className="mt-3 space-y-2 leading-relaxed">
+            <p><b className="text-ink">What you&apos;re building:</b> {sub.r1Concept}</p>
+            <p><b className="text-ink">What exists &amp; what&apos;s new:</b> {sub.r1Novelty}</p>
+            <p><b className="text-ink">Hardest challenge:</b> {sub.r1Challenge}</p>
+          </div>
+        </details>
+      )}
     </form>
   );
 }
@@ -397,33 +549,74 @@ function Judging() {
   return (
     <section className="mt-16">
       <div className="text-[10px] font-bold tracking-label text-clay">HOW YOU&apos;RE JUDGED</div>
-      <h2 className="mt-1 font-display text-2xl font-bold">Two rounds, each out of 100</h2>
-      <p className="mt-1 max-w-2xl text-sm text-muted">We judge how well your product serves the drawn user with the drawn data, not how complex your code is.</p>
+      <h2 className="mt-1 font-display text-2xl font-bold">Two rounds, 30% + 70%</h2>
+      <p className="mt-1 max-w-2xl text-sm text-muted">We judge how well your product serves the drawn user with the drawn data, plus clean GitHub hygiene.</p>
       <div className="mt-6 grid gap-8 lg:grid-cols-2">
-        {JUDGING.map((round) => (
-          <div key={round.title} className="card p-6">
-            <div className="flex items-baseline justify-between gap-3">
-              <h3 className="font-display text-lg font-bold">{round.title}</h3>
-              <span className="text-xs font-semibold text-muted">{round.when}</span>
-            </div>
-            <p className="mt-1 text-sm text-muted">{round.intro}</p>
-            <div className="mt-4 divide-y divide-line">
-              {round.items.map((j, i) => (
-                <div key={j.name} className="grid grid-cols-[8.5rem_1fr_2rem] items-center gap-3 py-2.5">
-                  <div className="font-display text-sm font-bold">{j.name}</div>
-                  <div>
-                    <div className="h-2 overflow-hidden rounded-full bg-blush">
-                      <motion.div initial={{ width: 0 }} whileInView={{ width: `${(j.pts / 25) * 100}%` }} viewport={{ once: true }} transition={{ duration: 1.1, delay: i * 0.08, ease }} className="h-full rounded-full bg-clay" />
+        {JUDGING.map((round) => {
+          const maxPts = Math.max(25, ...round.items.map((x) => x.pts));
+          return (
+            <div key={round.title} className="card p-6">
+              <div className="flex items-baseline justify-between gap-3">
+                <h3 className="font-display text-lg font-bold">{round.title}</h3>
+                <span className="text-xs font-semibold text-muted">{round.when}</span>
+              </div>
+              <p className="mt-1 text-sm text-muted">{round.intro}</p>
+              <div className="mt-4 divide-y divide-line">
+                {round.items.map((j, i) => (
+                  <div key={j.name} className="grid grid-cols-[8.5rem_1fr_2rem] items-center gap-3 py-2.5">
+                    <div className="font-display text-sm font-bold">{j.name}</div>
+                    <div>
+                      <div className="h-2 overflow-hidden rounded-full bg-blush">
+                        <motion.div initial={{ width: 0 }} whileInView={{ width: `${(j.pts / maxPts) * 100}%` }} viewport={{ once: true }} transition={{ duration: 1.1, delay: i * 0.08, ease }} className="h-full rounded-full bg-clay" />
+                      </div>
+                      <div className="mt-1 text-xs text-muted">{j.q}</div>
                     </div>
-                    <div className="mt-1 text-xs text-muted">{j.q}</div>
+                    <div className="text-right font-display text-lg font-bold">{j.pts}</div>
                   </div>
-                  <div className="text-right font-display text-lg font-bold">{j.pts}</div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
+
+      <div className="card mt-8 p-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <h3 className="font-display text-lg font-bold">{REPO_HYGIENE.title}</h3>
+          <span className="text-xs font-semibold text-muted">{REPO_HYGIENE.subtitle}</span>
+        </div>
+        <div className="mt-4 grid gap-x-8 divide-y divide-line lg:grid-cols-2 lg:divide-y-0">
+          {REPO_HYGIENE.items.map((h) => (
+            <div key={h.name} className="grid grid-cols-[9rem_1fr_1.75rem] items-center gap-3 border-b border-line py-2.5">
+              <div className="font-display text-sm font-bold">{h.name}</div>
+              <div className="text-xs text-muted">{h.detail}</div>
+              <div className="text-right font-display text-base font-bold">{h.pts}</div>
+            </div>
+          ))}
+        </div>
+        <div className="mt-5 grid gap-6 border-t border-line pt-4 text-xs md:grid-cols-2">
+          <div>
+            <div className="font-bold tracking-label text-clay uppercase">Quick judge checklist</div>
+            <ul className="mt-2 list-disc space-y-1 pl-4 text-muted">
+              {REPO_HYGIENE.checklist.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <div className="font-bold tracking-label text-clay uppercase">Penalties</div>
+            <ul className="mt-2 space-y-1 text-muted">
+              {REPO_HYGIENE.penalties.map((p) => (
+                <li key={p.label} className="flex justify-between gap-3">
+                  <span>{p.label}</span>
+                  <b className="text-clay">{p.pts}</b>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+
       <p className="mt-3 text-xs text-muted">{JUDGING_TIES}</p>
     </section>
   );

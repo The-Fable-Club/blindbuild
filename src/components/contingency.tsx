@@ -88,7 +88,7 @@ const GROUPS: Group[] = [
         steps: [
           "Teams tab: a 'twist out' chip means it was sent, 'twist seen' means they opened it.",
           "Tick the rows without a chip → Release to selected, or open a row → Release twist.",
-          "Ask them to reload the Brief page. It checks every 30 seconds from 12:30 PM, so wait up to a minute.",
+          "Ask them to reload the Brief page. It checks every 30 seconds from 12:45 PM, so wait up to a minute.",
         ],
       },
       {
@@ -102,8 +102,8 @@ const GROUPS: Group[] = [
     items: [
       {
         problem: "The day runs late, or you need to move the deadline for everyone",
-        steps: ["Submission deadline card → Change, pick the new time → save.", "The build clock and timeline follow on their own."],
-        note: "There is one deadline. Round 1 at 12:00 is a timeline note, not enforced by the site.",
+        steps: ["Round 1 or Final deadline card → Change, pick the new time → save.", "The build clock and timeline follow on their own."],
+        note: "There are two deadlines: Round 1 (12:30 PM, the site locks Round 1 and opens the final form after it) and the final one (3:30 PM).",
       },
       {
         problem: "One team needs more time",
