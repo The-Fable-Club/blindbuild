@@ -38,9 +38,9 @@ The site runs the Blind Build draw on 20 December (online). Teams spin for their
 | 9:00 | **Open spinning** |
 | About 9:30 | **Close draw**. Anyone who hasn't used their respin is locked on their first brief |
 | 9:30 | Nothing to press: every team's clock starts on its own. If the day runs late, change the deadline on `/admin` |
-| 12:00 PM | Round 1 GitHub submission deadline |
-| 12:30 PM | **Release to all** sends out the Snowball twists. To release to only some teams, tick their rows and use **Release to selected** |
-| 3:30 PM | Submissions close by themselves. **Submissions** tab → **Export CSV** for the judges (final evaluations 3:30–4:30 PM, results 5:00 PM) |
+| 12:30 PM | Round 1 GitHub submission deadline |
+| 12:45 PM | **Release to all** sends out the Snowball twists. To release to only some teams, tick their rows and use **Release to selected** |
+| 3:30 PM | Submissions close by themselves. **Submissions** tab → **Export CSV** for the judges (final evaluations 4:00–5:00 PM, results after 6:00 PM) |
 
 **Clicking a team row** shows its brief, twist and submission, plus these buttons:
 - **Spin for team**: when a team can't log in, or a laptop dies

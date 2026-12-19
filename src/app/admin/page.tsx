@@ -9,6 +9,7 @@ import { Loading } from "@/components/loading";
 import { ToastProvider, useToast } from "@/components/toast";
 import { Contingency } from "@/components/contingency";
 import { api, logout, usePoll } from "@/lib/client";
+import type { SubmissionData } from "@/lib/game-types";
 
 const ease = [0.65, 0, 0.35, 1] as const;
 
@@ -38,12 +39,12 @@ type TeamRow = {
   spunAt: string | null;
   submitExtension: string | null;
   combo: Combo | null;
-  submission: { repoUrl: string; demoUrl: string; note: string; githubUsernames: string; submittedAt: string | null; updatedAt: string | null } | null;
+  submission: SubmissionData | null;
 };
 type Overview = {
   username: string;
   now: string;
-  state: { drawOpen: boolean; drawClosed: boolean; submitDeadline: string };
+  state: { drawOpen: boolean; drawClosed: boolean; round1Deadline: string; submitDeadline: string };
   teams: TeamRow[];
   combos: Combo[];
   admins: string[];
@@ -92,7 +93,8 @@ function Admin() {
     { k: "Locked", v: real.filter((t) => t.locked).length },
     { k: "Twist out", v: real.filter((t) => t.curveballReleased).length },
     { k: "Twist seen", v: real.filter((t) => t.curveballRevealed).length },
-    { k: "Submitted", v: real.filter((t) => t.submission).length },
+    { k: "R1 done", v: real.filter((t) => t.submission?.r1SubmittedAt).length },
+    { k: "Final done", v: real.filter((t) => t.submission?.r2SubmittedAt).length },
     { k: "Briefs free", v: data.combos.filter((c) => !c.heldBy).length },
   ];
   const drawLabel = data.state.drawClosed ? "Closed" : data.state.drawOpen ? "Open" : "Not open";
@@ -179,8 +181,9 @@ function Admin() {
           </div>
 
           <DeadlineCard
+            round1Deadline={data.state.round1Deadline}
             deadline={data.state.submitDeadline}
-            onSet={(when) => act({ action: "deadline", when }, "Deadline updated")}
+            onSet={(when, round) => act({ action: "deadline", when, round }, round === "r1" ? "Round 1 deadline updated" : "Final deadline updated")}
           />
         </div>
 
@@ -233,16 +236,16 @@ function CtlButton({ children, icon, onClick, strong, light, disabled }: { child
   );
 }
 
-function DeadlineCard({ deadline, onSet }: { deadline: string; onSet: (iso: string) => void }) {
+function DeadlineRow({ label, iso, onSet }: { label: string; iso: string; onSet: (iso: string) => void }) {
   const [edit, setEdit] = useState(false);
-  const local = toIstInput(deadline);
+  const local = toIstInput(iso);
   const [val, setVal] = useState(local);
   return (
-    <div className="card p-5">
-      <div className="text-[10px] font-bold tracking-label text-clay">SUBMISSION DEADLINE (IST)</div>
+    <div>
+      <div className="text-[10px] font-bold tracking-label text-clay">{label}</div>
       {edit ? (
-        <div className="mt-3 flex gap-2">
-          <input type="datetime-local" value={val} onChange={(e) => setVal(e.target.value)} className="field py-2 text-sm" />
+        <div className="mt-2 flex gap-2">
+          <input type="datetime-local" value={val} onChange={(e) => setVal(e.target.value)} className="field py-1.5 text-sm" />
           <button
             onClick={() => {
               onSet(`${val}:00+05:30`);
@@ -254,14 +257,23 @@ function DeadlineCard({ deadline, onSet }: { deadline: string; onSet: (iso: stri
           </button>
         </div>
       ) : (
-        <div className="mt-2 flex items-center justify-between">
-          <div className="font-display text-xl font-bold">{fmtIst(deadline, true)}</div>
+        <div className="mt-1 flex items-center justify-between">
+          <div className="font-display text-lg font-bold">{fmtIst(iso, true)}</div>
           <button onClick={() => (setVal(local), setEdit(true))} className="text-sm font-semibold text-clay underline-offset-4 hover:underline">
             Change
           </button>
         </div>
       )}
-      <p className="mt-3 border-t border-line pt-3 text-xs text-muted">Build runs 9:30 AM to this time. Team clocks count down to it on their own, no start needed.</p>
+    </div>
+  );
+}
+
+function DeadlineCard({ round1Deadline, deadline, onSet }: { round1Deadline: string; deadline: string; onSet: (iso: string, round: "r1" | "final") => void }) {
+  return (
+    <div className="card space-y-3 p-5">
+      <DeadlineRow label="ROUND 1 DEADLINE (IST)" iso={round1Deadline} onSet={(w) => onSet(w, "r1")} />
+      <DeadlineRow label="FINAL DEADLINE (IST)" iso={deadline} onSet={(w) => onSet(w, "final")} />
+      <p className="border-t border-line pt-2.5 text-xs text-muted">Round 2 opens once Round 1 locks. Team clocks count down to Final on their own.</p>
     </div>
   );
 }
@@ -275,7 +287,8 @@ function Status({ t }: { t: TeamRow }) {
       {!t.combo && chip(t.rulesAccepted ? "ready to spin" : "rules not accepted", "bg-line text-muted")}
       {t.combo && chip(t.locked ? "locked" : `try ${t.tries}/2`, t.locked ? "bg-ink text-cream" : "bg-peach text-clay-2")}
       {t.curveballRevealed ? chip("twist seen", "bg-clay text-white") : t.curveballReleased ? chip("twist out", "bg-peach text-clay-2") : null}
-      {t.submission && chip("submitted", "bg-pine text-white")}
+      {t.submission?.r1SubmittedAt && chip("R1", "bg-forest text-cream")}
+      {t.submission?.r2SubmittedAt && chip("Final", "bg-pine text-white")}
     </div>
   );
 }
@@ -358,12 +371,17 @@ function TeamDetail({ t, act }: { t: TeamRow; act: (b: Record<string, unknown>, 
           <div className="text-muted">Hasn&apos;t spun yet. Rules {t.rulesAccepted ? "accepted" : "not accepted"}.</div>
         )}
         {t.submission && (
-          <div className="rounded-xl bg-paper p-3">
-            <div className="text-[10px] font-bold tracking-label text-clay">SUBMISSION · {fmtIst(t.submission.updatedAt)}</div>
+          <div className="space-y-1.5 rounded-xl bg-paper p-3 text-xs">
+            <div className="text-[10px] font-bold tracking-label text-clay">
+              SUBMISSION · {t.submission.r1SubmittedAt ? `R1 ${fmtIst(t.submission.r1UpdatedAt)}` : ""}
+              {t.submission.r1SubmittedAt && t.submission.r2SubmittedAt ? " · " : ""}
+              {t.submission.r2SubmittedAt ? `Final ${fmtIst(t.submission.r2UpdatedAt)}` : ""}
+            </div>
+            {t.submission.projectTitle && <div className="text-sm font-semibold">{t.submission.projectTitle}</div>}
             <a className="block truncate text-clay underline" href={t.submission.repoUrl} target="_blank" rel="noreferrer">{t.submission.repoUrl}</a>
-            <a className="block truncate text-clay underline" href={t.submission.demoUrl} target="_blank" rel="noreferrer">{t.submission.demoUrl}</a>
-            <p className="mt-1 text-muted">{t.submission.note}</p>
-            {t.submission.githubUsernames && <p className="mt-1 text-xs text-muted">GitHub: {t.submission.githubUsernames}</p>}
+            {t.submission.demoUrl && <a className="block truncate text-clay underline" href={t.submission.demoUrl} target="_blank" rel="noreferrer">{t.submission.demoUrl}</a>}
+            {t.submission.githubUsernames && <p className="text-muted">GitHub: {t.submission.githubUsernames}</p>}
+            <SubmissionAnswers s={t.submission} />
           </div>
         )}
         <div className="text-xs text-muted">
@@ -424,11 +442,75 @@ function SmallBtn({ children, onClick, danger }: { children: React.ReactNode; on
 
 /* ---------------------------------------------------------- submissions */
 
+function SubmissionAnswers({ s }: { s: SubmissionData }) {
+  const rows = [
+    ["R1 Concept", s.r1Concept],
+    ["R1 Novelty", s.r1Novelty],
+    ["R1 Challenge", s.r1Challenge],
+    ["Twist & changes", s.r2Twist],
+    ["Data & format", s.r2DataFormat],
+    ["Tech & AI", s.r2Tech],
+    ["Limits & next", s.r2Limits],
+    ["Legacy note", s.note],
+  ].filter(([, v]) => v);
+  return (
+    <div className="space-y-1.5 pt-1 text-xs">
+      {rows.map(([k, v]) => (
+        <p key={k} className="text-muted">
+          <b className="text-ink">{k}:</b> {v}
+        </p>
+      ))}
+    </div>
+  );
+}
+
 function Submissions({ teams }: { teams: TeamRow[] }) {
   const done = teams.filter((t) => t.submission);
   const exportCsv = () => {
-    const head = ["team_id", "team", "members", "github_usernames", "dataset", "user", "format", "twist", "repo", "demo", "note", "submitted_at"];
-    const rows = teams.map((t) => [t.id, t.name, t.members.join("; "), t.submission?.githubUsernames, t.combo?.dataset, t.combo?.target_user, t.combo?.mission, t.combo?.curveball, t.submission?.repoUrl, t.submission?.demoUrl, t.submission?.note, t.submission?.updatedAt]);
+    const head = [
+      "team_id",
+      "team",
+      "members",
+      "github_usernames",
+      "dataset",
+      "user",
+      "format",
+      "twist",
+      "project_title",
+      "repo",
+      "deployment",
+      "r1_concept",
+      "r1_novelty",
+      "r1_challenge",
+      "r1_updated_at",
+      "r2_twist",
+      "r2_data_format",
+      "r2_tech",
+      "r2_limits",
+      "r2_updated_at",
+    ];
+    const rows = teams.map((t) => [
+      t.id,
+      t.name,
+      t.members.join("; "),
+      t.submission?.githubUsernames,
+      t.combo?.dataset,
+      t.combo?.target_user,
+      t.combo?.mission,
+      t.combo?.curveball,
+      t.submission?.projectTitle,
+      t.submission?.repoUrl,
+      t.submission?.demoUrl,
+      t.submission?.r1Concept,
+      t.submission?.r1Novelty,
+      t.submission?.r1Challenge,
+      t.submission?.r1UpdatedAt,
+      t.submission?.r2Twist,
+      t.submission?.r2DataFormat,
+      t.submission?.r2Tech,
+      t.submission?.r2Limits,
+      t.submission?.r2UpdatedAt,
+    ]);
     const csv = [head, ...rows].map((r) => r.map((c) => `"${String(c ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
@@ -444,25 +526,35 @@ function Submissions({ teams }: { teams: TeamRow[] }) {
         </button>
       </div>
       <div className="mt-4 grid gap-4 md:grid-cols-2">
-        {done.map((t, i) => (
-          <motion.div key={t.id} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04, duration: 0.5, ease }} className="card p-5">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <div className="text-[10px] font-bold tracking-label text-clay">{t.id}</div>
-                <div className="font-display text-lg font-bold">{t.name}</div>
+        {done.map((t, i) => {
+          const s = t.submission!;
+          return (
+            <motion.div key={t.id} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04, duration: 0.5, ease }} className="card p-5">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <div className="text-[10px] font-bold tracking-label text-clay">{t.id}</div>
+                  <div className="font-display text-lg font-bold">{s.projectTitle || t.name}</div>
+                  {s.projectTitle && <div className="text-xs text-muted">{t.name}</div>}
+                </div>
+                <div className="flex flex-col items-end gap-1 text-right text-xs text-muted">
+                  <div className="flex gap-1">
+                    {s.r1SubmittedAt && <span className="rounded-full bg-forest px-2 py-0.5 text-[10px] font-bold text-cream">R1</span>}
+                    {s.r2SubmittedAt && <span className="rounded-full bg-pine px-2 py-0.5 text-[10px] font-bold text-white">Final</span>}
+                  </div>
+                  <span>{fmtIst(s.r2UpdatedAt ?? s.r1UpdatedAt ?? s.updatedAt)}</span>
+                </div>
               </div>
-              <div className="text-right text-xs text-muted">{fmtIst(t.submission!.updatedAt)}</div>
-            </div>
-            <div className="mt-2 text-xs text-muted">
-              {t.combo?.dataset} · {t.combo?.target_user} · {t.combo?.mission} · ⚡ {t.combo?.curveball}
-            </div>
-            <p className="mt-3 text-sm">{t.submission!.note}</p>
-            <div className="mt-3 flex flex-wrap gap-2 text-sm">
-              <a href={t.submission!.repoUrl} target="_blank" rel="noreferrer" className="rounded-full bg-forest px-3 py-1 font-semibold text-cream">Repo</a>
-              <a href={t.submission!.demoUrl} target="_blank" rel="noreferrer" className="rounded-full bg-clay px-3 py-1 font-semibold text-white">Demo</a>
-            </div>
-          </motion.div>
-        ))}
+              <div className="mt-2 text-xs text-muted">
+                {t.combo?.dataset} · {t.combo?.target_user} · {t.combo?.mission} · ⚡ {t.combo?.curveball}
+              </div>
+              <SubmissionAnswers s={s} />
+              <div className="mt-3 flex flex-wrap gap-2 text-sm">
+                <a href={s.repoUrl} target="_blank" rel="noreferrer" className="rounded-full bg-forest px-3 py-1 font-semibold text-cream">Repo</a>
+                {s.demoUrl && <a href={s.demoUrl} target="_blank" rel="noreferrer" className="rounded-full bg-clay px-3 py-1 font-semibold text-white">Deployment</a>}
+              </div>
+            </motion.div>
+          );
+        })}
       </div>
     </div>
   );

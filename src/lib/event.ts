@@ -2,7 +2,7 @@
 export const EVENT = {
   date: "20 December 2026",
   dateShort: "Sun, 20 Dec",
-  time: "9:00 AM – 5:00 PM",
+  time: "9:00 AM – 6:00 PM+",
   venue: "Online",
   drawAt: "2026-12-20T09:00:00+05:30",
   teamSize: "1–3 members",
@@ -11,12 +11,12 @@ export const EVENT = {
 // From the participant guide. Descriptions hedge: times can move on the day.
 export const TIMELINE: { at: string; end?: string; title: string; desc: string; key?: boolean }[] = [
   { at: "09:00", end: "09:30", title: "Starting, teams login", desc: "30 min", key: true },
-  { at: "09:30", end: "12:00", title: "Build Session #1", desc: "2 hr 30 min", key: true },
-  { at: "12:00", title: "Round 1: GitHub submission", desc: "Deadline" },
-  { at: "12:30", title: "Snowball twist revealed", desc: "Adapt without starting over", key: true },
-  { at: "12:30", end: "15:30", title: "Build Session #2", desc: "3 hours", key: true },
-  { at: "15:30", end: "16:30", title: "Round 2: final evaluations", desc: "One-to-one judging", key: true },
-  { at: "17:00", title: "Results announced", desc: "Winners and prizes" },
+  { at: "09:30", end: "12:30", title: "Build Session #1", desc: "3 hours", key: true },
+  { at: "12:30", title: "Round 1: GitHub submission", desc: "Deadline" },
+  { at: "12:45", title: "Snowball twist revealed", desc: "Adapt without starting over", key: true },
+  { at: "12:45", end: "15:30", title: "Build Session #2", desc: "2 hr 45 min", key: true },
+  { at: "16:00", end: "17:00", title: "Round 2: final evaluations", desc: "One-to-one judging", key: true },
+  { at: "18:00", title: "Results announced", desc: "Expected after 6 PM · Winners and prizes" },
 ];
 
 export const RULES = [
@@ -37,32 +37,57 @@ export type JudgingRound = { title: string; when: string; intro: string; items: 
 export const JUDGING: JudgingRound[] = [
   {
     title: "Round 1 evaluation",
-    when: "around 12:00 PM",
-    intro: "Judges review what you have built on your brief so far, before the twist. Show your idea, your data and a working prototype.",
+    when: "around 12:30 PM · 30% weightage",
+    intro: "Judges review your Round 1 GitHub submission and design plan before the twist.",
     items: [
-      { name: "User fit", pts: 25, q: "Does the idea truly solve a need for the drawn user?" },
-      { name: "Use of the dataset", pts: 20, q: "Is the data central, not a token add-on?" },
-      { name: "AI integration", pts: 20, q: "Is AI doing real, useful work?" },
-      { name: "Progress", pts: 15, q: "Is there a working prototype and a clear plan for the rest?" },
-      { name: "Format fit", pts: 10, q: "Does the product suit the drawn format?" },
-      { name: "Idea clarity", pts: 10, q: "Can you explain what you are building and why?" },
+      { name: "Project clarity & flow", pts: 30, q: "What the product does, how the user gets value, and how dataset and format fit." },
+      { name: "Existing work & gap", pts: 20, q: "What tools already exist for this user or data, and where they fall short." },
+      { name: "Novelty", pts: 30, q: "What is new or unique compared to existing work?" },
+      { name: "Combo integration", pts: 20, q: "Solving the hardest challenge in combining dataset, user and format." },
     ],
   },
   {
     title: "Final evaluation",
-    when: "around 3:30 PM",
-    intro: "Demo your finished product, including how it handles the twist, then answer the judges' questions. Slides are optional; show the working product.",
+    when: "4:00 – 5:00 PM · 70% weightage",
+    intro: "One-to-one demo of your finished product, including how it handles the twist and your repo quality.",
     items: [
-      { name: "User fit", pts: 25, q: "Would the drawn user actually use this?" },
-      { name: "Data and AI", pts: 20, q: "Are the data and AI central to the value?" },
-      { name: "Twist handling", pts: 20, q: "Is the twist part of the design, not a patch?" },
-      { name: "Working demo", pts: 15, q: "Does it run live without breaking?" },
-      { name: "Creativity and impact", pts: 10, q: "Is the idea fresh and meaningful?" },
-      { name: "Presentation and Q&A", pts: 10, q: "Clear, confident, and can you explain your build?" },
+      { name: "Twist handling", pts: 20, q: "Is the twist part of the design and decision-making, not a patch?" },
+      { name: "Product & user value", pts: 15, q: "Clear pitch, working experience, and real value for the drawn user." },
+      { name: "Dataset use & insight", pts: 15, q: "Tables, columns, computations, and a real insight from the data." },
+      { name: "GitHub docs & hygiene", pts: 15, q: "Clean README, regular commits, branches, structure, and reproducibility." },
+      { name: "Novelty & evolution", pts: 10, q: "What makes it different and how it evolved since Round 1?" },
+      { name: "Format fit", pts: 10, q: "Why the assigned format is the right delivery for your user." },
+      { name: "Technical & AI approach", pts: 10, q: "Solid stack, architecture, and AI/ML doing real, useful work." },
+      { name: "Limitations & next steps", pts: 5, q: "Honest look at gaps, data limits, and what comes next." },
     ],
   },
 ];
 export const JUDGING_TIES = "Ties are broken by User fit, then Twist handling.";
+
+export const REPO_HYGIENE = {
+  title: "GitHub documentation and hygiene",
+  subtitle: "15 marks of the final round",
+  items: [
+    { name: "README quality", pts: 5, detail: "Project name and one-line pitch, problem and user, screenshots, features, tech stack, setup and run steps that work, dataset credit and licence, team members." },
+    { name: "Twist and format documented", pts: 2, detail: "A section saying how the twist and format shaped the design." },
+    { name: "Commit history", pts: 3, detail: "Regular commits from all members, clear messages (e.g. feat: add venue filter), no giant “final commit” dump." },
+    { name: "Branches", pts: 2, detail: "Sensible branch names (feature/..., fix/...), no leftover junk branches, a clean main." },
+    { name: "Repo structure", pts: 2, detail: "Logical folders, no committed secrets or node_modules, a .gitignore, and a licence file." },
+    { name: "Reproducibility & links", pts: 1, detail: "Public GitHub link and deployment link (if any) work, and a fresh clone runs in 10 minutes or less." },
+  ],
+  checklist: [
+    "Can a judge run it from the README alone?",
+    "Does every member have commits?",
+    "Are there any API keys in the code?",
+    "Do all links open?",
+    "Is the dataset credited with its licence?",
+  ],
+  penalties: [
+    { label: "Secrets or API keys in the repo", pts: "-3" },
+    { label: "A single commit or a commit made after the deadline", pts: "-3" },
+    { label: "Broken or missing links", pts: "-1 each" },
+  ],
+};
 
 /** "13:30" on event day -> Date (IST). */
 export const eventTime = (hhmm: string) => new Date(`2026-12-20T${hhmm}:00+05:30`);

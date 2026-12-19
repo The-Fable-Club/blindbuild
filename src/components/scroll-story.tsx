@@ -259,7 +259,7 @@ export function ScrollStory() {
               <br />
               <span className="text-peach">hour by hour.</span>
             </h2>
-            <p className="mt-4 max-w-sm text-cream/70">Building runs from 9:30 AM, with Round 1 submission at 12:00 PM, the twist at 12:30 PM, and final evaluations after Round 2. Your brief page has a clock that counts down to the deadline. Times may shift a little on the day.</p>
+            <p className="mt-4 max-w-sm text-cream/70">Building runs from 9:30 AM, with Round 1 submission at 12:30 PM, the twist at 12:45 PM, and final evaluations from 4:00 to 5:00 PM. Your brief page has a clock that counts down to the deadline. Times may shift a little on the day.</p>
           </div>
           {TIMELINE.map((t, i) => (
             <div
@@ -314,7 +314,7 @@ export function ScrollStory() {
             <Kicker n="05" t="The Snowball twist" />
             <h2 className="mt-3 font-display text-4xl font-extrabold md:text-5xl">Then things might shift.</h2>
             <p className="mt-4 text-lg text-ink/70">
-              At 12:30 PM, after the Round 1 submission deadline, the organisers release the Snowball twists. The envelope on your brief page wakes up: break the seal and take the letter out. No swaps. You adapt to it <i>without starting over</i>, and ignoring it will be penalised.
+              At 12:45 PM, after the Round 1 submission deadline, the organisers release the Snowball twists. The envelope on your brief page wakes up: break the seal and take the letter out. No swaps. You adapt to it <i>without starting over</i>, and ignoring it will be penalised.
             </p>
           </div>
         </div>

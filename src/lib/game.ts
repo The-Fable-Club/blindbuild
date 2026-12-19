@@ -36,13 +36,57 @@ type ComboRow = {
   curveball: string;
   curveball_desc: string;
 };
-type StateRow = { draw_open: boolean; draw_closed: boolean; submit_deadline: string | Date };
-type SubmissionRow = { team_id: string; repo_url: string; demo_url: string; note: string; github_usernames: string; submitted_at: string | Date; updated_at: string | Date };
+type StateRow = { draw_open: boolean; draw_closed: boolean; round1_deadline: string | Date; submit_deadline: string | Date };
+type SubmissionRow = {
+  team_id: string;
+  repo_url: string;
+  demo_url: string;
+  note: string;
+  github_usernames: string;
+  project_title: string;
+  r1_concept: string;
+  r1_novelty: string;
+  r1_challenge: string;
+  r1_submitted_at: string | Date | null;
+  r1_updated_at: string | Date | null;
+  r2_twist: string;
+  r2_data_format: string;
+  r2_tech: string;
+  r2_limits: string;
+  r2_submitted_at: string | Date | null;
+  r2_updated_at: string | Date | null;
+  submitted_at: string | Date;
+  updated_at: string | Date;
+};
 
-const iso = (d: string | Date | null) => (d == null ? null : new Date(d).toISOString());
+const iso = (d: string | Date | null | undefined) => (d == null ? null : new Date(d).toISOString());
+
+function mapSubmission(s: Omit<SubmissionRow, "team_id"> | null): SubmissionData | null {
+  if (!s) return null;
+  return {
+    repoUrl: s.repo_url,
+    demoUrl: s.demo_url ?? "",
+    note: s.note ?? "",
+    githubUsernames: s.github_usernames ?? "",
+    projectTitle: s.project_title ?? "",
+    r1Concept: s.r1_concept ?? "",
+    r1Novelty: s.r1_novelty ?? "",
+    r1Challenge: s.r1_challenge ?? "",
+    r1SubmittedAt: iso(s.r1_submitted_at),
+    r1UpdatedAt: iso(s.r1_updated_at),
+    r2Twist: s.r2_twist ?? "",
+    r2DataFormat: s.r2_data_format ?? "",
+    r2Tech: s.r2_tech ?? "",
+    r2Limits: s.r2_limits ?? "",
+    r2SubmittedAt: iso(s.r2_submitted_at),
+    r2UpdatedAt: iso(s.r2_updated_at),
+    submittedAt: iso(s.submitted_at),
+    updatedAt: iso(s.updated_at),
+  };
+}
 
 async function getState(q: Q) {
-  const [s] = await q.query<StateRow>(`select draw_open, draw_closed, submit_deadline from blindbuild.state where id = 1`);
+  const [s] = await q.query<StateRow>(`select draw_open, draw_closed, round1_deadline, submit_deadline from blindbuild.state where id = 1`);
   return s;
 }
 
@@ -53,7 +97,8 @@ function brief(c: ComboRow) {
     mission: { name: c.mission, desc: c.mission_desc },
   };
 }
-export type { Brief } from "./game-types";
+import type { Brief, SubmissionData } from "./game-types";
+export type { Brief, SubmissionData };
 
 /* ------------------------------------------------------------------ auth */
 
@@ -90,10 +135,38 @@ export async function getDrawState() {
 export async function getTeamView(teamId: string) {
   const db = await getDb();
   // One round trip: team + brief + state + submission. This is what every team polls.
-  const [r] = await db.query<TeamRow & StateRow & Partial<ComboRow> & { s_repo: string | null; s_demo: string | null; s_note: string | null; s_gh: string | null; s_at: string | Date | null; s_up: string | Date | null }>(
-    `select t.*, st.draw_open, st.draw_closed, st.submit_deadline,
+  const [r] = await db.query<
+    TeamRow &
+      StateRow &
+      Partial<ComboRow> & {
+        s_repo: string | null;
+        s_demo: string | null;
+        s_note: string | null;
+        s_gh: string | null;
+        s_title: string | null;
+        s_r1_c: string | null;
+        s_r1_n: string | null;
+        s_r1_ch: string | null;
+        s_r1_at: string | Date | null;
+        s_r1_up: string | Date | null;
+        s_r2_tw: string | null;
+        s_r2_df: string | null;
+        s_r2_te: string | null;
+        s_r2_li: string | null;
+        s_r2_at: string | Date | null;
+        s_r2_up: string | Date | null;
+        s_at: string | Date | null;
+        s_up: string | Date | null;
+      }
+  >(
+    `select t.*, st.draw_open, st.draw_closed, st.round1_deadline, st.submit_deadline,
             c.dataset, c.dataset_desc, c.dataset_url, c.target_user, c.user_desc, c.mission, c.mission_desc, c.curveball, c.curveball_desc,
-            s.repo_url as s_repo, s.demo_url as s_demo, s.note as s_note, s.github_usernames as s_gh, s.submitted_at as s_at, s.updated_at as s_up
+            s.repo_url as s_repo, s.demo_url as s_demo, s.note as s_note, s.github_usernames as s_gh,
+            s.project_title as s_title, s.r1_concept as s_r1_c, s.r1_novelty as s_r1_n, s.r1_challenge as s_r1_ch,
+            s.r1_submitted_at as s_r1_at, s.r1_updated_at as s_r1_up,
+            s.r2_twist as s_r2_tw, s.r2_data_format as s_r2_df, s.r2_tech as s_r2_te, s.r2_limits as s_r2_li,
+            s.r2_submitted_at as s_r2_at, s.r2_updated_at as s_r2_up,
+            s.submitted_at as s_at, s.updated_at as s_up
        from blindbuild.teams t
        cross join blindbuild.state st
        left join blindbuild.combos c on c.id = t.combo_id
@@ -105,7 +178,28 @@ export async function getTeamView(teamId: string) {
   const t = r;
   const state = r;
   const c = r.combo_id ? (r as unknown as ComboRow) : null;
-  const sub = r.s_repo ? { repo_url: r.s_repo, demo_url: r.s_demo!, note: r.s_note!, github_usernames: r.s_gh ?? "", submitted_at: r.s_at!, updated_at: r.s_up! } : null;
+  const sub = r.s_repo
+    ? mapSubmission({
+        repo_url: r.s_repo,
+        demo_url: r.s_demo ?? "",
+        note: r.s_note ?? "",
+        github_usernames: r.s_gh ?? "",
+        project_title: r.s_title ?? "",
+        r1_concept: r.s_r1_c ?? "",
+        r1_novelty: r.s_r1_n ?? "",
+        r1_challenge: r.s_r1_ch ?? "",
+        r1_submitted_at: r.s_r1_at,
+        r1_updated_at: r.s_r1_up,
+        r2_twist: r.s_r2_tw ?? "",
+        r2_data_format: r.s_r2_df ?? "",
+        r2_tech: r.s_r2_te ?? "",
+        r2_limits: r.s_r2_li ?? "",
+        r2_submitted_at: r.s_r2_at,
+        r2_updated_at: r.s_r2_up,
+        submitted_at: r.s_at!,
+        updated_at: r.s_up!,
+      })
+    : null;
   const deadline = iso(t.submit_extension ?? state.submit_deadline)!;
   return {
     team: {
@@ -122,8 +216,9 @@ export async function getTeamView(teamId: string) {
     brief: c ? brief(c) : null,
     // The curveball text only leaves the server once the team pulls its lever.
     curveball: c && t.curveball_revealed ? { name: c.curveball, desc: c.curveball_desc } : null,
-    submission: sub ? { repoUrl: sub.repo_url, demoUrl: sub.demo_url, note: sub.note, githubUsernames: sub.github_usernames, submittedAt: iso(sub.submitted_at), updatedAt: iso(sub.updated_at) } : null,
+    submission: sub,
     state: { drawOpen: state.draw_open, drawClosed: state.draw_closed },
+    round1Deadline: iso(state.round1_deadline)!,
     deadline,
     now: new Date().toISOString(),
   };
@@ -195,18 +290,52 @@ export async function revealCurveball(teamId: string) {
   return { name: r.curveball, desc: r.curveball_desc };
 }
 
-export async function submit(teamId: string, data: { repoUrl: string; demoUrl: string; note: string; githubUsernames: string }) {
+export async function submitRound1(teamId: string, data: { repoUrl: string; githubUsernames: string; projectTitle: string; concept: string; novelty: string; challenge: string }) {
   const db = await getDb();
   const [t] = await db.query<TeamRow>(`select * from blindbuild.teams where id = $1`, [teamId]);
   if (!t?.combo_id) throw new GameError("Spin for your brief first.");
   const s = await getState(db);
+  if (!t.is_test && Date.now() > new Date(s.round1_deadline).getTime()) throw new GameError("Round 1 submissions are closed.");
+  await db.query(
+    `insert into blindbuild.submissions (team_id, repo_url, github_usernames, project_title, r1_concept, r1_novelty, r1_challenge, r1_submitted_at, r1_updated_at)
+     values ($1,$2,$3,$4,$5,$6,$7, now(), now())
+     on conflict (team_id) do update set
+       repo_url = excluded.repo_url,
+       github_usernames = excluded.github_usernames,
+       project_title = excluded.project_title,
+       r1_concept = excluded.r1_concept,
+       r1_novelty = excluded.r1_novelty,
+       r1_challenge = excluded.r1_challenge,
+       r1_submitted_at = coalesce(blindbuild.submissions.r1_submitted_at, now()),
+       r1_updated_at = now(),
+       updated_at = now()`,
+    [teamId, data.repoUrl, data.githubUsernames, data.projectTitle, data.concept, data.novelty, data.challenge],
+  );
+}
+
+export async function submitRound2(teamId: string, data: { repoUrl: string; demoUrl: string; githubUsernames: string; twist: string; dataFormat: string; tech: string; limits: string }) {
+  const db = await getDb();
+  const [t] = await db.query<TeamRow>(`select * from blindbuild.teams where id = $1`, [teamId]);
+  if (!t?.combo_id) throw new GameError("Spin for your brief first.");
+  const s = await getState(db);
+  if (!t.is_test && Date.now() <= new Date(s.round1_deadline).getTime()) throw new GameError("Final round opens once Round 1 locks.");
   const deadline = new Date(t.submit_extension ?? s.submit_deadline);
   if (Date.now() > deadline.getTime()) throw new GameError("Submissions are closed.");
   await db.query(
-    `insert into blindbuild.submissions (team_id, repo_url, demo_url, note, github_usernames) values ($1,$2,$3,$4,$5)
-     on conflict (team_id) do update set repo_url = excluded.repo_url, demo_url = excluded.demo_url, note = excluded.note,
-       github_usernames = excluded.github_usernames, updated_at = now()`,
-    [teamId, data.repoUrl, data.demoUrl, data.note, data.githubUsernames],
+    `insert into blindbuild.submissions (team_id, repo_url, demo_url, github_usernames, r2_twist, r2_data_format, r2_tech, r2_limits, r2_submitted_at, r2_updated_at)
+     values ($1,$2,$3,$4,$5,$6,$7,$8, now(), now())
+     on conflict (team_id) do update set
+       repo_url = excluded.repo_url,
+       demo_url = excluded.demo_url,
+       github_usernames = excluded.github_usernames,
+       r2_twist = excluded.r2_twist,
+       r2_data_format = excluded.r2_data_format,
+       r2_tech = excluded.r2_tech,
+       r2_limits = excluded.r2_limits,
+       r2_submitted_at = coalesce(blindbuild.submissions.r2_submitted_at, now()),
+       r2_updated_at = now(),
+       updated_at = now()`,
+    [teamId, data.repoUrl, data.demoUrl, data.githubUsernames, data.twist, data.dataFormat, data.tech, data.limits],
   );
 }
 
@@ -223,7 +352,7 @@ export async function adminOverview() {
   const subBy = new Map(subs.map((s) => [s.team_id, s]));
   const holder = new Map(teams.filter((t) => t.combo_id && !t.is_test).map((t) => [t.combo_id!, t.id]));
   return {
-    state: { drawOpen: state.draw_open, drawClosed: state.draw_closed, submitDeadline: iso(state.submit_deadline) },
+    state: { drawOpen: state.draw_open, drawClosed: state.draw_closed, round1Deadline: iso(state.round1_deadline), submitDeadline: iso(state.submit_deadline) },
     now: new Date().toISOString(),
     teams: teams.map((t) => {
       const c = t.combo_id ? byId.get(t.combo_id) : undefined;
@@ -241,7 +370,7 @@ export async function adminOverview() {
         spunAt: iso(t.spun_at),
         submitExtension: iso(t.submit_extension),
         combo: c ?? null,
-        submission: s ? { repoUrl: s.repo_url, demoUrl: s.demo_url, note: s.note, githubUsernames: s.github_usernames ?? "", submittedAt: iso(s.submitted_at), updatedAt: iso(s.updated_at) } : null,
+        submission: mapSubmission(s ?? null),
       };
     }),
     combos: combos.map((c) => ({ ...c, heldBy: holder.get(c.id) ?? null })),
@@ -292,9 +421,10 @@ export async function extendDeadline(teamId: string, minutes: number) {
   );
 }
 
-export async function setDeadline(when: string) {
+export async function setDeadline(when: string, round: "r1" | "final" = "final") {
   const db = await getDb();
-  await db.query(`update blindbuild.state set submit_deadline = $1, updated_at = now()`, [when]);
+  const col = round === "r1" ? "round1_deadline" : "submit_deadline";
+  await db.query(`update blindbuild.state set ${col} = $1, updated_at = now()`, [when]);
 }
 
 export async function addTeam(input: { id: string; name: string; members: string[]; isTest?: boolean }) {

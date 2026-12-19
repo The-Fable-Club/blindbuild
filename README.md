@@ -2,7 +2,7 @@
 
 The spin portal for **Blind Build**, The Fable Club's 6-hour AI build competition (20 December 2026, online, VIT Chennai). Planned home: `blindbuild.thefableclub.com`.
 
-Teams log in, pull a lever and get a random brief (**dataset + target user + format**). After the Round 1 submission deadline (12:00 PM), organisers release a **Snowball twist** at 12:30 PM, and each team opens an envelope to reveal it. Teams submit on the site. Admins see everything on `/admin`.
+Teams log in, pull a lever and get a random brief (**dataset + target user + format**). After the Round 1 submission deadline (12:30 PM), organisers release a **Snowball twist** at 12:45 PM, and each team opens an envelope to reveal it. Teams submit on the site. Admins see everything on `/admin`.
 
 ## Pages
 
@@ -74,7 +74,7 @@ All data goes through the Next.js server with the database connection string. Th
 - 9:00: teams log in and accept the rules (the lever stays locked).
 - 9:00–9:30: **Open spinning** on `/admin`.
 - About 9:30: **Close draw** (locks unused respins). The build clock needs no start: it counts to the deadline (3:30 PM, changeable on `/admin`).
-- 12:00 PM: Round 1 GitHub submission deadline.
-- 12:30 PM: **Release to all** (or by selected rows) to reveal the Snowball twists.
-- 3:30 PM: submissions close automatically (change the deadline on `/admin`; **+10 min** per team for emergencies), followed by Round 2 final evaluations (3:30–4:30 PM) and results (5:00 PM).
+- 12:30 PM: Round 1 GitHub submission deadline.
+- 12:45 PM: **Release to all** (or by selected rows) to reveal the Snowball twists.
+- 3:30 PM: submissions close automatically (change the deadline on `/admin`; **+10 min** per team for emergencies), followed by Round 2 final evaluations (4:00–5:00 PM) and results (after 6:00 PM).
 - Fallback: **Spin for team** on a team row if someone can't log in.
