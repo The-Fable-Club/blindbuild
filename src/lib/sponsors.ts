@@ -41,8 +41,7 @@ export const PRIZES: Prize[] = [
   },
   {
     who: "Best project built with ElevenLabs",
-    what: [{ sponsor: "elevenlabs", text: "3 months of ElevenLabs Scale, 1.8M credits a month", value: "$897 value" }],
-    note: "For every member of the team.",
+    what: [{ sponsor: "elevenlabs", text: "3 months of ElevenLabs Scale, 1.8M credits a month" }],
   },
   {
     who: "Everyone who takes part",
