@@ -53,7 +53,7 @@ export function PrizesSection({ n = "02" }: { n?: string }) {
           <span>PRIZES AND SPONSORS</span>
         </div>
         <h2 className="mt-3 max-w-2xl font-display text-4xl font-extrabold md:text-5xl">Build something real. Win something real.</h2>
-        <p className="mt-4 max-w-xl text-cream/70">Every prize goes to every member of the team. Everyone who takes part gets a free month of ElevenLabs too.</p>
+        <p className="mt-4 max-w-xl text-cream/70">The 1st, 2nd and 3rd place prizes go to every member of the team. Everyone who takes part gets a free month of ElevenLabs too.</p>
 
         <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {PRIZES.map((p, i) => {
