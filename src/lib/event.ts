@@ -2,10 +2,54 @@
 export const EVENT = {
   date: "20 December 2026",
   dateShort: "Sun, 20 Dec",
+  closedDate: "20 December 2026",
   time: "9:00 AM – 6:00 PM+",
   venue: "Online",
   drawAt: "2026-12-20T09:00:00+05:30",
   teamSize: "1–3 members",
+};
+
+export type ResultMember = {
+  name?: string;
+  github: string;
+};
+
+export type TeamResult = {
+  rank: "Winner" | "Runner-up";
+  team: string;
+  project: string;
+  repoUrl: string;
+  members: ResultMember[];
+};
+
+export const RESULTS: {
+  winners: TeamResult[];
+  specialMentions: ResultMember[];
+} = {
+  winners: [
+    {
+      rank: "Winner",
+      team: "Raptors",
+      project: "LedgerMum",
+      repoUrl: "https://github.com/sherwinmoses01/LedgerMum",
+      members: [
+        { name: "Sherwin", github: "sherwinmoses01" },
+        { name: "Nandini", github: "nandinis0824-cse" },
+        { name: "Bhavana", github: "bhavana2504-cse" },
+      ],
+    },
+    {
+      rank: "Runner-up",
+      team: "Genesis",
+      project: "Cross-Check",
+      repoUrl: "https://github.com/ZakkamYashraj/Cross-Check",
+      members: [{ name: "Yashraj Zakkam", github: "ZakkamYashraj" }],
+    },
+  ],
+  specialMentions: [
+    { github: "diya-190808" },
+    { github: "shubhusden" },
+  ],
 };
 
 // From the participant guide. Descriptions hedge: times can move on the day.

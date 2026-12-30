@@ -2,23 +2,20 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
-import { useRouter } from "next/navigation";
-import { ArrowRight, ChevronDown, Download, FileText } from "lucide-react";
+import { ArrowRight, CheckCircle2, ChevronDown, Download, FileText } from "lucide-react";
 import { Snow } from "@/components/snow";
 import { Header } from "@/components/header";
-import { SlotMachine } from "@/components/slot-machine";
-import { BRIEF_REELS } from "@/components/reels";
 import { ScrollStory } from "@/components/scroll-story";
 import { PoweredBy, SponsorFooter } from "@/components/sponsors";
 import { Moon, Stars, Village } from "@/components/night";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { WinnersShowcase } from "@/components/winners-showcase";
+import { EVENT } from "@/lib/event";
 
 const ease = [0.65, 0, 0.35, 1] as const;
 const rise = (d = 0) => ({ initial: { opacity: 0, y: 28 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, delay: d, ease } });
 
 export default function Home() {
-  const router = useRouter();
-
   return (
     <main className="relative min-h-dvh overflow-x-clip">
       <SmoothScroll />
@@ -31,7 +28,7 @@ export default function Home() {
         <Header
           dark
           right={
-            <Link href="/login" className="group inline-flex items-center gap-2 rounded-full bg-cream px-5 py-2.5 text-sm font-semibold text-ink transition-colors duration-500 hover:bg-clay hover:text-white">
+            <Link href="/login" className="group inline-flex items-center gap-2 rounded-full border border-cream/25 bg-cream/5 px-5 py-2.5 text-sm font-semibold text-cream transition-colors duration-500 hover:border-peach hover:text-peach">
               Team login <ArrowRight className="size-4 transition-transform duration-500 group-hover:translate-x-1" />
             </Link>
           }
@@ -40,34 +37,36 @@ export default function Home() {
         <PoweredBy className="-mt-2" />
 
         <section className="relative z-10 mx-auto max-w-6xl px-5 pt-4 md:px-8 md:pt-6">
-          <motion.div {...rise(0.05)} className="flex items-center gap-5">
-            <span className="text-xs font-semibold tracking-label text-peach">PRESENTS</span>
+          <motion.div {...rise(0.05)} className="flex items-center gap-4">
+            <span className="inline-flex items-center gap-2 rounded-full border border-peach/35 bg-peach/10 px-3.5 py-1 text-[11px] font-bold tracking-label text-peach">
+              <CheckCircle2 className="size-3.5" /> EVENT CLOSED · {EVENT.closedDate.toUpperCase()}
+            </span>
             <span className="h-px flex-1 bg-cream/30" />
             <span className="hidden text-[11px] tracking-label text-cream/60 md:block">VIT CHENNAI · OFFICE OF STUDENT WELFARE</span>
           </motion.div>
 
           <div className="mt-6 grid items-center gap-10 lg:grid-cols-[auto_1fr]">
             <div>
-              <h1 className="font-display text-[19vw] leading-[0.86] font-extrabold tracking-[-0.04em] sm:text-[8.5rem] lg:text-[8rem] xl:text-[8.75rem]">
+              <h1 className="font-display text-[19vw] leading-[0.86] font-extrabold tracking-[-0.04em] sm:text-[8.5rem] lg:text-[7.5rem] xl:text-[8.25rem]">
                 <motion.span {...rise(0.15)} className="block">BLIND</motion.span>
                 <motion.span {...rise(0.3)} className="block">
                   BUILD<span className="text-clay">.</span>
                 </motion.span>
               </h1>
               <motion.p {...rise(0.45)} className="mt-6 text-xs font-semibold tracking-label text-peach md:text-sm">
-                A 6-HOUR AI BUILD COMPETITION
+                A 6-HOUR AI BUILD COMPETITION · RESULTS ANNOUNCED
               </motion.p>
-              <motion.p {...rise(0.55)} className="mt-5 max-w-md text-lg text-cream/75">
-                Spin a random <b className="text-cream">dataset</b>, <b className="text-cream">user</b> and <b className="text-cream">format</b>. Build an
-                AI-powered product for it, then adapt to a <span className="rounded-full bg-peach px-2.5 py-0.5 text-ink">Snowball twist</span>.
+              <motion.p {...rise(0.55)} className="mt-4 max-w-md text-base text-cream/75 md:text-lg">
+                Teams spun a random <b className="text-cream">dataset</b>, <b className="text-cream">user</b> and <b className="text-cream">format</b>, built an
+                AI product in 6 hours, and adapted to a <span className="rounded-full bg-peach px-2.5 py-0.5 text-ink">Snowball twist</span>.
               </motion.p>
-              <motion.div {...rise(0.65)} className="mt-8 flex flex-wrap gap-3">
-                <Link href="/spin" className="group inline-flex items-center gap-2 rounded-full bg-clay px-7 py-3.5 font-semibold text-white shadow-[0_14px_30px_-12px_rgba(196,100,59,0.8)] transition-colors duration-500 hover:bg-clay-2">
-                  Spin for your brief <ArrowRight className="size-4 transition-transform duration-500 group-hover:translate-x-1" />
-                </Link>
-                <Link href="/brief" className="inline-flex items-center gap-2 rounded-full border border-cream/25 bg-cream/5 px-7 py-3.5 font-semibold transition-colors duration-500 hover:border-peach hover:text-peach">
+              <motion.div {...rise(0.65)} className="mt-7 flex flex-wrap gap-3">
+                <Link href="/brief" className="inline-flex items-center gap-2 rounded-full border border-cream/25 bg-cream/5 px-6 py-3 text-sm font-semibold transition-colors duration-500 hover:border-peach hover:text-peach">
                   <FileText className="size-4" /> My brief
                 </Link>
+                <a href="#s-draw" className="group inline-flex items-center gap-2 rounded-full border border-cream/25 bg-cream/5 px-6 py-3 text-sm font-semibold transition-colors duration-500 hover:border-peach hover:text-peach">
+                  How it worked <ArrowRight className="size-4 transition-transform duration-500 group-hover:translate-x-1" />
+                </a>
               </motion.div>
               <motion.a
                 {...rise(0.72)}
@@ -80,10 +79,7 @@ export default function Home() {
               </motion.a>
             </div>
 
-            <motion.div initial={{ opacity: 0, scale: 0.92, rotate: -2 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1.1, delay: 0.35, ease }} className="flex justify-center lg:justify-end">
-              {/* Static on purpose: pulling the lever takes you to your real spin (login first). */}
-              <SlotMachine night reels={BRIEF_REELS} values={null} spinId={0} onPull={() => router.push("/spin")} />
-            </motion.div>
+            <WinnersShowcase />
           </div>
 
         </section>
@@ -92,10 +88,10 @@ export default function Home() {
         <motion.a
           {...rise(1.1)}
           href="#s-draw"
-          aria-label="Scroll down to see how it works"
+          aria-label="Scroll down to see how it worked"
           className="relative z-10 mx-auto mt-10 flex w-fit flex-col items-center gap-1 text-[11px] font-bold tracking-label text-peach"
         >
-          SCROLL TO SEE HOW IT WORKS
+          SCROLL TO SEE HOW IT WORKED
           <ChevronDown className="size-6 animate-bounce" />
         </motion.a>
 
